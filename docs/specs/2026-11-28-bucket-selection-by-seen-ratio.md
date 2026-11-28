@@ -104,17 +104,19 @@ pickNext(questionIds, attempts, { recent, rng }) => string | null   // unchanged
   - Empty buckets are skipped and shares re-normalised, in every tier (user question; code: `js/select.js`). Doc delta (from S1).
   - All shares live in exported constants in `js/select.js`, one place (docs: `docs/CONTRACTS.md`). Doc delta.
 - **Acceptance criteria**:
-  - [ ] `bucketShares` returns the tier's shares at unseen ratios 1, 0.5, 0.21, 0.20, 0.10, 0.01 and 0 (`test/select.test.mjs`).
-  - [ ] For each tier, 10 000 seeded `pickNext` picks over a bank in that tier with all its non-zero buckets non-empty give bucket frequencies within 2 percentage points of the tier's shares (`test/select.test.mjs`).
-  - [ ] Unseen >0% to ≤20% tier with `guessed` and `wrong` empty: `unseen` and `correct` split 0.60 : 0.05 re-normalised, within 2 percentage points (`test/select.test.mjs`).
-  - [ ] Unseen >20% tier: a `correct` question is never returned while another bucket has candidates; when every candidate is `correct` (rest in `recent`), a `correct` question is returned (`test/select.test.mjs`).
-  - [ ] A question whose latest attempt has outcome `partial` and `guessed: false` is counted in the `wrong` bucket (`test/select.test.mjs`).
-  - [ ] Each tier's shares sum to 1 (`test/select.test.mjs`).
-  - [ ] When the `correct` bucket is chosen, the pick is the question with the oldest latest attempt (`test/select.test.mjs`).
-  - [ ] `npm test` passes.
+  - [x] `bucketShares` returns the tier's shares at unseen ratios 1, 0.5, 0.21, 0.20, 0.10, 0.01 and 0 (`test/select.test.mjs`).
+  - [x] For each tier, 10 000 seeded `pickNext` picks over a bank in that tier with all its non-zero buckets non-empty give bucket frequencies within 2 percentage points of the tier's shares (`test/select.test.mjs`).
+  - [x] Unseen >0% to ≤20% tier with `guessed` and `wrong` empty: `unseen` and `correct` split 0.60 : 0.05 re-normalised, within 2 percentage points (`test/select.test.mjs`).
+  - [x] Unseen >20% tier: a `correct` question is never returned while another bucket has candidates; when every candidate is `correct` (rest in `recent`), a `correct` question is returned (`test/select.test.mjs`).
+  - [x] A question whose latest attempt has outcome `partial` and `guessed: false` is counted in the `wrong` bucket (`test/select.test.mjs`).
+  - [x] Each tier's shares sum to 1 (`test/select.test.mjs`).
+  - [x] When the `correct` bucket is chosen, the pick is the question with the oldest latest attempt (`test/select.test.mjs`).
+  - [x] `npm test` passes.
 - **Doc deltas**:
   - `docs/CONTRACTS.md` Selection: the four buckets and their statuses (`partial` in `wrong`), `TIERS` with boundaries and values, `bucketShares`, unseen-ratio definition, pick rule per bucket, the all-zero-share fallback; `BUCKETS` and `WEIGHTS` removed.
   - `README.md` line "Partial is recorded as guessed, so it comes back for review like a guessed question" stays true (written partial has status `guessed`); no change. `transient`.
+  - `bucketShares` returns a copy of the tier's shares, so a caller cannot change `TIERS`. Code-level detail; note in `docs/CONTRACTS.md` that it returns a new object.
+  - An empty bank has unseen ratio 0 (avoids 0/0); `pickNext` returns `null` before shares matter. Note in `docs/CONTRACTS.md` with the unseen-ratio definition.
 
 ## Human checks
 
