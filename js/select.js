@@ -15,10 +15,10 @@ export const TIERS = [
 
 /** Shares for the bank's current tier, before re-normalisation over non-empty buckets. */
 export function bucketShares(questionIds, attempts) {
-  return sharesFor(questionIds, statusMap(questionIds, attempts));
+  return sharesForStatus(questionIds, statusMap(questionIds, attempts));
 }
 
-function sharesFor(questionIds, status) {
+function sharesForStatus(questionIds, status) {
   let unseen = 0;
   for (const s of status.values()) if (s === "unseen") unseen++;
   const ratio = questionIds.length ? unseen / questionIds.length : 0;
@@ -54,8 +54,8 @@ const BUCKET_OF = { right: "correct", shown: "correct", guessed: "guessed", wron
 export function pickNext(questionIds, attempts, { recent = [], rng = Math.random } = {}) {
   if (questionIds.length === 0) return null;
   const status = statusMap(questionIds, attempts);
-  const shares = sharesFor(questionIds, status);
-  const groups = { correct: [], guessed: [], wrong: [], unseen: [] };
+  const shares = sharesForStatus(questionIds, status);
+  const groups = Object.fromEntries(Object.keys(TIERS[0].shares).map((b) => [b, []]));
   for (const id of candidates(questionIds, recent, recentWindow(questionIds.length))) {
     groups[BUCKET_OF[status.get(id)]].push(id);
   }
