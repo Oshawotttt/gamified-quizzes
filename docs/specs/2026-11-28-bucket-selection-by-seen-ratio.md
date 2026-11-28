@@ -66,14 +66,16 @@ pickNext(questionIds, attempts, { recent, rng }) => string | null   // unchanged
   - Recent window: exclude the last `min(10, floor(n / 2))` shown, n = bank size (user: approved). Doc delta.
   - If exclusion empties the candidate set, the exclusion is dropped for that pick (docs: `docs/CONTRACTS.md`). Unchanged.
 - **Acceptance criteria**:
-  - [ ] `pickWeighted` and `LARGE_BANK` are not exported from `js/select.js` (test in `test/select.test.mjs` imports the module namespace and checks).
-  - [ ] With 20 ids, bucket frequencies over 10 000 seeded picks are within 2 percentage points of `BUCKETS` (`test/select.test.mjs`).
-  - [ ] Recent window: for n = 4, 11, 20 and 100, none of the last `min(10, floor(n / 2))` of `recent` is returned in 1000 picks, and the id just outside the window can be returned (`test/select.test.mjs`).
-  - [ ] Empty bank gives `null`; a bank of size 1 returns its id even if it is in `recent` (`test/select.test.mjs`).
-  - [ ] `npm test` passes.
+  - [x] `pickWeighted` and `LARGE_BANK` are not exported from `js/select.js` (test in `test/select.test.mjs` imports the module namespace and checks).
+  - [x] With 20 ids, bucket frequencies over 10 000 seeded picks are within 2 percentage points of `BUCKETS` (`test/select.test.mjs`).
+  - [x] Recent window: for n = 4, 11, 20 and 100, none of the last `min(10, floor(n / 2))` of `recent` is returned in 1000 picks, and the id just outside the window can be returned (`test/select.test.mjs`).
+  - [x] Empty bank gives `null`; a bank of size 1 returns its id even if it is in `recent` (`test/select.test.mjs`).
+  - [x] `npm test` passes.
 - **Doc deltas**:
   - `docs/CONTRACTS.md` Selection: remove `LARGE_BANK`, `pickWeighted` and the size switch; `pickNext` always picks by bucket; recent window is the last `min(10, floor(n / 2))` shown.
   - `docs/ARCHITECTURE.md` line "`select.js`: `pickNext` and the two strategies" becomes one strategy.
+  - `pickBuckets` is no longer exported: its body is now `pickNext`, matching the **Interfaces** list (only `TIERS`, `bucketShares`, `pickNext`). Remove `pickBuckets` from `docs/CONTRACTS.md` Selection.
+  - A recent window of 0 (banks of 1 question) excludes nothing; needed because `recent.slice(-0)` would return the whole list. Code-level detail, no doc beyond the window formula.
 
 ### S2: Four buckets, shares by seen ratio
 
