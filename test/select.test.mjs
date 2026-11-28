@@ -141,6 +141,11 @@ test("each tier: bucket frequencies follow the tier's shares", () => {
   assertClose(bucketFrequencies(manyUnseen.qids, manyUnseen.attempts, 5), TIER_MANY_UNSEEN);
 });
 
+test("a small bank (20 ids) also picks by bucket shares", () => {
+  const small = bankWithCounts({ unseen: 3, right: 5, guessed: 6, wrong: 6 });
+  assertClose(bucketFrequencies(small.qids, small.attempts, 12), TIER_FEW_UNSEEN);
+});
+
 test("few-unseen tier with guessed and wrong empty: unseen and correct split 0.60 : 0.05", () => {
   const { qids, attempts } = bankWithCounts({ unseen: 10, right: 90 });
   assertClose(bucketFrequencies(qids, attempts, 6), { unseen: 0.60 / 0.65, correct: 0.05 / 0.65, guessed: 0, wrong: 0 });
