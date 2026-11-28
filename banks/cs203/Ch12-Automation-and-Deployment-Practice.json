@@ -1,0 +1,2240 @@
+{
+  "version": 1,
+  "title": "Ch12 Automation and Deployment Practice",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "What is the role of a hypervisor in hardware virtualization?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It shares one host OS kernel among many isolated application processes",
+          "explanation": "Wrong. This describes a container engine."
+        },
+        {
+          "key": "b",
+          "text": "It abstracts and allocates the physical resources of a host machine to virtual machines",
+          "explanation": "Correct. A hypervisor virtualizes the host's hardware and allocates it to the VMs."
+        },
+        {
+          "key": "c",
+          "text": "It compresses application classes and libraries into a single deployable archive",
+          "explanation": "Wrong. This describes a JAR/WAR."
+        },
+        {
+          "key": "d",
+          "text": "It stores container and VM images and distributes them to other machines over the network on request",
+          "explanation": "Wrong. This describes a registry."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "A hypervisor is a software layer that virtualizes hardware so several guest OSes can run in isolation on the same machine.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about VMs and containers are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each container runs its own guest OS on top of the container engine",
+          "explanation": "False. Containers share the host OS kernel, so there is no guest OS per container."
+        },
+        {
+          "key": "b",
+          "text": "Each guest OS runs in its own VM as if it had dedicated hardware",
+          "explanation": "True. Each VM runs its own guest OS on the hardware that the hypervisor virtualizes."
+        },
+        {
+          "key": "c",
+          "text": "Containers are faster to start than VMs",
+          "explanation": "True. Containers share the host kernel and do not boot a guest OS, so they start faster."
+        },
+        {
+          "key": "d",
+          "text": "Containers provide stronger security isolation than VMs because they are smaller",
+          "explanation": "False. Sharing the kernel gives weaker isolation, not stronger."
+        },
+        {
+          "key": "e",
+          "text": "VMs introduce more performance overhead because of the hypervisor layer",
+          "explanation": "True. The hypervisor layer adds overhead that containers do not have."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Containers share the host OS kernel, while each VM runs its own guest OS on top of a hypervisor.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A bank must run a legacy application that needs strong isolation from other workloads on the same server. Based on the lecture, which option fits best?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Run it in a container, because containers are ideal for legacy apps",
+          "explanation": "Wrong. Container engines are ideal for microservices and cloud apps, not legacy apps with strong isolation needs."
+        },
+        {
+          "key": "b",
+          "text": "Package it as a JAR so that only a JVM is needed",
+          "explanation": "Wrong. A JAR is a packaging format; it gives no isolation from other workloads."
+        },
+        {
+          "key": "c",
+          "text": "Run it in a VM managed by a hypervisor such as VMware or KVM",
+          "explanation": "Correct. VMs managed by a hypervisor suit legacy apps and strong isolation needs."
+        },
+        {
+          "key": "d",
+          "text": "Run it in a container, because containers share the host kernel",
+          "explanation": "Wrong. Sharing the host kernel weakens isolation, so it is a reason against containers here."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "VM images are managed by hypervisors and suit legacy apps and strong isolation needs. Container engines are ideal for microservices and cloud apps.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about VM images and container images are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A container image packages a full guest operating system so it can run on any hypervisor",
+          "explanation": "False. Container images leave out the OS kernel because containers share the host's."
+        },
+        {
+          "key": "b",
+          "text": "A VM image packages a full operating system, applications and all dependencies",
+          "explanation": "True. A VM image holds a full OS plus the applications and their dependencies."
+        },
+        {
+          "key": "c",
+          "text": "VM images are typically measured in MB while container images are measured in GB",
+          "explanation": "False. VM images are GBs and container images are MBs, so this is reversed."
+        },
+        {
+          "key": "d",
+          "text": "A container image packages application code, libraries and dependencies",
+          "explanation": "True. A container image holds the application code, libraries and dependencies, but not the OS kernel."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "Container images leave out the OS kernel because containers share the host's.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Why are containers more exposed to \"noisy neighbour\" interference and attacks than VMs?",
+      "options": [
+        {
+          "key": "a",
+          "text": "All containers on a host share the same OS kernel",
+          "explanation": "Correct. A shared kernel means a problem in one container can affect others on the same host."
+        },
+        {
+          "key": "b",
+          "text": "Containers cannot be started on cloud infrastructure",
+          "explanation": "Wrong. Containers run on cloud infrastructure; this is not the reason."
+        },
+        {
+          "key": "c",
+          "text": "Container images are much larger than VM images",
+          "explanation": "Wrong. Container images are smaller than VM images, not larger."
+        },
+        {
+          "key": "d",
+          "text": "Each container runs a different guest operating system",
+          "explanation": "Wrong. Containers share the host kernel; they do not each run a guest OS."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "A shared kernel means a problem in one container can affect others on the same host. Each VM has its own OS, so VMs isolate better.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Based on the \"Your Datacenter or VPC\" diagram, which deployments are possible?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A hypervisor running inside a Docker container to host other VMs",
+          "explanation": "False. The slide does not show a hypervisor inside a container."
+        },
+        {
+          "key": "b",
+          "text": "Docker Engine running directly on an OS installed on a physical server",
+          "explanation": "True. The slide shows containers on bare metal."
+        },
+        {
+          "key": "c",
+          "text": "Docker Engine running inside a VM on top of a hypervisor",
+          "explanation": "True. The slide shows containers inside VMs."
+        },
+        {
+          "key": "d",
+          "text": "An app running directly in a VM without any container engine",
+          "explanation": "True. The slide shows plain apps in VMs."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "The slide shows that VMs and containers can be combined: containers on bare metal, containers inside VMs, or plain apps in VMs.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In terms of interoperability, what is an advantage of VMs over containers?",
+      "options": [
+        {
+          "key": "a",
+          "text": "VMs start faster because they skip the OS boot",
+          "explanation": "Wrong. VMs boot a full guest OS, so they start slower than containers."
+        },
+        {
+          "key": "b",
+          "text": "VMs have smaller images than containers, so they are easier to transfer between data centres",
+          "explanation": "Wrong. VM images are larger than container images, not smaller."
+        },
+        {
+          "key": "c",
+          "text": "VMs share the host kernel, so they can run any app",
+          "explanation": "Wrong. Containers share the host kernel; each VM has its own guest OS."
+        },
+        {
+          "key": "d",
+          "text": "Different OSes can share the same physical server when using VMs",
+          "explanation": "Correct. Each VM has its own guest OS, so Windows and Linux VMs can run on the same server."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Each VM has its own guest OS, so Windows and Linux VMs can run on the same server. Containers share the host OS, so they must match the host kernel.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which are advantages of on-premises infrastructure compared to cloud-based infrastructure?",
+      "options": [
+        {
+          "key": "a",
+          "text": "More control over the infrastructure",
+          "explanation": "True. On-premises gives more control over the infrastructure."
+        },
+        {
+          "key": "b",
+          "text": "Easier budget planning, accounting and regulation",
+          "explanation": "True. On-premises makes budget planning, accounting and regulation easier."
+        },
+        {
+          "key": "c",
+          "text": "Pay-as-you-go, elastic resource provisioning",
+          "explanation": "False. Pay-as-you-go elasticity is a cloud advantage."
+        },
+        {
+          "key": "d",
+          "text": "No upfront cost and no in-house management team needed",
+          "explanation": "False. On-premises has a significant upfront cost and needs an in-house team, so this is the opposite."
+        },
+        {
+          "key": "e",
+          "text": "Dedicated resources, which give better performance",
+          "explanation": "True. Dedicated on-premises resources give better performance."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "On-premises gives more control, dedicated resources and easier budget planning, accounting and regulation.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which are disadvantages or risks of cloud-based infrastructure listed in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Problem of under-utilization of hardware bought for peak load",
+          "explanation": "False. Under-utilization is an on-premises problem."
+        },
+        {
+          "key": "b",
+          "text": "Shared resources lead to new security issues",
+          "explanation": "True. Shared cloud resources lead to new security issues."
+        },
+        {
+          "key": "c",
+          "text": "Possible vendor lock-in",
+          "explanation": "True. Depending on one cloud provider can lead to vendor lock-in."
+        },
+        {
+          "key": "d",
+          "text": "Significant upfront cost for servers",
+          "explanation": "False. Significant upfront cost is an on-premises problem."
+        },
+        {
+          "key": "e",
+          "text": "Potential regulation issues with sensitive data and applications",
+          "explanation": "True. Sensitive data and applications in the cloud can raise regulation issues."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The cloud risks in the lecture are new security issues from shared resources, vendor lock-in and regulation issues with sensitive data.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A start-up expects traffic to grow fast and unevenly and does not want to buy servers. Which property of cloud-based infrastructure matters most here?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Pay-as-you-go, elastic resource provisioning",
+          "explanation": "Correct. Elastic provisioning lets resources grow and shrink with load, paid as used."
+        },
+        {
+          "key": "b",
+          "text": "More control over the physical hardware and network setup",
+          "explanation": "Wrong. This is an on-premises strength."
+        },
+        {
+          "key": "c",
+          "text": "Easier regulation for sensitive data and applications",
+          "explanation": "Wrong. This is an on-premises strength."
+        },
+        {
+          "key": "d",
+          "text": "Dedicated resources for better performance",
+          "explanation": "Wrong. This is an on-premises strength."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Elastic provisioning lets resources grow and shrink with load, paid as used.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "In Infrastructure as a Service (IaaS), which layers does the user manage?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Virtualization",
+          "explanation": "False. The provider manages virtualization in IaaS."
+        },
+        {
+          "key": "b",
+          "text": "Servers",
+          "explanation": "False. The provider manages servers in IaaS."
+        },
+        {
+          "key": "c",
+          "text": "Applications",
+          "explanation": "True. The user manages applications in IaaS."
+        },
+        {
+          "key": "d",
+          "text": "Data",
+          "explanation": "True. The user manages data in IaaS."
+        },
+        {
+          "key": "e",
+          "text": "OS",
+          "explanation": "True. The user manages the OS in IaaS."
+        }
+      ],
+      "answer": [
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "In IaaS the provider manages virtualization, servers, storage and network. The user manages the OS and everything above it (OS, libraries, data, applications).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In Platform as a Service (PaaS), what does the user still manage?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Only the network and storage",
+          "explanation": "Wrong. The provider manages network and storage in PaaS."
+        },
+        {
+          "key": "b",
+          "text": "The OS, virtualization and servers",
+          "explanation": "Wrong. The provider manages the OS, virtualization and servers in PaaS."
+        },
+        {
+          "key": "c",
+          "text": "Nothing; the provider manages every layer",
+          "explanation": "Wrong. \"Nothing\" is SaaS."
+        },
+        {
+          "key": "d",
+          "text": "Applications and data",
+          "explanation": "Correct. The user manages applications and data in PaaS."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In PaaS the provider manages libraries/runtime, OS and everything below. The user manages applications and data.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team uses a hosted email product in a browser and manages none of the stack. Which service model is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "On-premises",
+          "explanation": "Wrong. With on-premises, the users manage every layer themselves."
+        },
+        {
+          "key": "b",
+          "text": "Infrastructure as a Service",
+          "explanation": "Wrong. In IaaS the user still manages the OS, data and applications."
+        },
+        {
+          "key": "c",
+          "text": "Software as a Service",
+          "explanation": "Correct. The provider manages every layer, so this is SaaS."
+        },
+        {
+          "key": "d",
+          "text": "Platform as a Service",
+          "explanation": "Wrong. In PaaS the user still manages applications and data."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "In SaaS the provider manages every layer, from network up to applications.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the X-as-a-Service models are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In IaaS, the user manages the servers and storage",
+          "explanation": "False. In IaaS the provider manages servers, storage, network and virtualization."
+        },
+        {
+          "key": "b",
+          "text": "In PaaS, the user manages the virtualization layer",
+          "explanation": "False. In IaaS, and so also in PaaS, the provider manages virtualization. PaaS adds the OS and libraries."
+        },
+        {
+          "key": "c",
+          "text": "With on-premises, users manage every layer from network up to applications",
+          "explanation": "True. On-premises means the users manage every layer."
+        },
+        {
+          "key": "d",
+          "text": "Moving from IaaS to PaaS to SaaS, the provider manages more layers",
+          "explanation": "True. IaaS, PaaS and SaaS each hand more layers to the provider."
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "Moving from IaaS to PaaS to SaaS, the provider takes over more layers.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a Dockerfile, which instruction sets the base image that the build starts from?",
+      "options": [
+        {
+          "key": "a",
+          "text": "RUN",
+          "explanation": "Wrong. `RUN` executes a build command."
+        },
+        {
+          "key": "b",
+          "text": "FROM",
+          "explanation": "Correct. `FROM` picks the base image, as in `FROM eclipse-temurin:21-jdk`."
+        },
+        {
+          "key": "c",
+          "text": "COPY",
+          "explanation": "Wrong. `COPY` copies files in."
+        },
+        {
+          "key": "d",
+          "text": "ENTRYPOINT",
+          "explanation": "Wrong. `ENTRYPOINT` sets the command run when a container starts."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "`FROM eclipse-temurin:21-jdk` picks the base image. The per-instruction meanings of `RUN`, `COPY` and `ENTRYPOINT` are an own answer, not confirmed by the slides.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the Docker workflow are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`docker run` turns a Dockerfile directly into a running container without an image",
+          "explanation": "False. `docker run` always starts from an image."
+        },
+        {
+          "key": "b",
+          "text": "`docker build` creates an image from a Dockerfile",
+          "explanation": "True. `docker build` reads the Dockerfile and produces an image."
+        },
+        {
+          "key": "c",
+          "text": "One image can be used to start many containers",
+          "explanation": "True. `docker run` can be run one or more times on the same image, each time starting a container."
+        },
+        {
+          "key": "d",
+          "text": "A Dockerfile contains instructions such as FROM, COPY and RUN that Docker uses to build an image",
+          "explanation": "True. Docker builds the image from the Dockerfile's instructions."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Dockerfile, then `docker build`, then image, then `docker run` (one or more times), then containers.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's single-stage Dockerfile starts `FROM eclipse-temurin:21-jdk`, copies the whole project and runs `./mvnw clean package`. What are the problems with this approach?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The application cannot be started because no JVM is present",
+          "explanation": "False. The JDK image contains a JVM, so the app can start."
+        },
+        {
+          "key": "b",
+          "text": "All build tools, compilers and dependencies stay in the final image",
+          "explanation": "True. A single stage keeps the JDK, Maven and dependencies in the final image."
+        },
+        {
+          "key": "c",
+          "text": "The image can only run on a hypervisor, not on a container engine",
+          "explanation": "False. A Docker image runs on a container engine."
+        },
+        {
+          "key": "d",
+          "text": "The final image is large and contains unnecessary files",
+          "explanation": "True. Keeping the build tools makes the image large."
+        },
+        {
+          "key": "e",
+          "text": "The extra contents create potential security risks",
+          "explanation": "True. The extra contents widen the attack surface."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The issues are size and attack surface: all build tools stay in the final image.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a multi-stage Dockerfile, what does `COPY --from=build /app/target/*.jar app.jar` do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Downloads the JAR from the Docker Hub registry",
+          "explanation": "Wrong. `--from=build` reads from the build stage, not a registry."
+        },
+        {
+          "key": "b",
+          "text": "Copies the whole source tree, Maven and the JDK from the build stage into the runtime image",
+          "explanation": "Wrong. The JDK, Maven and source files are left behind."
+        },
+        {
+          "key": "c",
+          "text": "Rebuilds the JAR from source inside the runtime stage",
+          "explanation": "Wrong. The JAR is copied in, not rebuilt."
+        },
+        {
+          "key": "d",
+          "text": "Copies only the built JAR from the build stage into the runtime stage",
+          "explanation": "Correct. Only the JAR crosses over from the stage named `build`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "`--from=build` reads from the stage named `build`.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which base image does the lecture's runtime stage use, and why?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`eclipse-temurin:21-jdk`, because the runtime needs the compiler",
+          "explanation": "Wrong. The full JDK is used only in the build stage."
+        },
+        {
+          "key": "b",
+          "text": "`eclipse-temurin:21-jre`, because a lighter JRE-only image keeps the final image small",
+          "explanation": "Correct. Running a JAR needs only a JRE, and the lighter image keeps the final image small."
+        },
+        {
+          "key": "c",
+          "text": "`ubuntu`, because a complete operating system with all build tools is needed to run any JAR file",
+          "explanation": "Wrong. Running a JAR needs only a JRE; a full OS with build tools would make the image large."
+        },
+        {
+          "key": "d",
+          "text": "`maven`, because Maven is needed to start the JAR",
+          "explanation": "Wrong. Maven builds the JAR; it is not needed to start it."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Running a JAR needs only a JRE. The full JDK is used only in the build stage.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "In the lecture's two-stage Dockerfile, which items are left behind and do NOT end up in the final runtime image?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The full Java JDK",
+          "explanation": "True. The JDK stays in the build stage."
+        },
+        {
+          "key": "b",
+          "text": "Maven",
+          "explanation": "True. Maven stays in the build stage."
+        },
+        {
+          "key": "c",
+          "text": "The built JAR file",
+          "explanation": "False. The built JAR is the one item copied into the runtime stage."
+        },
+        {
+          "key": "d",
+          "text": "The project source files",
+          "explanation": "True. The source files stay in the build stage."
+        },
+        {
+          "key": "e",
+          "text": "The JRE",
+          "explanation": "False. The runtime stage is based on the JRE image, so the JRE is in the final image."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Only the built JAR is copied into the JRE-based runtime stage.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team adds a third stage to its Dockerfile. According to the lecture, what could the three stages be?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Plan, code, release",
+          "explanation": "Wrong. These are not Dockerfile stages."
+        },
+        {
+          "key": "b",
+          "text": "Client, daemon, registry",
+          "explanation": "Wrong. This is the Docker architecture."
+        },
+        {
+          "key": "c",
+          "text": "Build, test, runtime",
+          "explanation": "Correct. A third stage can add a test stage between build and runtime."
+        },
+        {
+          "key": "d",
+          "text": "Testing, staging, production",
+          "explanation": "Wrong. These are deployment environments."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Two stages separate build from runtime; 3 or more stages add further separations such as a test stage.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "The build stage runs `./mvnw clean package -DskipTests`. Why does it skip tests, according to the slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "For speed of the image build",
+          "explanation": "Correct. The slide says it builds the app \"skipping tests for speed\"."
+        },
+        {
+          "key": "b",
+          "text": "Tests cannot run inside a container",
+          "explanation": "Wrong. Tests can run in a container; the sample workflow runs them in a separate \"Build and test\" step."
+        },
+        {
+          "key": "c",
+          "text": "Because Maven is not available in the JDK image",
+          "explanation": "Wrong. The build stage runs `./mvnw`, the Maven wrapper, so Maven is available."
+        },
+        {
+          "key": "d",
+          "text": "Because tests would be copied into the runtime image",
+          "explanation": "Wrong. Only the JAR is copied into the runtime image, so tests would not be copied there."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The slide says it builds the app \"skipping tests for speed\". In the sample CI/CD workflow, tests run in a separate \"Build and test\" step.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the Docker architecture are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Docker client runs the containers itself, without a daemon",
+          "explanation": "False. The daemon, not the client, runs containers."
+        },
+        {
+          "key": "b",
+          "text": "The Docker client issues commands such as `docker build`, `docker push`, `docker run` and `docker rm`",
+          "explanation": "True. The client sends these commands to the daemon."
+        },
+        {
+          "key": "c",
+          "text": "The Docker daemon (engine/server) on the Docker host manages containers and local images",
+          "explanation": "True. The daemon on the Docker host manages containers and local images."
+        },
+        {
+          "key": "d",
+          "text": "The client, host and registry must always run on the same machine",
+          "explanation": "False. The three parts talk over the network protocol stack, so they can be on different machines."
+        },
+        {
+          "key": "e",
+          "text": "A registry such as Docker Hub stores images",
+          "explanation": "True. Registries such as Docker Hub store images."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Client, daemon and registry are separate parts that talk over the network protocol stack.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about traditional Java packaging are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A JAR file only requires a JVM installation for execution",
+          "explanation": "True. Only JAR files run with a JVM alone."
+        },
+        {
+          "key": "b",
+          "text": "A WAR file can run with only a JVM, with no web container",
+          "explanation": "False. A WAR needs a web container such as Tomcat or Jetty."
+        },
+        {
+          "key": "c",
+          "text": "A WAR file requires a web container such as Tomcat or Jetty",
+          "explanation": "True. WAR files require a web container."
+        },
+        {
+          "key": "d",
+          "text": "An EAR file requires a full-fledged application server such as WebSphere",
+          "explanation": "True. An EAR needs a full application server such as WebSphere."
+        },
+        {
+          "key": "e",
+          "text": "A JAR file can contain several complete WAR files",
+          "explanation": "False. A JAR does not hold WARs."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "The nesting goes EAR contains WARs and JARs; WAR contains JARs.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement describes the nesting of Java archive formats correctly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An EAR can contain multiple WAR and JAR files; a WAR can contain JAR files",
+          "explanation": "Correct. JAR inside WAR inside EAR."
+        },
+        {
+          "key": "b",
+          "text": "A JAR can contain multiple WAR files; a WAR can contain EAR files",
+          "explanation": "Wrong. This reverses the nesting: JAR inside WAR inside EAR."
+        },
+        {
+          "key": "c",
+          "text": "A WAR can contain EAR files; an EAR can contain only Java classes",
+          "explanation": "Wrong. This reverses the nesting: JAR inside WAR inside EAR."
+        },
+        {
+          "key": "d",
+          "text": "JAR, WAR and EAR cannot contain one another",
+          "explanation": "Wrong. They nest: JAR inside WAR inside EAR."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "JAR inside WAR inside EAR.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A web app packaged as a WAR file (HTML, JavaScript and JAR files) must be deployed on a new server. What does the server need besides a JVM?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A hypervisor such as KVM",
+          "explanation": "Wrong. A hypervisor runs VMs; it does not run a WAR."
+        },
+        {
+          "key": "b",
+          "text": "A web container such as Tomcat or Jetty",
+          "explanation": "Correct. WAR files require a web container."
+        },
+        {
+          "key": "c",
+          "text": "Nothing else; a JVM is enough",
+          "explanation": "Wrong. Only JAR files run with a JVM alone."
+        },
+        {
+          "key": "d",
+          "text": "A Docker registry",
+          "explanation": "Wrong. A registry stores images; it does not run a WAR."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "WAR files require a web container. Only JAR files run with a JVM alone.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Why does the lecture prefer container/VM images over JAR/WAR files for packaging?",
+      "options": [
+        {
+          "key": "a",
+          "text": "You do not need to worry about the host having the right JVM or application server",
+          "explanation": "True. The image already holds the right runtime."
+        },
+        {
+          "key": "b",
+          "text": "The image can be deployed right out of the box",
+          "explanation": "True. The image can be deployed right out of the box."
+        },
+        {
+          "key": "c",
+          "text": "Images remove the need for any runtime on the host, including a container engine",
+          "explanation": "False. The host still needs a container engine or hypervisor."
+        },
+        {
+          "key": "d",
+          "text": "Images make the app run faster than a JAR on the same JVM",
+          "explanation": "False. The slides do not claim faster execution."
+        },
+        {
+          "key": "e",
+          "text": "Containers give flexibility that fits the multicloud world",
+          "explanation": "True. Containers give flexibility that fits the multicloud world."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "Images carry their own runtime environment and deploy right out of the box, which fits the multicloud world.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what is the main point of packaging an app as a container or VM image?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It removes the need to test the app",
+          "explanation": "Wrong. Packaging does not replace testing."
+        },
+        {
+          "key": "b",
+          "text": "It makes the packaged app smaller than the equivalent JAR or WAR file",
+          "explanation": "Wrong. An image holds more than the archive, so it is not smaller."
+        },
+        {
+          "key": "c",
+          "text": "It lets the team skip the staging environment",
+          "explanation": "Wrong. Packaging does not remove the staging environment."
+        },
+        {
+          "key": "d",
+          "text": "It gives a reproducible environment for the app",
+          "explanation": "Correct. The code, libraries and settings travel together, which gives a reproducible environment."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The code, libraries and settings travel together, which fixes \"it works on my machine\".",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An organization runs its app in VMs on its private cloud and later moves to a public cloud with a different provider. Which reasons from the lecture explain why VMs are less portable than containers?",
+      "options": [
+        {
+          "key": "a",
+          "text": "VMs cannot run Linux applications",
+          "explanation": "False. VMs run Linux guest OSes; this is not a reason."
+        },
+        {
+          "key": "b",
+          "text": "VMs cannot be built from images",
+          "explanation": "False. VMs are instantiated from images."
+        },
+        {
+          "key": "c",
+          "text": "VM images depend on the hypervisor",
+          "explanation": "True. VMs are tied to the hypervisor."
+        },
+        {
+          "key": "d",
+          "text": "VM images are larger and require more resources",
+          "explanation": "True. VMs are bigger to move."
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "VMs are tied to the hypervisor and are bigger to move.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer says, \"It works on my machine,\" but the app fails on the server because of different library versions. How does a container image address this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It skips compilation on the server",
+          "explanation": "Wrong. The point is the matching environment, not skipping compilation."
+        },
+        {
+          "key": "b",
+          "text": "It packages code, libraries and settings so another machine runs an instance of the same image",
+          "explanation": "Correct. The whole environment is built into an image and transferred, so the run environment matches."
+        },
+        {
+          "key": "c",
+          "text": "It stores the source code on Docker Hub instead of the server",
+          "explanation": "Wrong. Docker Hub stores images, and the fix is about the run environment, not where source code lives."
+        },
+        {
+          "key": "d",
+          "text": "It installs the correct JDK and every library version directly on the server's host OS before each run",
+          "explanation": "Wrong. The host needs only a container engine, not a JDK."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The whole environment is built into an image and transferred, so the run environment matches.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The Compose Specification defines container-based applications. Which elements does it include?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hypervisors: hardware virtualization",
+          "explanation": "False. Hypervisors are not part of Compose."
+        },
+        {
+          "key": "b",
+          "text": "Services: containerized applications",
+          "explanation": "True. Services are the containerized applications."
+        },
+        {
+          "key": "c",
+          "text": "Networks: container communication",
+          "explanation": "True. Networks handle container communication."
+        },
+        {
+          "key": "d",
+          "text": "Volumes: persistent storage",
+          "explanation": "True. Volumes give persistent storage."
+        },
+        {
+          "key": "e",
+          "text": "Configs and secrets",
+          "explanation": "True. Configs hold runtime configuration and secrets hold sensitive data."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Configs hold runtime configuration and secrets hold sensitive data.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about the Compose Specification (compose-spec.io) is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It can only be implemented by Docker Compose",
+          "explanation": "Wrong. Docker Compose is one implementation among others."
+        },
+        {
+          "key": "b",
+          "text": "It is a Windows-only format",
+          "explanation": "Wrong. The spec is platform-agnostic."
+        },
+        {
+          "key": "c",
+          "text": "It is a platform-agnostic standard that different tools can implement",
+          "explanation": "Correct. The spec is a standard that different tools implement."
+        },
+        {
+          "key": "d",
+          "text": "It describes how to build a single container image, so it replaces the Dockerfile entirely",
+          "explanation": "Wrong. Compose defines multi-container apps; images are still built from Dockerfiles."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The spec is a standard; Docker Compose is one implementation.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "According to the lecture, how do you deploy a Docker Compose app on a cloud VM?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Transfer the compose file to the server",
+          "explanation": "True. The server needs the compose file."
+        },
+        {
+          "key": "b",
+          "text": "Rewrite the compose file as a WAR file",
+          "explanation": "False. The compose file is deployed as it is; a WAR is a Java archive."
+        },
+        {
+          "key": "c",
+          "text": "Transfer other configs such as env variables and secrets to the server",
+          "explanation": "True. The server needs the env variables and secrets that the compose file reads."
+        },
+        {
+          "key": "d",
+          "text": "Run `docker compose down` on the server to start the app",
+          "explanation": "False. `docker compose down` stops the services."
+        },
+        {
+          "key": "e",
+          "text": "Run `docker compose up` on the server to start the app",
+          "explanation": "True. `docker compose up` starts the services."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Transfer the compose file and other configs to the server, then start the app there.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the sample compose file, what is the purpose of `volumes: - postgres-data:/var/lib/postgresql/data`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To share the Spring JAR with the database container",
+          "explanation": "Wrong. The volume is mapped to the PostgreSQL data folder, not to the Spring JAR."
+        },
+        {
+          "key": "b",
+          "text": "To give the database persistent storage",
+          "explanation": "Correct. Volumes provide persistent storage, so database files survive when the container is removed."
+        },
+        {
+          "key": "c",
+          "text": "To connect the two containers on one network",
+          "explanation": "Wrong. Networks handle container communication."
+        },
+        {
+          "key": "d",
+          "text": "To store the image in Docker Hub",
+          "explanation": "Wrong. Images go to Docker Hub with `docker push`; a volume is local storage."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Volumes provide persistent storage, so database files survive when the container is removed.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the sample compose file are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The database password is hard-coded in the compose file",
+          "explanation": "False. The `${...}` placeholders keep secrets out of the file."
+        },
+        {
+          "key": "b",
+          "text": "Both services join `app-network`, so they can communicate",
+          "explanation": "True. Containers on the same network can communicate."
+        },
+        {
+          "key": "c",
+          "text": "The `spring-app` service is built from the PostgreSQL image",
+          "explanation": "False. `spring-app` uses the `spring-app:latest` image; `postgres` uses `postgres:16-alpine`."
+        },
+        {
+          "key": "d",
+          "text": "Credentials such as `${POSTGRES_PASSWORD}` are read from environment variables",
+          "explanation": "True. The `${...}` placeholders read the values from environment variables."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The sample file joins both services to `app-network` and reads credentials from environment variables.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the sample compose file, which line checks whether PostgreSQL is ready to accept connections?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`container_name: postgres-db`",
+          "explanation": "Wrong. This only names the container."
+        },
+        {
+          "key": "b",
+          "text": "`image: postgres:16-alpine`",
+          "explanation": "Wrong. This only picks the image."
+        },
+        {
+          "key": "c",
+          "text": "`test: [\"CMD-SHELL\", \"pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}\"]`",
+          "explanation": "Correct. The `healthcheck` test runs `pg_isready`."
+        },
+        {
+          "key": "d",
+          "text": "`networks: - app-network`",
+          "explanation": "Wrong. This only joins the container to the network."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The `healthcheck` test runs `pg_isready`, which `depends_on ... service_healthy` relies on.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the testing environment are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It contains real customer data to make tests realistic",
+          "explanation": "False. Real customer data belongs only in production."
+        },
+        {
+          "key": "b",
+          "text": "It is used by development teams to verify new features and bug fixes",
+          "explanation": "True. Development teams use it to verify new features and bug fixes."
+        },
+        {
+          "key": "c",
+          "text": "It contains test data and mock services",
+          "explanation": "True. It uses test data and mock services, not real data."
+        },
+        {
+          "key": "d",
+          "text": "It can be set up locally",
+          "explanation": "True. The testing environment can be set up locally."
+        },
+        {
+          "key": "e",
+          "text": "It is the live environment serving end users",
+          "explanation": "False. The live environment with real users is production."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "The testing environment is for developers, with test data and mock services.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the staging environment are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is a pre-production environment that closely mirrors the production configuration",
+          "explanation": "True. Staging closely mirrors the production configuration."
+        },
+        {
+          "key": "b",
+          "text": "It is open to all end users so they can try new features",
+          "explanation": "False. Staging is used by internal users, not all end users."
+        },
+        {
+          "key": "c",
+          "text": "It is the first environment a change reaches, before testing",
+          "explanation": "False. Staging sits between testing and production."
+        },
+        {
+          "key": "d",
+          "text": "Access is limited, typically to the development team and stakeholders",
+          "explanation": "True. Staging is used by internal users."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Staging is used by internal users and sits between testing and production.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "What is the correct promotion order of deployment environments?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Staging, testing, production",
+          "explanation": "Wrong. Testing comes before staging."
+        },
+        {
+          "key": "b",
+          "text": "Production, staging, testing",
+          "explanation": "Wrong. This is the reverse order."
+        },
+        {
+          "key": "c",
+          "text": "Testing, production, staging",
+          "explanation": "Wrong. Staging comes before production."
+        },
+        {
+          "key": "d",
+          "text": "Testing, staging, production",
+          "explanation": "Correct. Changes are promoted from testing to staging to production."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Changes are promoted from testing (developers) to staging (internal users) to production (users).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "What does \"environment parity\" mean in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Every environment holds the same real customer data",
+          "explanation": "Wrong. Real data stays only in production."
+        },
+        {
+          "key": "b",
+          "text": "Replicating test, staging and production environments to reduce deployment risks",
+          "explanation": "Correct. Similar environments mean a change that works in staging is more likely to work in production."
+        },
+        {
+          "key": "c",
+          "text": "Giving every developer, internal user and end user the same access rights in all environments",
+          "explanation": "Wrong. Parity is about similar environments, not equal access rights."
+        },
+        {
+          "key": "d",
+          "text": "Deploying to all environments at the same time",
+          "explanation": "Wrong. Changes are still promoted from one environment to the next."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Similar environments mean a change that works in staging is more likely to work in production.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which environment contains real customer data with strict security and access controls?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Production",
+          "explanation": "Correct. Production is the live environment for end users, with real customer data."
+        },
+        {
+          "key": "b",
+          "text": "Staging",
+          "explanation": "Wrong. Staging is pre-production for internal users."
+        },
+        {
+          "key": "c",
+          "text": "Testing",
+          "explanation": "Wrong. Testing uses test data and mock services."
+        },
+        {
+          "key": "d",
+          "text": "Local development",
+          "explanation": "Wrong. Local development is part of testing, with test data."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Production is the live environment for end users.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which definition matches continuous integration?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Deploying every change to production with no human intervention",
+          "explanation": "Wrong. This is continuous deployment."
+        },
+        {
+          "key": "b",
+          "text": "Merging all feature branches into main once at the end of each sprint, then building and testing the merged result",
+          "explanation": "Wrong. CI builds and tests every change, not once per sprint."
+        },
+        {
+          "key": "c",
+          "text": "Automatically building and testing the software in response to every change committed to the repository",
+          "explanation": "Correct. CI is automatic and per commit."
+        },
+        {
+          "key": "d",
+          "text": "Manually building and testing the software before each release",
+          "explanation": "Wrong. CI is automatic, not manual."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "CI is automatic and per commit.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about continuous delivery are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It auto-deploys every change to production with no human gate",
+          "explanation": "False. This describes continuous deployment."
+        },
+        {
+          "key": "b",
+          "text": "It extends continuous integration",
+          "explanation": "True. Continuous delivery builds on CI."
+        },
+        {
+          "key": "c",
+          "text": "It auto-deploys new changes to staging environments",
+          "explanation": "True. New changes are deployed to staging automatically."
+        },
+        {
+          "key": "d",
+          "text": "Deployment to production is manual",
+          "explanation": "True. A human still triggers the production deploy."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Continuous delivery extends CI with automatic deploys to staging; production deploys stay manual.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about continuous deployment are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It requires a manual approval before every production release",
+          "explanation": "False. There is no human intervention."
+        },
+        {
+          "key": "b",
+          "text": "It extends continuous delivery",
+          "explanation": "True. Continuous deployment builds on continuous delivery."
+        },
+        {
+          "key": "c",
+          "text": "Only failed tests prevent a change from being deployed",
+          "explanation": "True. With no human gate, only failed tests stop a deploy."
+        },
+        {
+          "key": "d",
+          "text": "It stops at the staging environment",
+          "explanation": "False. Changes go all the way to production."
+        },
+        {
+          "key": "e",
+          "text": "It accelerates the feedback loop with actual customers",
+          "explanation": "True. Changes reach customers quickly, so feedback comes sooner."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Continuous deployment has no human intervention; changes go all the way to production.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a team's pipeline, every commit is built and tested, then deployed automatically to staging. The product owner clicks \"Approve\" to release to production. Which practice is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Continuous integration only",
+          "explanation": "Wrong. The pipeline also deploys to staging, which goes beyond CI."
+        },
+        {
+          "key": "b",
+          "text": "Continuous deployment",
+          "explanation": "Wrong. Continuous deployment has no manual approval step."
+        },
+        {
+          "key": "c",
+          "text": "Manual deployment with no CI",
+          "explanation": "Wrong. Every commit is built and tested, so CI is in place."
+        },
+        {
+          "key": "d",
+          "text": "Continuous delivery",
+          "explanation": "Correct. Automatic deploy to staging plus a manual production release is continuous delivery."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Automatic deploy to staging plus a manual production release is continuous delivery.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In another team's pipeline, every commit that passes all automated tests goes to production with no human step. Which practice is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Continuous deployment",
+          "explanation": "Correct. No human intervention; only failed tests stop a deployment."
+        },
+        {
+          "key": "b",
+          "text": "Continuous delivery",
+          "explanation": "Wrong. Continuous delivery keeps a manual step for production."
+        },
+        {
+          "key": "c",
+          "text": "Continuous integration only",
+          "explanation": "Wrong. CI alone does not deploy to production."
+        },
+        {
+          "key": "d",
+          "text": "Release planning",
+          "explanation": "Wrong. Release planning is not an automation practice."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "No human intervention; only failed tests stop a deployment.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Static Application Security Testing (SAST) are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is a whitebox testing approach",
+          "explanation": "True. SAST scans the source code, so it is whitebox."
+        },
+        {
+          "key": "b",
+          "text": "It can scan code upon commits in a CI/CD pipeline",
+          "explanation": "True. SAST works on code, so it can run on each commit."
+        },
+        {
+          "key": "c",
+          "text": "The software must be running before it can be scanned",
+          "explanation": "False. SAST does not run the software."
+        },
+        {
+          "key": "d",
+          "text": "It uses a predefined set of rules and might produce many false positives",
+          "explanation": "True. SAST uses predefined rules, which can give many false positives."
+        },
+        {
+          "key": "e",
+          "text": "It needs a suite of test cases to find vulnerabilities",
+          "explanation": "False. SAST needs no test cases."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "SAST is a whitebox approach that scans the code early, for example on each commit.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Dynamic Application Security Testing (DAST) are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is a blackbox testing approach",
+          "explanation": "True. DAST uses inputs and outputs, so it is blackbox."
+        },
+        {
+          "key": "b",
+          "text": "It is a whitebox approach that reads the source code",
+          "explanation": "False. DAST does not read the source code."
+        },
+        {
+          "key": "c",
+          "text": "The software to be tested must be working and running",
+          "explanation": "True. DAST uses inputs and outputs of the running software."
+        },
+        {
+          "key": "d",
+          "text": "It can be used earlier in the development process than SAST",
+          "explanation": "False. It can only be used later than SAST."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "DAST uses inputs and outputs of the running software.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which of the following tools are listed in the lecture as SAST tools?",
+      "options": [
+        {
+          "key": "a",
+          "text": "ZAP",
+          "explanation": "False. ZAP is in the list for the dynamic/later-stage practices."
+        },
+        {
+          "key": "b",
+          "text": "SpotBugs",
+          "explanation": "True. SpotBugs is listed as a SAST tool."
+        },
+        {
+          "key": "c",
+          "text": "Burp Suite",
+          "explanation": "False. Burp Suite is in the list for the dynamic/later-stage practices."
+        },
+        {
+          "key": "d",
+          "text": "PMD",
+          "explanation": "True. PMD is listed as a SAST tool."
+        },
+        {
+          "key": "e",
+          "text": "Snyk Code",
+          "explanation": "True. Snyk Code is listed as a SAST tool."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "SpotBugs, PMD and Snyk Code are the SAST tools on the slide.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "What does Software Component Analysis (SCA) focus on?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Simulating real-life attacks by human testers",
+          "explanation": "Wrong. This is manual penetration testing."
+        },
+        {
+          "key": "b",
+          "text": "Comparing VM and container start-up times",
+          "explanation": "Wrong. SCA is a security scan, not a performance comparison."
+        },
+        {
+          "key": "c",
+          "text": "Scanning open-source dependencies for security vulnerabilities",
+          "explanation": "Correct. SCA scans open-source dependencies, for example with OWASP Dependency-Check."
+        },
+        {
+          "key": "d",
+          "text": "Checking whether the code follows the team's naming conventions and formatting rules",
+          "explanation": "Wrong. SCA looks for security vulnerabilities, not style issues."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "SCA scans open-source dependencies. OWASP Dependency-Check is an example tool listed on the same slide.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which practice has testers exploit and verify a software's vulnerabilities using the tactics of actual attackers?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Software Component Analysis (SCA)",
+          "explanation": "Wrong. SCA scans open-source dependencies."
+        },
+        {
+          "key": "b",
+          "text": "Manual PenTest (MPT)",
+          "explanation": "Correct. Manual penetration testing simulates real-life attacks."
+        },
+        {
+          "key": "c",
+          "text": "Static Application Security Testing (SAST)",
+          "explanation": "Wrong. SAST scans source code with rules; it does not simulate attacks."
+        },
+        {
+          "key": "d",
+          "text": "Continuous integration",
+          "explanation": "Wrong. CI builds and tests each commit; it is not a security practice."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Manual penetration testing simulates real-life attacks. Metasploit is among the tools listed.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "The IBM chart shows the relative cost to fix a defect: design 1, implementation 6.5, testing 15, production 100. Which practice does this support most directly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Running DAST only after release to production",
+          "explanation": "Wrong. Finding defects only in production costs the most (100)."
+        },
+        {
+          "key": "b",
+          "text": "Skipping staging to deploy faster",
+          "explanation": "Wrong. Skipping staging lets more defects reach production, where they cost the most."
+        },
+        {
+          "key": "c",
+          "text": "Fixing all defects only during the testing phase",
+          "explanation": "Wrong. Fixing at testing (15) still costs more than at design or implementation."
+        },
+        {
+          "key": "d",
+          "text": "Shifting security scanning left, e.g. SAST on every commit",
+          "explanation": "Correct. SAST works early in the SDLC, where defects are cheaper to fix."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Defects get far more expensive later, so SAST, which works early in the SDLC, is integrated into CI/CD.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about security scanning in CI/CD.",
+      "options": [
+        {
+          "key": "a",
+          "text": "SAST can only be used after the software is deployed to production",
+          "explanation": "True. This statement is incorrect: SAST is used early."
+        },
+        {
+          "key": "b",
+          "text": "DAST uses inputs and outputs from the running software to detect issues",
+          "explanation": "False. This statement is correct, so do not select it."
+        },
+        {
+          "key": "c",
+          "text": "SCA mainly simulates real-life attacks with human testers",
+          "explanation": "True. This statement is incorrect: simulating attacks is manual pen testing."
+        },
+        {
+          "key": "d",
+          "text": "SAST scans source code and related dependencies",
+          "explanation": "False. This statement is correct, so do not select it."
+        },
+        {
+          "key": "e",
+          "text": "DAST needs no running software because it reads the code statically",
+          "explanation": "True. This statement is incorrect: DAST needs the software running."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The question asks for the incorrect statements. (b) and (d) are correct statements.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lecture's sample GitHub Actions workflow, what triggers the pipeline?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A push to the `main` branch",
+          "explanation": "Correct. `on: push: branches: [ main ]`."
+        },
+        {
+          "key": "b",
+          "text": "A pull request opened against any branch",
+          "explanation": "Wrong. The trigger is a push to `main`, not a pull request."
+        },
+        {
+          "key": "c",
+          "text": "A daily schedule at midnight",
+          "explanation": "Wrong. The workflow has no schedule trigger."
+        },
+        {
+          "key": "d",
+          "text": "A manual click in the Azure portal",
+          "explanation": "Wrong. The workflow deploys to Azure; it is not started from the Azure portal."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "`on: push: branches: [ main ]`.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which is the correct order of steps in the sample CI/CD workflow?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Build and test, checkout, Snyk scan, deploy to Azure, push image",
+          "explanation": "Wrong. Code must be checked out before it can be built."
+        },
+        {
+          "key": "b",
+          "text": "Checkout, push image, build and test, Snyk scan, deploy to Azure",
+          "explanation": "Wrong. The image is pushed only after build and test."
+        },
+        {
+          "key": "c",
+          "text": "Checkout, Snyk scan, set up JDK 21, build and test, log in to Docker Hub, build and push image, log in to Azure, deploy",
+          "explanation": "Correct. Code is checked out and scanned first; the image is built and pushed before Azure deploys it."
+        },
+        {
+          "key": "d",
+          "text": "Log in to Azure, deploy, checkout, build and test, push image",
+          "explanation": "Wrong. Deploying cannot come before the code is built and the image pushed."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Code is checked out and scanned first; the image is built and pushed before Azure deploys it.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "In the sample CI/CD workflow, which values are read from secrets stored in GitHub?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`SNYK_TOKEN`",
+          "explanation": "True. `SNYK_TOKEN` uses the `${{ secrets.NAME }}` syntax."
+        },
+        {
+          "key": "b",
+          "text": "`java-version: '21'`",
+          "explanation": "False. The Java version is plain config."
+        },
+        {
+          "key": "c",
+          "text": "`DOCKER_USERNAME` and `DOCKER_PASSWORD`",
+          "explanation": "True. `DOCKER_USERNAME` and `DOCKER_PASSWORD` use the `${{ secrets.NAME }}` syntax."
+        },
+        {
+          "key": "d",
+          "text": "`branches: [ main ]`",
+          "explanation": "False. The branch is plain config."
+        },
+        {
+          "key": "e",
+          "text": "`AZURE_CREDENTIALS`",
+          "explanation": "True. `AZURE_CREDENTIALS` uses the `${{ secrets.NAME }}` syntax."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "They use the `${{ secrets.NAME }}` syntax. The Java version and branch are plain config.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the sample CI/CD workflow are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It builds and pushes the Docker image to Docker Hub with the `latest` tag",
+          "explanation": "True. The workflow builds the image and pushes it with the `latest` tag."
+        },
+        {
+          "key": "b",
+          "text": "It deploys the Docker image to Azure Container Apps",
+          "explanation": "True. The final step deploys the image to Azure Container Apps."
+        },
+        {
+          "key": "c",
+          "text": "It deploys a JAR file directly to a Tomcat server",
+          "explanation": "False. The image is deployed, not a JAR."
+        },
+        {
+          "key": "d",
+          "text": "It skips the build-and-test step to save time",
+          "explanation": "False. The \"Build and test\" step runs `./mvnw clean test package`."
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explanation": "The workflow pushes the image to Docker Hub and deploys that image to Azure Container Apps.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the sample CI/CD workflow, the step `uses: snyk/actions/maven@master` runs right after checkout. What is it an example of?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A DevSecOps security scan in the CI/CD pipeline",
+          "explanation": "Correct. Scanning on each push, before build, is the shift-left DevSecOps practice."
+        },
+        {
+          "key": "b",
+          "text": "A manual penetration test",
+          "explanation": "Wrong. The Snyk step is automated, not a manual test by people."
+        },
+        {
+          "key": "c",
+          "text": "A deployment to staging",
+          "explanation": "Wrong. The deploy step goes to Azure at the end of the workflow."
+        },
+        {
+          "key": "d",
+          "text": "A Docker Hub login",
+          "explanation": "Wrong. Docker Hub login is a separate, later step."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Scanning on each push, before build, is the shift-left DevSecOps practice.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "According to the lecture, which are ways AI is moving into the CI/CD pipeline?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Code-review bots on pull requests",
+          "explanation": "True. Code-review bots on PRs are a listed use."
+        },
+        {
+          "key": "b",
+          "text": "Final sign-off on production deploys without a human",
+          "explanation": "False. AI should not approve the deploy, so this is not a listed use."
+        },
+        {
+          "key": "c",
+          "text": "Generating pipelines, Dockerfiles and infrastructure as code (IaC)",
+          "explanation": "True. Generating pipelines, Dockerfiles and IaC is a listed use."
+        },
+        {
+          "key": "d",
+          "text": "Triage of failing builds and log or incident summaries",
+          "explanation": "True. Build-failure triage and log/incident summaries are a listed use."
+        },
+        {
+          "key": "e",
+          "text": "Suggesting fixes for security-scan findings",
+          "explanation": "True. Suggesting fixes for scan findings is a listed use."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "AI can write and review the pipeline; it should not approve the deploy.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which guardrails for AI in the CI/CD pipeline does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Let an AI PR review count as the final approval to merge",
+          "explanation": "False. AI PR reviews are a first pass, not a sign-off."
+        },
+        {
+          "key": "b",
+          "text": "Never auto-merge to production without passing tests and a human gate",
+          "explanation": "True. Tests and a human gate must come before production."
+        },
+        {
+          "key": "c",
+          "text": "Keep secrets out of prompts",
+          "explanation": "True. Secrets must not be sent to an AI."
+        },
+        {
+          "key": "d",
+          "text": "Skip review of AI-generated pipelines because the AI already checked them",
+          "explanation": "False. AI-generated pipelines and IaC are reviewed like any other code."
+        }
+      ],
+      "answer": [
+        "b",
+        "c"
+      ],
+      "explanation": "Humans keep the approval gate, and secrets stay out of AI prompts.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement best sums up the lecture's position on AI in CI/CD?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI should not be used anywhere in the pipeline",
+          "explanation": "Wrong. The lecture lists several AI uses in the pipeline."
+        },
+        {
+          "key": "b",
+          "text": "AI can approve production deploys once its review accuracy is shown to be high enough",
+          "explanation": "Wrong. The human gate stays, however accurate the AI is."
+        },
+        {
+          "key": "c",
+          "text": "AI can write and review the pipeline; it shouldn't approve the deploy",
+          "explanation": "Correct. AI can write and review the pipeline, but humans keep the approval gate."
+        },
+        {
+          "key": "d",
+          "text": "AI should replace the automated test suite",
+          "explanation": "Wrong. Passing tests are still required before deploys."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Humans keep the approval gate.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer pastes the workflow file, including the real `AZURE_CREDENTIALS` value, into an AI chat to debug a failing deploy. Which guardrail does this break?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI PR reviews are a first pass, not a sign-off",
+          "explanation": "Wrong. No AI PR review is involved here."
+        },
+        {
+          "key": "b",
+          "text": "Keep secrets out of prompts",
+          "explanation": "Correct. Secrets belong in the secret store, not in AI prompts."
+        },
+        {
+          "key": "c",
+          "text": "Never auto-merge to production without a human gate",
+          "explanation": "Wrong. Nothing is merged here."
+        },
+        {
+          "key": "d",
+          "text": "Environment parity",
+          "explanation": "Wrong. Environment parity is about similar environments, not secrets."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Secrets belong in the secret store, not in AI prompts.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team configures an AI bot to auto-merge its own pull requests into `main`, which deploys straight to production if the build succeeds, with no human approval. What is the main problem according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI bots cannot open pull requests",
+          "explanation": "Wrong. AI bots can open PRs; that is not the problem."
+        },
+        {
+          "key": "b",
+          "text": "The bot should push to staging only and skip the automated tests to save time",
+          "explanation": "Wrong. Skipping tests breaks the guardrail too: passing tests are required."
+        },
+        {
+          "key": "c",
+          "text": "The team should switch to SAST instead",
+          "explanation": "Wrong. SAST is a security scan; it does not replace the human gate."
+        },
+        {
+          "key": "d",
+          "text": "It removes the human gate; AI should not approve the deploy",
+          "explanation": "Correct. Never auto-merge to production without passing tests and a human gate."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Never auto-merge to production without passing tests and a human gate.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about Docker.",
+      "options": [
+        {
+          "key": "a",
+          "text": "A container needs a full guest OS inside it to run",
+          "explanation": "True. This statement is incorrect: containers share the host kernel."
+        },
+        {
+          "key": "b",
+          "text": "Docker is the de facto standard for distributing applications in clouds",
+          "explanation": "False. This statement is correct, so do not select it."
+        },
+        {
+          "key": "c",
+          "text": "Docker Compose is limited to running a single container",
+          "explanation": "True. This statement is incorrect: Compose defines and runs multi-container apps from one config file."
+        },
+        {
+          "key": "d",
+          "text": "A multi-stage build separates the build environment from the runtime environment",
+          "explanation": "False. This statement is correct, so do not select it."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "The question asks for the incorrect statements. (b) and (d) are correct statements.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Before a VM or container can run, what must be built first?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A WAR file",
+          "explanation": "Wrong. A WAR is a Java archive, not what a VM or container runs from."
+        },
+        {
+          "key": "b",
+          "text": "A compose file",
+          "explanation": "Wrong. A compose file describes services that run from images."
+        },
+        {
+          "key": "c",
+          "text": "A registry",
+          "explanation": "Wrong. A registry stores images; it is not built per VM or container."
+        },
+        {
+          "key": "d",
+          "text": "Its image",
+          "explanation": "Correct. VMs and containers run from their images."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"To run VMs/containers, we need to build their images first.\"",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the lecture's single-stage Dockerfile are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The same image is used both to build the app and to run it",
+          "explanation": "True. One `eclipse-temurin:21-jdk` image both builds and runs the app."
+        },
+        {
+          "key": "b",
+          "text": "`COPY . .` copies the project's source code into the image before `RUN ./mvnw clean package` builds it",
+          "explanation": "True. The source code is copied in before the build command."
+        },
+        {
+          "key": "c",
+          "text": "Only the built JAR ends up in the final image; Maven and the source files are left behind",
+          "explanation": "False. Leaving Maven and the source behind is what the multi-stage build adds."
+        },
+        {
+          "key": "d",
+          "text": "The final image is based on a lighter JRE-only image, which keeps it small",
+          "explanation": "False. Using a JRE-only runtime image is what the multi-stage build adds."
+        },
+        {
+          "key": "e",
+          "text": "`ENTRYPOINT` can run `target/app.jar`, because the build output stays in the same image",
+          "explanation": "True. The build output stays in the image, so `target/app.jar` is still there when the container starts."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "A single-stage build keeps all build tools, compilers and dependencies in the final image. Leaving Maven and the source behind, and using a JRE-only runtime image, are what the multi-stage build adds.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about container images and container engines are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Container engines are mainly suited to legacy apps that need strong isolation",
+          "explanation": "False. Legacy apps with strong isolation needs suit VMs."
+        },
+        {
+          "key": "b",
+          "text": "Containers on one host can each run a different OS kernel",
+          "explanation": "False. Containers share the host kernel."
+        },
+        {
+          "key": "c",
+          "text": "Container images allow many containers to run the same app in consistent, isolated environments",
+          "explanation": "True. One image can start many containers that each run the same app in the same environment."
+        },
+        {
+          "key": "d",
+          "text": "Container engines such as Docker are ideal for microservices and cloud apps",
+          "explanation": "True. Container engines are ideal for microservices and cloud apps."
+        },
+        {
+          "key": "e",
+          "text": "Container engines provide isolated environments for different apps on the same OS",
+          "explanation": "True. Containers isolate different apps on the same OS."
+        }
+      ],
+      "answer": [
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Container engines give isolated, consistent environments on one OS and suit microservices and cloud apps.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    }
+  ]
+}
