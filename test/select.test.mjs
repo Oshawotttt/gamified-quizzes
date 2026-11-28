@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { pickNext, pickWeighted, pickBuckets, LARGE_BANK, WEIGHTS, BUCKETS } from "../js/select.js";
+import * as select from "../js/select.js";
+import { pickNext } from "../js/select.js";
 import { statusMap } from "../js/progress.js";
 
 // Deterministic PRNG for repeatable tests.
@@ -33,10 +34,12 @@ function attemptsWithStatuses(questionIds, statuses) {
   return attempts;
 }
 
-test("constants match the spec", () => {
-  assert.equal(LARGE_BANK, 100);
-  assert.deepEqual(WEIGHTS, { unseen: 3, wrong: 6, partial: 4, guessed: 4, right: 1, shown: 1 });
-  assert.deepEqual(BUCKETS, { review: 0.5, unseen: 0.35, known: 0.15 });
+test("only the bucket strategy is exported", () => {
+  assert.ok(!("pickWeighted" in select));
+  assert.ok(!("LARGE_BANK" in select));
+  assert.ok(!("pickBuckets" in select));
+  assert.ok(!("WEIGHTS" in select));
+  assert.ok(!("BUCKETS" in select));
 });
 
 test("empty bank gives null; a one-question bank returns it even if recent", () => {
@@ -44,88 +47,136 @@ test("empty bank gives null; a one-question bank returns it even if recent", () 
   assert.equal(pickNext(["q0001"], [], { recent: ["q0001"], rng: mulberry32(1) }), "q0001");
 });
 
-test("99 ids use the 3-question recent window, 100 ids the 10-question window", () => {
+test("recent window is the last min(10, floor(n / 2)) shown", () => {
   const rng = mulberry32(7);
-  const large = ids(100);
-  const recentLarge = large.slice(0, 10);
-  for (let i = 0; i < 1000; i++) {
-    assert.ok(!recentLarge.includes(pickNext(large, [], { recent: recentLarge, rng })));
+  for (const n of [4, 11, 20, 100]) {
+    const qids = ids(n);
+    const window = Math.min(10, Math.floor(n / 2));
+    const recent = qids.slice(0, window + 1);
+    const banned = recent.slice(-window);
+    const justOutside = recent.at(-window - 1);
+    const picks = new Set();
+    for (let i = 0; i < 1000; i++) picks.add(pickNext(qids, [], { recent, rng }));
+    for (const id of banned) assert.ok(!picks.has(id), `n=${n}: ${id} returned`);
+    assert.ok(picks.has(justOutside), `n=${n}: ${justOutside} never returned`);
   }
-
-  const small = ids(99);
-  const recentSmall = small.slice(0, 10);
-  const fourthFromLast = recentSmall.at(-4);
-  const picks = new Set();
-  for (let i = 0; i < 1000; i++) picks.add(pickNext(small, [], { recent: recentSmall, rng }));
-  assert.ok(picks.has(fourthFromLast));
-  for (const id of recentSmall.slice(-3)) assert.ok(!picks.has(id));
 });
 
-test("pickWeighted: frequency per status follows WEIGHTS and the last 3 recent are never returned", () => {
-  const statuses = ["unseen", "wrong", "partial", "guessed", "right", "shown"];
-  const qids = ids(60);
-  const attempts = attemptsWithStatuses(qids, statuses);
-  const status = statusMap(qids, attempts);
-  const rng = mulberry32(42);
-  const N = 10000;
-
-  // Share per status from WEIGHTS: 10 questions per status, so weight share = w / sum(w).
-  const sum = statuses.reduce((t, s) => t + WEIGHTS[s], 0);
-  const counts = Object.fromEntries(statuses.map((s) => [s, 0]));
-  for (let i = 0; i < N; i++) counts[status.get(pickWeighted(qids, attempts, { recent: [], rng }))]++;
-  for (const s of statuses) {
-    const expected = WEIGHTS[s] / sum;
-    assert.ok(Math.abs(counts[s] / N - expected) <= 0.02, `${s}: ${counts[s] / N} vs ${expected}`);
+test("when every candidate is in recent, a question is still returned", () => {
+  const rng = mulberry32(11);
+  for (const n of [1, 2, 3, 5, 10]) {
+    const qids = ids(n);
+    assert.ok(qids.includes(pickNext(qids, [], { recent: qids, rng })), `n=${n}`);
   }
-
-  const recent = qids.slice(10, 20);
-  const banned = recent.slice(-3);
-  for (let i = 0; i < N; i++) assert.ok(!banned.includes(pickWeighted(qids, attempts, { recent, rng })));
 });
 
-const bucketOf = (s) => (s === "unseen" ? "unseen" : s === "right" || s === "shown" ? "known" : "review");
+const TIER_ALL_SEEN = { correct: 0.10, guessed: 0.35, wrong: 0.55, unseen: 0.00 };
+const TIER_FEW_UNSEEN = { correct: 0.05, guessed: 0.10, wrong: 0.25, unseen: 0.60 };
+const TIER_MANY_UNSEEN = { correct: 0.00, guessed: 0.05, wrong: 0.25, unseen: 0.70 };
+
+/** 100 ids, the first `unseen` of them unseen and the rest answered right. */
+function bankWithUnseen(unseen) {
+  const qids = ids(100);
+  return { qids, attempts: qids.slice(unseen).map((q) => attemptFor(q, "right")) };
+}
+
+test("bucketShares picks the tier by unseen ratio", () => {
+  const cases = [
+    [100, TIER_MANY_UNSEEN],
+    [50, TIER_MANY_UNSEEN],
+    [21, TIER_MANY_UNSEEN],
+    [20, TIER_FEW_UNSEEN],
+    [10, TIER_FEW_UNSEEN],
+    [1, TIER_FEW_UNSEEN],
+    [0, TIER_ALL_SEEN],
+  ];
+  for (const [unseen, expected] of cases) {
+    const { qids, attempts } = bankWithUnseen(unseen);
+    assert.deepEqual(select.bucketShares(qids, attempts), expected, `unseen ratio ${unseen / 100}`);
+  }
+});
+
+test("each tier's shares sum to 1", () => {
+  assert.equal(select.TIERS.length, 3);
+  for (const { shares } of select.TIERS) {
+    const sum = Object.values(shares).reduce((t, v) => t + v, 0);
+    assert.ok(Math.abs(sum - 1) < 1e-9, `sum ${sum}`);
+  }
+});
+
+const BUCKET_OF_STATUS = { right: "correct", shown: "correct", guessed: "guessed", wrong: "wrong", partial: "wrong", unseen: "unseen" };
 
 function bucketFrequencies(qids, attempts, seed) {
   const status = statusMap(qids, attempts);
   const rng = mulberry32(seed);
   const N = 10000;
-  const counts = { review: 0, unseen: 0, known: 0 };
-  for (let i = 0; i < N; i++) counts[bucketOf(status.get(pickBuckets(qids, attempts, { recent: [], rng })))]++;
+  const counts = { correct: 0, guessed: 0, wrong: 0, unseen: 0 };
+  for (let i = 0; i < N; i++) counts[BUCKET_OF_STATUS[status.get(pickNext(qids, attempts, { recent: [], rng }))]]++;
   return Object.fromEntries(Object.entries(counts).map(([k, v]) => [k, v / N]));
 }
 
-test("pickBuckets: bucket frequencies follow BUCKETS, re-normalised when a bucket is empty", () => {
-  const qids = ids(200);
+function assertClose(freq, expected) {
+  for (const b of Object.keys(expected)) {
+    assert.ok(Math.abs(freq[b] - expected[b]) <= 0.02, `${b}: ${freq[b]} vs ${expected[b]}`);
+  }
+}
+
+/** Ids get statuses in blocks: { unseen: 50, wrong: 20, ... } over a bank of the sum. */
+function bankWithCounts(counts) {
+  const statuses = Object.entries(counts).flatMap(([s, k]) => Array(k).fill(s));
+  const qids = ids(statuses.length);
+  const attempts = [];
+  qids.forEach((q, i) => statuses[i] !== "unseen" && attempts.push(attemptFor(q, statuses[i])));
+  return { qids, attempts };
+}
+
+test("each tier: bucket frequencies follow the tier's shares", () => {
   // Uneven bucket sizes on purpose: shares must not depend on them.
-  const all = bucketFrequencies(qids, attemptsWithStatuses(qids, ["unseen", "wrong", "right", "right", "partial", "guessed", "shown", "right"]), 3);
-  for (const b of ["review", "unseen", "known"]) {
-    assert.ok(Math.abs(all[b] - BUCKETS[b]) <= 0.02, `${b}: ${all[b]} vs ${BUCKETS[b]}`);
-  }
+  const allSeen = bankWithCounts({ right: 50, shown: 10, guessed: 15, wrong: 20, partial: 5 });
+  assertClose(bucketFrequencies(allSeen.qids, allSeen.attempts, 3), TIER_ALL_SEEN);
 
-  const noUnseen = bucketFrequencies(qids, attemptsWithStatuses(qids, ["wrong", "right", "partial", "shown"]), 5);
-  const total = BUCKETS.review + BUCKETS.known;
-  assert.equal(noUnseen.unseen, 0);
-  assert.ok(Math.abs(noUnseen.review - BUCKETS.review / total) <= 0.02, `review: ${noUnseen.review}`);
-  assert.ok(Math.abs(noUnseen.known - BUCKETS.known / total) <= 0.02, `known: ${noUnseen.known}`);
+  const fewUnseen = bankWithCounts({ unseen: 10, right: 40, guessed: 30, wrong: 20 });
+  assertClose(bucketFrequencies(fewUnseen.qids, fewUnseen.attempts, 4), TIER_FEW_UNSEEN);
+
+  const manyUnseen = bankWithCounts({ unseen: 50, right: 10, guessed: 20, wrong: 20 });
+  assertClose(bucketFrequencies(manyUnseen.qids, manyUnseen.attempts, 5), TIER_MANY_UNSEEN);
 });
 
-test("pickBuckets: the known pick is the question with the oldest latest attempt", () => {
-  const qids = ids(120);
-  // Every question answered right twice, in an order where q0050's latest attempt is oldest.
-  const order = [...qids.slice(49), ...qids.slice(0, 49)];
+test("a small bank (20 ids) also picks by bucket shares", () => {
+  const small = bankWithCounts({ unseen: 3, right: 5, guessed: 6, wrong: 6 });
+  assertClose(bucketFrequencies(small.qids, small.attempts, 12), TIER_FEW_UNSEEN);
+});
+
+test("few-unseen tier with guessed and wrong empty: unseen and correct split 0.60 : 0.05", () => {
+  const { qids, attempts } = bankWithCounts({ unseen: 10, right: 90 });
+  assertClose(bucketFrequencies(qids, attempts, 6), { unseen: 0.60 / 0.65, correct: 0.05 / 0.65, guessed: 0, wrong: 0 });
+});
+
+test("many-unseen tier: correct only when every candidate is correct", () => {
+  const { qids, attempts } = bankWithCounts({ unseen: 10, right: 10 });
+  const correct = new Set(qids.slice(10));
+  const rng = mulberry32(8);
+  for (let i = 0; i < 1000; i++) assert.ok(!correct.has(pickNext(qids, attempts, { recent: [], rng })));
+  // The 10 unseen are the last 10 shown (window for 20 ids is 10): only correct candidates remain.
+  const recent = qids.slice(0, 10);
+  for (let i = 0; i < 100; i++) assert.ok(correct.has(pickNext(qids, attempts, { recent, rng })));
+});
+
+test("a partial answer not flagged guessed counts in the wrong bucket", () => {
+  const qids = ["partial", "guessed", "right"];
+  const attempts = [attemptFor("partial", "partial"), attemptFor("guessed", "guessed"), attemptFor("right", "right")];
+  assert.equal(attempts[0].guessed, false);
+  const rng = mulberry32(10);
+  const N = 10000;
+  const counts = { partial: 0, guessed: 0, right: 0 };
+  for (let i = 0; i < N; i++) counts[pickNext(qids, attempts, { recent: [], rng })]++;
+  assertClose({ partial: counts.partial / N, guessed: counts.guessed / N, right: counts.right / N }, { partial: 0.55, guessed: 0.35, right: 0.10 });
+});
+
+test("the correct pick is the question with the oldest latest attempt", () => {
+  const qids = ids(20);
+  // Every question answered right twice, in an order where q0010's latest attempt is oldest.
+  const order = [...qids.slice(9), ...qids.slice(0, 9)];
   const attempts = [...qids.map((q) => attemptFor(q, "right")), ...order.map((q) => attemptFor(q, "right"))];
-  assert.equal(pickBuckets(qids, attempts, { recent: [], rng: mulberry32(9) }), "q0050");
-});
-
-test("when every candidate is in recent, a question is still returned", () => {
-  const rng = mulberry32(11);
-  for (let n = 1; n <= 3; n++) {
-    const qids = ids(n);
-    assert.ok(qids.includes(pickWeighted(qids, [], { recent: qids, rng })), `pickWeighted n=${n}`);
-    assert.ok(qids.includes(pickNext(qids, [], { recent: qids, rng })), `pickNext n=${n}`);
-  }
-  for (const n of [1, 5, 10]) {
-    const qids = ids(n);
-    assert.ok(qids.includes(pickBuckets(qids, [], { recent: qids, rng })), `pickBuckets n=${n}`);
-  }
+  assert.equal(pickNext(qids, attempts, { recent: [], rng: mulberry32(9) }), "q0010");
 });
