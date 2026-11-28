@@ -154,22 +154,28 @@ bankStats(questionIds, attempts) => { total, unseen, wrong, partial, guessed, ri
 ## Selection (`js/select.js`)
 
 ```js
-export const LARGE_BANK = 100;
-export const WEIGHTS = { unseen: 3, wrong: 6, partial: 4, guessed: 4, right: 1, shown: 1 };
-export const BUCKETS = { review: 0.5, unseen: 0.35, known: 0.15 };
+// Buckets by status: correct = right|shown, guessed = guessed, wrong = wrong|partial, unseen = unseen.
+// Tiers in this order; the first whose maxUnseen >= the unseen ratio wins. Shares sum to 1.
+export const TIERS = [
+  { maxUnseen: 0,   shares: { correct: 0.10, guessed: 0.35, wrong: 0.55, unseen: 0.00 } },
+  { maxUnseen: 0.2, shares: { correct: 0.05, guessed: 0.10, wrong: 0.25, unseen: 0.60 } },
+  { maxUnseen: 1,   shares: { correct: 0.00, guessed: 0.05, wrong: 0.25, unseen: 0.70 } },
+];
+bucketShares(questionIds, attempts) => { correct: number, guessed: number, wrong: number, unseen: number }
+// shares for the bank's current tier, before re-normalisation over non-empty buckets
 pickNext(questionIds, attempts, { recent: string[], rng: () => number }) => string | null
-pickWeighted(questionIds, attempts, { recent, rng })
-pickBuckets(questionIds, attempts, { recent, rng })
 ```
 
-- `WEIGHTS`: relative chance of one question being picked, by status (weight 6 = 6x as likely as weight 1). Used by `pickWeighted` for every question and by `pickBuckets` inside the review bucket.
-- `BUCKETS`: share of picks from each group, in `pickBuckets` only (0.5 = half of all questions shown come from review, whatever the size of each group).
-- Statuses come from `questionStatus`.
-- `pickNext`: fewer than `LARGE_BANK` ids use `pickWeighted`; `LARGE_BANK` or more use `pickBuckets`. Returns null only when `questionIds` is empty (so do the other two). `recent` defaults to `[]`, `rng` to `Math.random`.
-- `pickWeighted`: weighted random per question by status; excludes the last 3 of `recent`.
-- `pickBuckets`: excludes the last 10 of `recent`. Buckets: review = wrong|partial|guessed, unseen, known = right|shown. Picks a bucket by `BUCKETS`, re-normalised over non-empty buckets; then review: weighted random by `WEIGHTS`; unseen: uniform random; known: the one with the oldest latest attempt (compares positions in the `attempts` array, lower index = older, matching the "latest" rule above).
-- If exclusion empties the candidate set, the exclusion is dropped for that pick.
-- The recent windows (3 and 10) are module constants, not exported.
+- There is one selection strategy, by bucket, for every bank size. All shares live in `TIERS`, the one place to tune them.
+- Statuses come from `questionStatus`. Four buckets: `correct` = status `right` or `shown`; `guessed` = `guessed` (a written answer self-marked partial has status `guessed`, so it is here); `wrong` = `wrong` or `partial`; `unseen` = `unseen`.
+- Unseen ratio = questions with status `unseen` / all bank ids (not only the candidates left after the recent exclusion). An empty bank has unseen ratio 0.
+- Tiers by unseen ratio: above 20% (`correct` 0.00, `guessed` 0.05, `wrong` 0.25, `unseen` 0.70); above 0% up to 20% (0.05, 0.10, 0.25, 0.60); 0%, all seen (0.10, 0.35, 0.55, 0.00).
+- `bucketShares` returns a new object (a copy of the tier's shares), so a caller cannot change `TIERS`.
+- `pickNext` picks a bucket by the tier's shares, re-normalised over non-empty buckets: an empty bucket is never chosen. If every non-empty bucket has share 0 (e.g. the only candidates left are `correct` in the above-20% tier), it picks among the non-empty buckets with equal shares.
+- Pick inside a bucket: `unseen`, `wrong`, `guessed` uniform random; `correct` the question with the oldest latest attempt (compares positions in the `attempts` array, lower index = older, matching the "latest" rule above).
+- Returns null only when `questionIds` is empty (before shares matter). `recent` defaults to `[]`, `rng` to `Math.random`.
+- Recent window: excludes the last `min(10, floor(n / 2))` of `recent`, n = bank size; a window of 0 (bank of 1 question) excludes nothing. If exclusion empties the candidate set, the exclusion is dropped for that pick.
+- The recent window is a module constant, not exported.
 
 ## Session (`js/session.js`)
 

@@ -18,7 +18,7 @@ A static site on GitHub Pages (https://oshawotttt.github.io/gamified-quizzes/). 
 - `banks.js`: DOM-free bank list for the picker: `INDEX_URL`, `bankDir(id)` (the one place `app.js` builds bank and image paths from), `loadIndex` (never rejects), `bankFromUrl`.
 - `marking.js`: `markAnswer`, `questionPoints`.
 - `progress.js`: progress store over a Storage-like object, `questionStatus`, `statusMap`, `bankStats`.
-- `select.js`: `pickNext` and the two strategies.
+- `select.js`: `pickNext`, one bucket strategy with shares by the bank's unseen ratio (`TIERS`, `bucketShares`).
 - `session.js`: DOM-free state machine (`question` -> `feedback`) for one-question-at-a-time practice.
 - `markdown.js`: tiny markdown renderer, images resolved against `banks/<id>`.
 - `app.js`: DOM wiring for `index.html`: the picker screen, the header Banks button and history handling.
