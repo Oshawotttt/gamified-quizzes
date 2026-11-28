@@ -2,19 +2,6 @@
 import { statusMap } from "./progress.js";
 
 /**
- * Relative chance of one question being picked inside the review bucket, by its status.
- * A question with weight 6 is 6x as likely as one with weight 1.
- */
-export const WEIGHTS = { unseen: 3, wrong: 6, partial: 4, guessed: 4, right: 1, shown: 1 };
-
-/**
- * Share of picks that come from each group.
- * 0.5 = half of all questions shown come from review (wrong, partial, guessed),
- * whatever the size of each group. Re-normalised over the non-empty groups.
- */
-export const BUCKETS = { review: 0.5, unseen: 0.35, known: 0.15 };
-
-/**
  * Share of picks from each bucket, by the bank's unseen ratio
  * (questions with status unseen / all bank ids).
  * Buckets: correct = right|shown, guessed = guessed, wrong = wrong|partial, unseen = unseen.
@@ -62,27 +49,26 @@ function weightedChoice(items, weightOf, rng) {
   return items[items.length - 1];
 }
 
-const BUCKET_OF = { wrong: "review", partial: "review", guessed: "review", unseen: "unseen", right: "known", shown: "known" };
+const BUCKET_OF = { right: "correct", shown: "correct", guessed: "guessed", wrong: "wrong", partial: "wrong", unseen: "unseen" };
 
 export function pickNext(questionIds, attempts, { recent = [], rng = Math.random } = {}) {
   if (questionIds.length === 0) return null;
   const status = statusMap(questionIds, attempts);
-  const groups = { review: [], unseen: [], known: [] };
+  const shares = sharesFor(questionIds, status);
+  const groups = { correct: [], guessed: [], wrong: [], unseen: [] };
   for (const id of candidates(questionIds, recent, recentWindow(questionIds.length))) {
     groups[BUCKET_OF[status.get(id)]].push(id);
   }
 
-  const bucket = weightedChoice(
-    Object.keys(BUCKETS).filter((b) => groups[b].length > 0),
-    (b) => BUCKETS[b],
-    rng,
-  );
+  const nonEmpty = Object.keys(groups).filter((b) => groups[b].length > 0);
+  // Every non-empty bucket has share 0: pick between them with equal shares.
+  const allZero = nonEmpty.every((b) => shares[b] === 0);
+  const bucket = weightedChoice(nonEmpty, (b) => (allZero ? 1 : shares[b]), rng);
   const ids = groups[bucket];
 
-  if (bucket === "review") return weightedChoice(ids, (id) => WEIGHTS[status.get(id)], rng);
-  if (bucket === "unseen") return ids[Math.floor(rng() * ids.length)];
+  if (bucket !== "correct") return ids[Math.floor(rng() * ids.length)];
 
-  // known: the question whose latest attempt is oldest (attempts are append-only,
+  // correct: the question whose latest attempt is oldest (attempts are append-only,
   // so a lower index is older).
   const latestIndex = new Map();
   attempts.forEach((a, i) => latestIndex.set(a.qid, i));
