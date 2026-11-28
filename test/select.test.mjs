@@ -37,6 +37,7 @@ function attemptsWithStatuses(questionIds, statuses) {
 test("only the bucket strategy is exported", () => {
   assert.ok(!("pickWeighted" in select));
   assert.ok(!("LARGE_BANK" in select));
+  assert.ok(!("pickBuckets" in select));
   assert.ok(!("WEIGHTS" in select));
   assert.ok(!("BUCKETS" in select));
 });
