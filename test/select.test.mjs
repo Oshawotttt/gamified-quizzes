@@ -104,3 +104,37 @@ test("the known pick is the question with the oldest latest attempt", () => {
   const attempts = [...qids.map((q) => attemptFor(q, "right")), ...order.map((q) => attemptFor(q, "right"))];
   assert.equal(pickNext(qids, attempts, { recent: [], rng: mulberry32(9) }), "q0010");
 });
+
+const TIER_ALL_SEEN = { correct: 0.10, guessed: 0.35, wrong: 0.55, unseen: 0.00 };
+const TIER_FEW_UNSEEN = { correct: 0.05, guessed: 0.10, wrong: 0.25, unseen: 0.60 };
+const TIER_MANY_UNSEEN = { correct: 0.00, guessed: 0.05, wrong: 0.25, unseen: 0.70 };
+
+/** 100 ids, the first `unseen` of them unseen and the rest answered right. */
+function bankWithUnseen(unseen) {
+  const qids = ids(100);
+  return { qids, attempts: qids.slice(unseen).map((q) => attemptFor(q, "right")) };
+}
+
+test("bucketShares picks the tier by unseen ratio", () => {
+  const cases = [
+    [100, TIER_MANY_UNSEEN],
+    [50, TIER_MANY_UNSEEN],
+    [21, TIER_MANY_UNSEEN],
+    [20, TIER_FEW_UNSEEN],
+    [10, TIER_FEW_UNSEEN],
+    [1, TIER_FEW_UNSEEN],
+    [0, TIER_ALL_SEEN],
+  ];
+  for (const [unseen, expected] of cases) {
+    const { qids, attempts } = bankWithUnseen(unseen);
+    assert.deepEqual(select.bucketShares(qids, attempts), expected, `unseen ratio ${unseen / 100}`);
+  }
+});
+
+test("each tier's shares sum to 1", () => {
+  assert.equal(select.TIERS.length, 3);
+  for (const { shares } of select.TIERS) {
+    const sum = Object.values(shares).reduce((t, v) => t + v, 0);
+    assert.ok(Math.abs(sum - 1) < 1e-9, `sum ${sum}`);
+  }
+});

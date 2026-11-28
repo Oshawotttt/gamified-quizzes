@@ -14,6 +14,30 @@ export const WEIGHTS = { unseen: 3, wrong: 6, partial: 4, guessed: 4, right: 1, 
  */
 export const BUCKETS = { review: 0.5, unseen: 0.35, known: 0.15 };
 
+/**
+ * Share of picks from each bucket, by the bank's unseen ratio
+ * (questions with status unseen / all bank ids).
+ * Buckets: correct = right|shown, guessed = guessed, wrong = wrong|partial, unseen = unseen.
+ * Tiers in this order; the first whose maxUnseen >= the unseen ratio wins. Shares sum to 1.
+ */
+export const TIERS = [
+  { maxUnseen: 0, shares: { correct: 0.10, guessed: 0.35, wrong: 0.55, unseen: 0.00 } },
+  { maxUnseen: 0.2, shares: { correct: 0.05, guessed: 0.10, wrong: 0.25, unseen: 0.60 } },
+  { maxUnseen: 1, shares: { correct: 0.00, guessed: 0.05, wrong: 0.25, unseen: 0.70 } },
+];
+
+/** Shares for the bank's current tier, before re-normalisation over non-empty buckets. */
+export function bucketShares(questionIds, attempts) {
+  return sharesFor(questionIds, statusMap(questionIds, attempts));
+}
+
+function sharesFor(questionIds, status) {
+  let unseen = 0;
+  for (const s of status.values()) if (s === "unseen") unseen++;
+  const ratio = questionIds.length ? unseen / questionIds.length : 0;
+  return { ...TIERS.find((t) => t.maxUnseen >= ratio).shares };
+}
+
 /** At most this many of the latest shown questions are excluded from the next pick. */
 const MAX_RECENT = 10;
 
