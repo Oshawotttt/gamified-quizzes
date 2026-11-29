@@ -1,0 +1,703 @@
+{
+  "version": 1,
+  "title": "banana8",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "A pottery studio's API controls its kilns. A junior developer notes that every request to `POST /kilns/3/fire` carries the header `Authorization: Basic ...`. They conclude: \"These requests are already authorized to fire the kiln.\" What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "They are authorized: the `Authorization` header is where the server keeps the list of actions each user may perform",
+          "explanation": "Wrong. The header transports credentials; it does not hold permissions."
+        },
+        {
+          "key": "b",
+          "text": "They are authorized: Basic authentication checks identity and permissions in a single step, so no role check is needed",
+          "explanation": "Wrong. Authentication says who you are; the server must still check permissions."
+        },
+        {
+          "key": "c",
+          "text": "Not necessarily: the header only carries credentials to confirm who the user is; permissions must still be checked",
+          "explanation": "Correct. The header only carries credentials, so permissions must still be checked."
+        },
+        {
+          "key": "d",
+          "text": "Not necessarily: the `Authorization` header is used only for JWTs, and a Basic request sends its credentials in the body",
+          "explanation": "Wrong. Basic authentication sends its credentials in the `Authorization` header."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture warns the terms are confusing: \"Authorization\" is the name of a standard HTTP header, but it is for transporting data (credentials), not for determining permissions. Authentication says who you are; the server must still check roles or permissions to authorize the action.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A bowling alley's lane-booking app is run with this compose file:\n\n```yaml\nservices:\n  mysql:\n    image: mysql:8\n    environment:\n      MYSQL_DATABASE: ${DB_NAME}\n      MYSQL_PASSWORD: ${DB_PASSWORD}\n    volumes:\n      - lanes-data:/var/lib/mysql\n    networks:\n      - lanes-net\n  lanes-api:\n    image: lanes-api:1.4\n    depends_on:\n      - mysql\n    networks:\n      - lanes-net\n```\n\nWhich pairings of part of the file and Compose Specification element are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`mysql` and `lanes-api` under `services:` → services: the containerized applications",
+          "explanation": "True. Services are the containerized applications."
+        },
+        {
+          "key": "b",
+          "text": "`lanes-data:/var/lib/mysql` → networks: lets the two containers talk to each other",
+          "explanation": "False. `lanes-data:/var/lib/mysql` is a volume, not a network."
+        },
+        {
+          "key": "c",
+          "text": "`lanes-net`, listed under both services → networks: container communication",
+          "explanation": "True. Networks give container communication."
+        },
+        {
+          "key": "d",
+          "text": "`lanes-data:/var/lib/mysql` → volumes: persistent storage for the database's data",
+          "explanation": "True. Volumes give persistent storage."
+        },
+        {
+          "key": "e",
+          "text": "`image: lanes-api:1.4` → configs: the runtime configuration of the API",
+          "explanation": "False. An `image:` line just names the image a service runs."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "The Compose Specification defines services (containerized applications), networks (container communication), volumes (persistent storage), configs (runtime configuration) and secrets (sensitive data). `lanes-data:/var/lib/mysql` is a volume, not a network, and an `image:` line just names the image a service runs.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A tailor shop's order system had a SQL injection bug. A developer changes the code to this:\n\n```java\nString sql = \"SELECT * FROM fittings WHERE customer_code = '\" + code + \"'\";\nPreparedStatement ps = conn.prepareStatement(sql);\nResultSet rs = ps.executeQuery();\n```\n\nThey say: \"I switched to `PreparedStatement`, so the injection is fixed.\" Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is fixed, because a `PreparedStatement` parses any query safely, however its SQL string was built",
+          "explanation": "Wrong. Building the string first still mixes the input into the code."
+        },
+        {
+          "key": "b",
+          "text": "It is fixed, as long as `code` is Base64-encoded before it is added to the SQL string",
+          "explanation": "Wrong. Base64 is encoding, not protection."
+        },
+        {
+          "key": "c",
+          "text": "It is not fixed, and the only remedy is to blacklist input that contains `'`, `;` or `DROP`",
+          "explanation": "Wrong. Blacklisting is weak; the fix is a parameterized query."
+        },
+        {
+          "key": "d",
+          "text": "It is not fixed: `code` is still mixed into the SQL; use `customer_code = ?` and `ps.setString(1, code)`",
+          "explanation": "Correct. Use a fixed statement with `?`, filled with `setString`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "SQL injection comes from mixing code and data. The fix is a parameterized query that keeps user input away from the SQL command: a fixed statement with `?`, already parsed, filled with `setString`. Building the string first and then calling `prepareStatement` still mixes the input into the code. Base64 is encoding, not protection, and blacklisting is weak because the number of bad inputs is extremely large.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An escape-room booking app uses this Dockerfile:\n\n```dockerfile\n# ---- Build Stage ----\nFROM eclipse-temurin:21-jdk AS build\nWORKDIR /app\nCOPY . .\nRUN ./mvnw clean package -DskipTests\n\n# ---- Test Stage ----\nFROM build AS test\nRUN ./mvnw test\n\n# ---- Runtime Stage ----\nFROM eclipse-temurin:21-jre AS runtime\nWORKDIR /app\nCOPY --from=build /app/target/*.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]\n```\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Adding a third stage to separate testing from building and running is one of the extra separations the lecture mentions",
+          "explanation": "True. Three or more stages can add separations such as build, test, runtime."
+        },
+        {
+          "key": "b",
+          "text": "The final image still holds Maven and the source code, because the test stage needs them",
+          "explanation": "False. Only the JAR is copied into the runtime stage."
+        },
+        {
+          "key": "c",
+          "text": "Because the first stage uses the JDK, every container started from the final image can compile Java code",
+          "explanation": "False. The runtime stage uses a JRE-only image, so it has no compiler."
+        },
+        {
+          "key": "d",
+          "text": "The runtime stage starts from a lighter JRE-only image, and only the built JAR is copied into it",
+          "explanation": "True. The runtime stage copies only the JAR into a JRE image."
+        },
+        {
+          "key": "e",
+          "text": "Compared with a single-stage build, the final image is smaller, with fewer unnecessary files and less security risk",
+          "explanation": "True. Multi-stage builds give smaller, more secure images."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "Multi-stage builds give smaller, more secure images; 3 or more stages can add separations such as build, test, runtime. The runtime stage uses a JRE-only image and copies only the JAR, so the JDK, Maven and source files are left behind (b and c wrong).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A marathon registration API has this entity and controller:\n\n```java\n@Entity\npublic class Runner {\n    @Id @GeneratedValue private Long id;\n    @NotNull(message = \"Bib name: not null\")\n    @Size(min = 3, max = 20)\n    private String bibName;\n}\n\n@RestController\npublic class RunnerController {\n    @PostMapping(\"/runners\")\n    public Runner register(@RequestBody Runner runner) {   // Version 1\n        return runnerService.register(runner);\n    }\n}\n```\n\nIn Version 2, the parameter is changed to `@Valid @RequestBody Runner runner`. A client posts `{\"bibName\": \"Al\"}`. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In Version 2, Spring returns 401 Unauthorized, because the client sent input that cannot be trusted",
+          "explanation": "False. A failed validation gives 400, not 401."
+        },
+        {
+          "key": "b",
+          "text": "In Version 1, the controller does not validate the body, so the 2-character name is passed on to `runnerService.register`",
+          "explanation": "True. Without `@Valid` the controller does not validate the body."
+        },
+        {
+          "key": "c",
+          "text": "The constraints must be repeated on the controller's parameter, because annotations on entity fields are read only by JPA",
+          "explanation": "False. A failed `@Valid` check throws `MethodArgumentNotValidException`."
+        },
+        {
+          "key": "d",
+          "text": "In Version 2, the failed validation triggers a `MethodArgumentNotValidException`",
+          "explanation": "True. Spring translates the failure to 400 Bad Request."
+        },
+        {
+          "key": "e",
+          "text": "In Version 2, Spring translates the failure into HTTP status 400 (Bad Request)",
+          "explanation": "True. \"Constrain once, validate anywhere\": no need to repeat the constraints."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "`@Valid` tells Spring to check the constraints defined in the entity class. Without it the controller does not validate the body. A failed validation throws `MethodArgumentNotValidException`, which Spring translates to 400 Bad Request, not 401. Bean Validation is \"constrain once, validate anywhere\", so constraints need not be repeated.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A kite festival's ticketing team uses the lecture's sample GitHub Actions workflow without changes. A teammate renames `Dockerfile.spring` to `Dockerfile` in the repository but does not edit the workflow. On the next push to `main`, which step is the first to be directly affected?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Build and push Docker image",
+          "explanation": "Correct. This step names `file: Dockerfile.spring`."
+        },
+        {
+          "key": "b",
+          "text": "Security scan with Snyk",
+          "explanation": "Wrong. The Snyk scan does not use the Dockerfile."
+        },
+        {
+          "key": "c",
+          "text": "Build and test",
+          "explanation": "Wrong. Build and test runs Maven and does not use the Dockerfile."
+        },
+        {
+          "key": "d",
+          "text": "Deploy to Azure Container Apps",
+          "explanation": "Wrong. Deploy comes after build and push, which breaks first."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "In the sample workflow, the \"Build and push Docker image\" step names `file: Dockerfile.spring`, the file with the instructions to build the image. Checkout, the Snyk scan, JDK setup, build and test, and the Docker Hub login do not use that file, so the build-and-push step is the first to break.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A bakery's staff share one till PC. The till app uses Basic HTTP authentication. The manager wants a staff member's access to end at the end of each shift, and to be able to cut off a staff member's access at once, without relying on someone closing the browser. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep Basic: the server can revoke a Basic credential at any time, and it expires after a set period",
+          "explanation": "Wrong. Basic has no built-in expiry or revocation."
+        },
+        {
+          "key": "b",
+          "text": "Keep Basic over HTTPS: HTTPS adds an expiry time to the Base64 credentials in the header",
+          "explanation": "Wrong. HTTPS adds no expiry."
+        },
+        {
+          "key": "c",
+          "text": "Basic has no built-in expiry or revocation and logout is clunky; a short-lived JWT, which can be revoked, fits better",
+          "explanation": "Correct. A short-lived JWT can be blacklisted and revoked."
+        },
+        {
+          "key": "d",
+          "text": "Keep Basic, but store the Base64-encoded password in a cookie, so that deleting the cookie logs the user out",
+          "explanation": "Wrong. Storing the password in a cookie is not the lecture's fix; Basic still has no expiry or revocation."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Basic sends Base64-encoded credentials on every request, with no built-in expiration or revocation, and logout means closing the browser. A JWT is a signed, short-lived token that can be blacklisted and revoked. HTTPS makes Basic acceptable but adds no expiry.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about software packaging.",
+      "options": [
+        {
+          "key": "a",
+          "text": "A WAR file can run on a plain JVM with no web container, because it already contains its JAR files",
+          "explanation": "True. This is incorrect: a WAR needs a web container such as Tomcat or Jetty."
+        },
+        {
+          "key": "b",
+          "text": "A JAR file only needs a JVM installation to run",
+          "explanation": "False. This is correct: a JAR runs on a JVM."
+        },
+        {
+          "key": "c",
+          "text": "An EAR file needs a full-fledged application server, such as WebSphere",
+          "explanation": "False. This is correct: an EAR needs a full application server."
+        },
+        {
+          "key": "d",
+          "text": "With a container image, you do not need to worry whether the host has the right JVM or application server installed",
+          "explanation": "False. This is correct: a container image packages its own runtime."
+        },
+        {
+          "key": "e",
+          "text": "VM images are more portable than container images, because a VM image carries its whole operating system",
+          "explanation": "True. This is incorrect: VMs are less portable, as they depend on the hypervisor and are larger."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "A WAR needs a web container such as Tomcat or Jetty; only a JAR runs on a bare JVM. VMs are less portable than containers: they depend on the hypervisor and are larger. b, c and d are correct statements.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A chess club's app loads members for Spring Security like this:\n\n```java\n@Entity\npublic class Member implements UserDetails {\n    private @Id @GeneratedValue Long id;\n    private String username;\n    private String password;\n    private String authorities;\n    @Override\n    public Collection<? extends GrantedAuthority> getAuthorities() {\n        return Arrays.asList(new SimpleGrantedAuthority(authorities));\n    }\n}\n\n@Repository\npublic interface MemberRepository extends JpaRepository<Member, Long> {\n    Optional<Member> findByUsername(String username);\n}\n\n@Service\npublic class MemberDetailsService implements UserDetailsService {\n    private MemberRepository members;\n    public MemberDetailsService(MemberRepository members) {\n        this.members = members;\n    }\n    @Override\n    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {\n        return members.findByUsername(username)\n            .orElseThrow(() -> new UsernameNotFoundException(\"Member '\" + username + \"' not found\"));\n    }\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Because `Member` implements `UserDetails`, Spring Security keeps every member in an `HttpSession` and never queries the repository",
+          "explanation": "False. Nothing keeps members in a session; the service queries the repository."
+        },
+        {
+          "key": "b",
+          "text": "`MemberDetailsService` loads member details from the database through Spring Data JPA",
+          "explanation": "True. The service loads members with Spring Data JPA."
+        },
+        {
+          "key": "c",
+          "text": "If no member has the given username, `loadUserByUsername` throws `UsernameNotFoundException`",
+          "explanation": "True. It throws `UsernameNotFoundException` when none is found."
+        },
+        {
+          "key": "d",
+          "text": "`SimpleGrantedAuthority` is the Java class that represents the member's authority or role",
+          "explanation": "True. `SimpleGrantedAuthority` represents authorities or roles."
+        },
+        {
+          "key": "e",
+          "text": "Spring Security detects a `UserDetailsService` bean and a `PasswordEncoder` bean, and configures HTTP Basic authentication to use them",
+          "explanation": "True. Spring Security wires these beans into HTTP Basic."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "The lecture's `UserDetailsService` loads user details from a DB with Spring Data JPA (`findByUsername`) and throws `UsernameNotFoundException` when none is found. `SimpleGrantedAuthority` represents authorities or roles. Spring Security auto-detects and wires `UserDetailsService` and `PasswordEncoder` beans into HTTP Basic. Nothing keeps members in a session instead of querying (a wrong).",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A plant nursery's team uses the lecture's sample GitHub Actions workflow without changes. A developer pushes three commits to the branch `feature/seed-catalog`. No build runs and no Snyk scan happens. Why?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`SNYK_TOKEN` is stored as a secret, and secrets can only be read by workflows on feature branches",
+          "explanation": "Wrong. Nothing limits secrets to feature branches; the trigger is the problem."
+        },
+        {
+          "key": "b",
+          "text": "The workflow is triggered only by pushes to the `main` branch",
+          "explanation": "Correct. The trigger is `on: push: branches: [ main ]`."
+        },
+        {
+          "key": "c",
+          "text": "`runs-on: ubuntu-latest` limits the workflow to commits pushed from Linux machines",
+          "explanation": "Wrong. `runs-on` picks the runner machine, not where commits come from."
+        },
+        {
+          "key": "d",
+          "text": "The workflow runs only when the Docker Hub secrets in GitHub are changed",
+          "explanation": "Wrong. The workflow is triggered by pushes to `main`."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The sample workflow starts with `on: push: branches: [ main ]`, so it triggers only on pushes to the main branch. Pushes to a feature branch start nothing.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An AI coding assistant writes this for a beekeeping supply shop:\n\n```java\n@RestController\npublic class HiveOrderController {\n    private static final String DB_PASSWORD = \"Qu33nB33!2025\";\n\n    @GetMapping(\"/admin/orders\")\n    public List<Order> search(@RequestParam String region) throws SQLException {\n        Connection conn = DriverManager.getConnection(DB_URL, \"admin\", DB_PASSWORD);\n        String sql = \"SELECT * FROM orders WHERE region = '\" + region + \"'\";\n        ResultSet rs = conn.createStatement().executeQuery(sql);\n        ...\n    }\n}\n```\n\nThe security configuration it wrote has `.requestMatchers(\"/admin/**\").permitAll()`. Which of the lecture's common weaknesses of AI-generated code can be seen in this code?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Vulnerable or outdated dependencies",
+          "explanation": "False. No dependency list is shown."
+        },
+        {
+          "key": "b",
+          "text": "Hard-coded secrets",
+          "explanation": "True. `DB_PASSWORD` is a hard-coded secret."
+        },
+        {
+          "key": "c",
+          "text": "Missing input validation",
+          "explanation": "True. `region` goes straight into the SQL string."
+        },
+        {
+          "key": "d",
+          "text": "Missing authentication or authorization checks",
+          "explanation": "True. `/admin/**` is `permitAll()`."
+        },
+        {
+          "key": "e",
+          "text": "Weak or outdated cryptography",
+          "explanation": "False. The code uses no cryptography."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "The lecture lists common weaknesses of AI-generated code: missing input validation (here `region` goes straight into the SQL string), hard-coded secrets (`DB_PASSWORD`), weak or outdated cryptography, vulnerable or outdated dependencies, and missing authentication or authorization checks (`/admin/**` is `permitAll()`). The code uses no cryptography and shows no dependency list, so a and e cannot be seen.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture's sample workflow runs `./mvnw clean test package` in its \"Build and test\" step. The later \"Build and push Docker image\" step uses a Dockerfile whose build stage runs `./mvnw clean package -DskipTests`. A reviewer says: \"The image is built from untested code!\" Which reply fits best?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Right: drop `-DskipTests`, because the image build is the only place in this workflow where tests run",
+          "explanation": "Wrong. The \"Build and test\" step already runs the tests."
+        },
+        {
+          "key": "b",
+          "text": "Right: `-DskipTests` also turns off the Snyk scan, so the code inside the image was never scanned",
+          "explanation": "Wrong. Snyk is a separate, earlier step, not affected by `-DskipTests`."
+        },
+        {
+          "key": "c",
+          "text": "Not quite: Docker runs the tests automatically each time a container is started from the image",
+          "explanation": "Wrong. Docker does not run tests when a container starts."
+        },
+        {
+          "key": "d",
+          "text": "Not quite: the \"Build and test\" step already ran the tests; the Dockerfile skips them for speed",
+          "explanation": "Correct. The tests already ran; the Dockerfile skips them for speed."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The sample workflow builds and tests with Maven (`./mvnw clean test package`) before it builds and pushes the image. The Dockerfile's build stage skips tests for speed, as the lecture says; the tests have already run in the pipeline. Snyk is a separate, earlier step and is not affected by `-DskipTests`.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A recording studio's booking API returns HTTP 500 with a full Java stack trace whenever a booking ID does not exist. The trace names internal classes and database tables. What does the lecture suggest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Leave it as is, because a detailed stack trace helps API clients to fix their own requests",
+          "explanation": "Wrong. Error responses should not reveal too much about the system structure."
+        },
+        {
+          "key": "b",
+          "text": "Add `@ExceptionHandler` methods in a `@ControllerAdvice` class to return friendly messages that hide system structure",
+          "explanation": "Correct. `@ControllerAdvice` with `@ExceptionHandler` gives friendly messages app-wide."
+        },
+        {
+          "key": "c",
+          "text": "Catch every exception in each controller and return 200 OK with an empty body, so callers cannot tell an error happened",
+          "explanation": "Wrong. Hiding errors behind 200 OK breaks proper status codes."
+        },
+        {
+          "key": "d",
+          "text": "Set `SessionCreationPolicy.STATELESS`, which stops Spring from putting stack traces into error responses",
+          "explanation": "Wrong. `STATELESS` is about sessions, not error messages."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Exception handling methods annotated with `@ExceptionHandler` are used to not reveal too much about the system structure and to give friendly error messages. A class annotated with `@ControllerAdvice` handles exceptions for the entire app, not just one controller.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about continuous integration, delivery and deployment.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Continuous delivery extends continuous deployment by adding a manual approval step before production",
+          "explanation": "True. This is incorrect: it is reversed; deployment extends delivery."
+        },
+        {
+          "key": "b",
+          "text": "Continuous integration automatically builds and tests the software in response to every change committed to the repository",
+          "explanation": "False. This is correct: CI builds and tests every change."
+        },
+        {
+          "key": "c",
+          "text": "Continuous integration deploys every commit to production automatically, with no human intervention",
+          "explanation": "True. This is incorrect: CI does not deploy to production."
+        },
+        {
+          "key": "d",
+          "text": "In continuous delivery, new changes are deployed to staging automatically and to production manually",
+          "explanation": "False. This is correct: delivery deploys to staging automatically and to production manually."
+        },
+        {
+          "key": "e",
+          "text": "In continuous deployment, a human still signs off each release, so failed tests or a missing sign-off can stop a deployment",
+          "explanation": "True. This is incorrect: continuous deployment has no human intervention."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Continuous delivery extends continuous integration, and continuous deployment extends continuous delivery (a is reversed). CI builds and tests every change; it does not deploy to production (c). Continuous deployment has no human intervention: only failed tests prevent deployment (e). b and d are correct statements.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "An ice rink's booking API grows from one server to six behind a load balancer. Users now seem to be logged out at random, because each user's HTTP session lives in the memory of the one server that created it. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sessions are hard to scale across many servers; REST APIs should be stateless, e.g. the `STATELESS` policy with JWTs",
+          "explanation": "Correct. REST APIs should be stateless; sessions cause scaling problems."
+        },
+        {
+          "key": "b",
+          "text": "Give every server enough memory to hold the sessions of all users, so that each server can serve any request",
+          "explanation": "Wrong. The lecture's fix is statelessness, not bigger servers."
+        },
+        {
+          "key": "c",
+          "text": "Use Basic authentication together with sessions, because Base64 credentials are shared between servers automatically",
+          "explanation": "Wrong. Basic credentials are not shared server state; sessions still cause the problem."
+        },
+        {
+          "key": "d",
+          "text": "Put the session ID in a JWT payload, so that every server still looks up the user's session on each request",
+          "explanation": "Wrong. JWTs are self-contained, so servers need not look up sessions."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "REST API services should be stateless; sessions cause scaling problems because session data must be managed across many servers. Spring Security's `STATELESS` policy never creates an `HttpSession`, and JWTs are stateless and self-contained, so servers need not store session information.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A pet-grooming app is deployed to staging. A tool in the pipeline sends hundreds of crafted HTTP requests to the running app and checks the responses for signs of vulnerabilities. It never looks at the source code. Which technique is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Dynamic Application Security Testing (DAST)",
+          "explanation": "Correct. DAST uses a running app's inputs and outputs."
+        },
+        {
+          "key": "b",
+          "text": "Static Application Security Testing (SAST)",
+          "explanation": "Wrong. SAST scans source code without running it."
+        },
+        {
+          "key": "c",
+          "text": "Software component analysis (SCA)",
+          "explanation": "Wrong. SCA scans open-source dependencies."
+        },
+        {
+          "key": "d",
+          "text": "Manual penetration testing (MPT)",
+          "explanation": "Wrong. MPT uses human testers who simulate real attacks."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "DAST is a blackbox approach: the software must be working and running, and the tool uses its inputs and outputs to detect issues. SAST scans source code without running it, SCA scans open-source dependencies, and MPT uses human testers who simulate real attacks.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about authentication options for REST services match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "With an API key, a uniquely generated value is assigned to each first-time user and then put in the HTTP header of requests",
+          "explanation": "True. An API key is a unique value put in the HTTP header."
+        },
+        {
+          "key": "b",
+          "text": "An API key is a cryptographically signed token that carries the user's claims and expires automatically",
+          "explanation": "False. A JWT, not an API key, is the signed token with claims and expiry."
+        },
+        {
+          "key": "c",
+          "text": "The lecture describes API keys as good for \"read only\" requests",
+          "explanation": "True. The lecture calls API keys good for \"read only\" requests."
+        },
+        {
+          "key": "d",
+          "text": "With Bearer HTTP authentication, the token is sent in the HTTP header",
+          "explanation": "True. Bearer authentication sends the token in the header."
+        },
+        {
+          "key": "e",
+          "text": "Basic authentication sends the username and password encrypted with the server's public key",
+          "explanation": "False. Basic credentials are only Base64-encoded."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "An API key is a uniquely generated value assigned to each first-time user and put in the HTTP header; the lecture calls it good for \"read only\" requests. Bearer authentication sends the token in the HTTP header. A JWT, not an API key, is the signed token with claims and an expiration time. Basic credentials are only Base64-encoded, not encrypted.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A choir's rehearsal-scheduling app runs `docker compose up` on an Azure cloud VM. The VM shares a physical server with other customers' VMs. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each container started by Compose boots its own guest OS, so the containers are as isolated from each other as separate VMs",
+          "explanation": "False. Containers share the kernel; they do not boot a guest OS each."
+        },
+        {
+          "key": "b",
+          "text": "Running containers inside a VM is a valid setup; the lecture shows VMs used together with containers",
+          "explanation": "True. The lecture shows VMs running a Docker Engine with containers."
+        },
+        {
+          "key": "c",
+          "text": "The containers on this VM share the VM's operating system kernel",
+          "explanation": "True. Containers share the kernel of the OS they run on."
+        },
+        {
+          "key": "d",
+          "text": "Containers can run only on bare-metal servers, so the hypervisor under the VM must be removed first",
+          "explanation": "False. Containers can run on bare metal or inside VMs."
+        },
+        {
+          "key": "e",
+          "text": "Before running the command, the team transfers the compose file and other configs, such as environment variables and secrets, to the VM",
+          "explanation": "True. Transfer the compose file and configs, then run `docker compose up`."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The lecture's \"Your Datacenter or VPC\" diagram shows VMs running a Docker Engine with containers, so containers can run on bare metal or inside VMs. Containers share the kernel of the OS they run on, here the VM's; they do not boot a guest OS each. To deploy Compose on a cloud VM, transfer the compose file and other configs (env variables, secrets), then run `docker compose up`.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An orchard co-op runs one authorization server and three resource servers. The authorization server signs each JWT with its private key. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The private key must be copied to every resource server, because a signature can only be checked with the key that made it",
+          "explanation": "False. The private key stays with the signer."
+        },
+        {
+          "key": "b",
+          "text": "A resource server verifies the signature with the authorization server's public key, as in the lecture's digital-signature example",
+          "explanation": "True. The receiver verifies with the sender's public key."
+        },
+        {
+          "key": "c",
+          "text": "Because the token is signed, it never expires, so the user never has to sign in again",
+          "explanation": "False. Tokens have an expiration date."
+        },
+        {
+          "key": "d",
+          "text": "If a user changes the payload, the signature no longer matches, so the change is detected",
+          "explanation": "True. Modifying the token breaks the signature."
+        },
+        {
+          "key": "e",
+          "text": "The payload's claims are encrypted, so a user who holds the token cannot read their own role",
+          "explanation": "False. Each section is only base64url-encoded, so the claims are readable."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "A JWT is signed, e.g. with asymmetric encryption. In the lecture's digital signature example, the sender signs with its private key and the receiver verifies with the sender's public key, so the private key stays with the signer. If anyone modifies the token, the signatures do not match. Tokens have an expiration date, after which the user must sign in again. Each section is only base64url-encoded, so the claims are readable.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team moves its app from its own on-premises servers to Infrastructure as a Service (IaaS). Based on the lecture's X-as-a-Service diagram, which layers does the cloud provider now manage instead of the team?",
+      "options": [
+        {
+          "key": "a",
+          "text": "OS",
+          "explanation": "False. In IaaS the user still manages the OS."
+        },
+        {
+          "key": "b",
+          "text": "Servers",
+          "explanation": "True. The provider manages servers in IaaS."
+        },
+        {
+          "key": "c",
+          "text": "Virtualization",
+          "explanation": "True. The provider manages virtualization in IaaS."
+        },
+        {
+          "key": "d",
+          "text": "Storage",
+          "explanation": "True. The provider manages storage in IaaS."
+        },
+        {
+          "key": "e",
+          "text": "Network",
+          "explanation": "True. The provider manages the network in IaaS."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "On premises, users manage every layer. In IaaS, the provider manages virtualization, servers, storage and network, while the user still manages the OS, libraries, data and applications.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    }
+  ]
+}

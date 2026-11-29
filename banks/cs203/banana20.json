@@ -1,0 +1,706 @@
+{
+  "version": 1,
+  "title": "banana20",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A fairground app has two versions of the same class.\n\n```java\n// Version 1\npublic class Carousel {\n    private MusicBox musicBox;\n    public Carousel() {\n        this.musicBox = new MusicBox();\n    }\n}\n\n// Version 2\npublic class Carousel {\n    private MusicBox musicBox;\n    public Carousel(MusicBox musicBox) {\n        this.musicBox = musicBox;\n    }\n}\n```\n\nWhich statements about Inversion of Control (IoC) are correct, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In Version 1, `Carousel` controls the instantiation of its own dependency by constructing it directly",
+          "explanation": "True. Normally an object constructs its own dependencies."
+        },
+        {
+          "key": "b",
+          "text": "In Version 2, `Carousel` must first look up where the music box is located before it can use it",
+          "explanation": "False. With DI the object need not look up its dependencies."
+        },
+        {
+          "key": "c",
+          "text": "Version 2 is the inverse of Version 1: the dependency is supplied to `Carousel` instead of being created by it",
+          "explanation": "True. IoC is the inverse: the dependency is supplied."
+        },
+        {
+          "key": "d",
+          "text": "Version 1 follows the Hollywood Principle, \"Don't call us, we'll call you\", because `Carousel` calls the constructor itself",
+          "explanation": "False. The Hollywood Principle describes IoC, which fits Version 2."
+        },
+        {
+          "key": "e",
+          "text": "Dependency injection, as used in Version 2, implements IoC",
+          "explanation": "True. DI implements IoC."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Normally an object controls the instantiation of its dependencies by constructing them directly (Version 1). Inversion of Control is the inverse: the dependency is supplied to the object (Version 2), and dependency injection implements IoC. With DI the object has no need to look up its dependencies (b is wrong). The Hollywood Principle, \"Don't call us, we'll call you\", describes IoC, so it fits Version 2, not Version 1 (d is wrong).",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A circus ticket-kiosk app has nine classes. Each one creates its own printer in its constructor with `this.printer = new ReceiptPrinter();`. The `ReceiptPrinter` constructor is now changed to `public ReceiptPrinter(PaperRoll roll)`. Based on the lecture's plain-Java `Car`/`Driver` example, which statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nothing breaks, because the nine classes depend on `ReceiptPrinter` only loosely through its constructor",
+          "explanation": "Wrong. Hard-coded creation is tight coupling, not loose."
+        },
+        {
+          "key": "b",
+          "text": "Only `ReceiptPrinter` must change, because each of the nine classes can look up a working printer by itself",
+          "explanation": "Wrong. Each class creates its own printer with `new`, so each must change."
+        },
+        {
+          "key": "c",
+          "text": "The code breaks and must be changed in many places, because each class hard-codes how its dependency is created",
+          "explanation": "Correct. Each class hard-codes how its dependency is created."
+        },
+        {
+          "key": "d",
+          "text": "Only the unit tests break; the nine classes still compile, because Java supplies a default `PaperRoll` argument",
+          "explanation": "Wrong. Java supplies no default constructor argument; the code breaks."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture's `Car` creates `new Driver()` itself. When `Driver` changes (it now needs a `License`), \"the code will break\" and \"we need to change the code in many places\". This is tightly coupled code: a hard-coded reference to the dependency's implementation. Each of the nine classes calls the old constructor, so each must change.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team wires all its objects by hand through constructors, as in the lecture's `Car(Driver injectedDriver)` example. It asks why it should adopt a DI framework such as Spring. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Hand-written constructor injection is not dependency injection at all; DI only exists inside a framework",
+          "explanation": "False. Plain-Java constructor injection is already DI."
+        },
+        {
+          "key": "b",
+          "text": "DI frameworks give a large-scale, efficient implementation of dependency injection",
+          "explanation": "True. DI frameworks give large-scale, efficient DI."
+        },
+        {
+          "key": "c",
+          "text": "With a DI framework, each object must know the location and class of its dependencies",
+          "explanation": "False. With DI, objects need not know where dependencies are."
+        },
+        {
+          "key": "d",
+          "text": "DI frameworks take care of the handling of common issues",
+          "explanation": "True. DI frameworks handle common issues."
+        },
+        {
+          "key": "e",
+          "text": "Spring deals with the plumbing work, so you only need to care about your domain problem",
+          "explanation": "True. Spring deals with the plumbing work."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "\"Why need DI frameworks? Large scale, efficient implementation; handling of common issues.\" Spring \"deals with the plumbing work, so you only need to care about your domain problem\". The plain-Java `Car(Driver injectedDriver)` is already DI, and DI is \"not limited to a specific framework\" (a is wrong). With DI, objects need not know the location or class of their dependencies (c is wrong).",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer says: \"I do loop engineering now. I still type every prompt to the agent and wait for each reply, but my prompts are far better than before.\" According to the lecture, what has she missed?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nothing: loop engineering is another name for writing better prompts for the model",
+          "explanation": "Wrong. Better prompts are only the bottom layer."
+        },
+        {
+          "key": "b",
+          "text": "Loop engineering means designing the system that prompts the agent for you, moving you from inside the loop to outside it",
+          "explanation": "Correct. Design the system that prompts the agent for you."
+        },
+        {
+          "key": "c",
+          "text": "Loop engineering replaces the prompt, context and harness layers, so the quality of her prompts no longer matters",
+          "explanation": "Wrong. The layers stack; they don't replace."
+        },
+        {
+          "key": "d",
+          "text": "Loop engineering means the agent prompts the human line by line, so she should stop writing prompts herself",
+          "explanation": "Wrong. The loop prompts the agent, not the human."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Loop engineering: \"stop prompting the agent line by line — design the system that prompts it for you\". You move from inside the loop (the human clock) to outside it (the person who builds the loop). Better prompts are only the bottom layer; the layers \"stack, they don't replace\", so c is also wrong.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team runs two coding-agent jobs. Job A checks a dev server on one developer's laptop every minute and reads files that exist only on that laptop. Job B scans new issues and open pull requests every night. Which statements match the lecture's \"Scheduling: Local vs. Cloud\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Job A fits a local `/loop`, which can see local files, as long as the laptop stays on",
+          "explanation": "True. Local `/loop` sees local files while the machine is on."
+        },
+        {
+          "key": "b",
+          "text": "Job A should move to a cloud schedule, since cloud schedules can run every minute",
+          "explanation": "False. Cloud schedules have about a 1-hour minimum."
+        },
+        {
+          "key": "c",
+          "text": "A local `/loop` keeps running after the laptop's lid is closed",
+          "explanation": "False. A local `/loop` stops when the lid is closed."
+        },
+        {
+          "key": "d",
+          "text": "A mature loop uses only one kind of scheduling, so the team should pick local or cloud for both jobs",
+          "explanation": "False. A mature loop uses both."
+        },
+        {
+          "key": "e",
+          "text": "Job B fits a cloud schedule, which runs with the machine off, with a minimum interval of about an hour",
+          "explanation": "True. Cloud runs with the machine off, about hourly."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "Local (`/loop`): the machine must stay on, about a 1-minute interval, and it can see your local files, so it suits Job A (and stops when the lid is closed). Cloud schedules run with the machine off, but at about a 1-hour minimum, so they suit the nightly Job B and cannot run every minute. \"A mature loop uses both: local for tight inner checks, cloud for the overnight sweep\" (d is wrong).",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture's \"Stay the Engineer\" slide, loops make code generation nearly free. What becomes the scarce resource?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Tokens, since every loop sooner or later runs into a hard budget cap",
+          "explanation": "Wrong. The lecture names judgment, not tokens."
+        },
+        {
+          "key": "b",
+          "text": "Typing speed, since a human still has to write most of the code",
+          "explanation": "Wrong. Generation is nearly free; typing is not the bottleneck."
+        },
+        {
+          "key": "c",
+          "text": "Compute, since each parallel agent needs its own isolated worktree",
+          "explanation": "Wrong. The lecture names judgment, not compute."
+        },
+        {
+          "key": "d",
+          "text": "Judgment",
+          "explanation": "Correct. Judgment becomes the scarce resource."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"Loops make generation nearly free — so judgment becomes the scarce resource.\" A loop is a faithful multiplier: it amplifies the understanding (or the laziness) its builder brings.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A new teammate on a ski school's booking app cannot find where the `SlopeMap` inside `LessonPlanner` comes from. No code in the project calls `new SlopeMap(...)`; Spring injects it at start-up. Which point from the lecture's \"Dependency Injection: Characteristics\" slide does this illustrate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A drawback of DI: the code can be difficult to read and debug",
+          "explanation": "Correct. DI code can be difficult to read and debug."
+        },
+        {
+          "key": "b",
+          "text": "A circular dependency, which the DI container detects at runtime",
+          "explanation": "Wrong. Nothing in the scenario is circular."
+        },
+        {
+          "key": "c",
+          "text": "A benefit of DI: stub or mock objects can be used in unit tests",
+          "explanation": "Wrong. The scenario is about readability, not mocking."
+        },
+        {
+          "key": "d",
+          "text": "Tight coupling: `LessonPlanner` holds a hard-coded reference to `SlopeMap`",
+          "explanation": "Wrong. There is no hard-coded `new`."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The \"Dependency Injection: Characteristics\" slide lists two drawbacks: code that is difficult to read and debug, and dependence on a DI framework. Because the container wires `SlopeMap` in at start-up, nothing in the code shows where it comes from. This is not tight coupling (no hard-coded `new`), and nothing in the scenario is circular.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team spent three weeks building a parade-route module for a lantern festival's planning app. In review, Priya sees that its design will be hard to extend, but approves it anyway: \"We've already put so much into it. Asking for rework now would waste all that effort.\" According to the lecture's \"To Pair or Not To Pair\" slide, what is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A sloppy code review practice: the sunk cost fallacy",
+          "explanation": "Correct. Reluctant to cause rework for what was already invested."
+        },
+        {
+          "key": "b",
+          "text": "The rule of 3: a design should be refactored only the third time it is reused in the codebase",
+          "explanation": "Wrong. The rule of three is about refactoring duplicated code."
+        },
+        {
+          "key": "c",
+          "text": "Keyboard hogging, because one reviewer alone controls the outcome of the review",
+          "explanation": "Wrong. Keyboard hogging is a pairing DON'T."
+        },
+        {
+          "key": "d",
+          "text": "Refused bequest, because the new module does not use everything it inherits from the old one",
+          "explanation": "Wrong. Refused bequest is about inheritance."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The \"To Pair or Not To Pair\" slide lists sloppy code review practices: coder and reviewer relying too much on each other, and the \"sunk cost fallacy: reluctant to cause rework for what the team already invested in\". Priya approves weak work only because of the effort already spent.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An athletics club's app has this method. It returns the correct distance for every input.\n\n```java\nint trackDistance(int laps, int trackType) {\n    if (trackType == 1) {\n        laps = laps * 200;\n    } else {\n        laps = laps * 400;\n    }\n    return laps;\n}\n```\n\nWhich statements match the lecture's slide on these code smells?",
+      "options": [
+        {
+          "key": "a",
+          "text": "These smells are bugs: the method is technically incorrect and must be fixed before release",
+          "explanation": "False. Smells might not be bugs."
+        },
+        {
+          "key": "b",
+          "text": "`laps` is reused: it first holds a number of laps, then a distance in metres, though each variable should have one clear purpose",
+          "explanation": "True. Each variable should have one clear purpose."
+        },
+        {
+          "key": "c",
+          "text": "`200` and `400` are magic numbers; they should be declared as named constants",
+          "explanation": "True. Magic numbers should be named constants."
+        },
+        {
+          "key": "d",
+          "text": "A fix is to introduce a new variable, such as `int metres`, for the distance",
+          "explanation": "True. Introduce new variables when needed."
+        },
+        {
+          "key": "e",
+          "text": "Reusing `laps` is fine, because a parameter may be changed freely once its value has been read",
+          "explanation": "False. Reusing variables is a smell."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Smell \"reuse variables\": each variable should have one clear purpose; introduce new variables when needed (the slide's example reuses `dayOfMonth`). Smell \"magic numbers\": constants that appear with no explanation should be declared as named constants. Smells might not be bugs and are not technically incorrect; the method here returns the right result (a is wrong).",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the **INCORRECT** statements about code smells and technical debt, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "A code smell is always a bug, so code that has a smell is technically incorrect",
+          "explanation": "True. This is incorrect: smells might not be bugs."
+        },
+        {
+          "key": "b",
+          "text": "The term \"code smell\" was popularized by Kent Beck",
+          "explanation": "False. This is correct: Kent Beck popularized the term."
+        },
+        {
+          "key": "c",
+          "text": "Judging smells is subjective: it depends on the language, the developers, the methodology and so on",
+          "explanation": "False. This is correct: judging smells is subjective."
+        },
+        {
+          "key": "d",
+          "text": "In the technical debt metaphor, the interest is the extra effort it takes to add new features",
+          "explanation": "False. This is correct: the extra effort is the interest."
+        },
+        {
+          "key": "e",
+          "text": "Code smells cannot be spotted quickly; they can only be found by automated tools",
+          "explanation": "True. This is incorrect: smells can be spotted quickly."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "Code smells \"might not be bugs\" and are \"not technically incorrect\" (a is incorrect). They \"can be spotted quickly\", e.g. a long method or class (e is incorrect). The other statements are on the slides: the term was popularized by Kent Beck, judging smells is subjective, and the extra effort to add new features is the interest paid on technical debt.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about pair programming match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Jean Bartik and Frances Bilas, programming the ENIAC computer in 1946, decided to work in pairs",
+          "explanation": "True. Bartik and Bilas paired on the ENIAC in 1946."
+        },
+        {
+          "key": "b",
+          "text": "Pairing helps keep the work in progress (WIP) low",
+          "explanation": "True. Pairing keeps WIP low."
+        },
+        {
+          "key": "c",
+          "text": "Pair programming became mainstream within a few years of the ENIAC",
+          "explanation": "False. It took more than 50 years to become mainstream."
+        },
+        {
+          "key": "d",
+          "text": "The idea behind it: if occasional code reviews are good, constant code reviews are better",
+          "explanation": "True. Constant code reviews are better."
+        },
+        {
+          "key": "e",
+          "text": "Code review happens on the go, so errors are caught along the way, not after the fact",
+          "explanation": "True. Errors are caught along the way."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Jean Bartik and Frances Bilas, programming the ENIAC in 1946, decided to work in pairs. Yet it \"took more than 50 years for the idea to become mainstream\" (c is wrong). The idea: \"occasional code reviews are good, so constant code reviews are better\". The benefits include code review on the go (errors caught along the way, not after the fact) and keeping the WIP low.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team at a perfume-blending workshop asks when it should refactor. Which statements match the lecture's \"Refactoring: When\" slide and the chapter summary?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Refactor only once a release is finished, never while adding a feature",
+          "explanation": "False. Refactor while adding features."
+        },
+        {
+          "key": "b",
+          "text": "When fixing a bug, refactor to understand the code",
+          "explanation": "True. Refactor to understand the code when fixing bugs."
+        },
+        {
+          "key": "c",
+          "text": "Remove the tests before refactoring, since they slow the refactoring down",
+          "explanation": "False. Good tests are essential to refactoring."
+        },
+        {
+          "key": "d",
+          "text": "When adding a feature, refactor if the current code is hard to understand or change, so this and future features become easier to add",
+          "explanation": "True. Refactor hard code when adding features."
+        },
+        {
+          "key": "e",
+          "text": "Few refactorings are triggered by duplicated code; most come from tuning performance",
+          "explanation": "False. Many refactorings are triggered by duplicated code."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "When to refactor: when adding new features, if the current code is hard to understand or change (refactoring makes this and future features easier); when fixing bugs, to understand the code; and in code review. Good tests are essential to refactoring (c is wrong), and the summary says many refactorings are triggered by the discovery of duplicated code (e is wrong). Refactoring happens while adding features (two hats, swapped often), not only after a release.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Two developers pair as driver and navigator on a honey producer's stock-tracking app. Which actions follow the lecture's flow of work for this pairing style?",
+      "options": [
+        {
+          "key": "a",
+          "text": "They start with a small task, such as one user story",
+          "explanation": "True. Start with a small task."
+        },
+        {
+          "key": "b",
+          "text": "The same developer drives all day, so that the driver's flow is never broken by a switch",
+          "explanation": "False. Switch roles regularly."
+        },
+        {
+          "key": "c",
+          "text": "They agree on one small goal at a time, such as passing one unit test",
+          "explanation": "True. Agree on one small goal at a time."
+        },
+        {
+          "key": "d",
+          "text": "In an expert-novice pair, the expert drives so that the novice can watch and learn",
+          "explanation": "False. The expert should navigate."
+        },
+        {
+          "key": "e",
+          "text": "The navigator notes next steps and obstacles, and they discuss them after the task is done",
+          "explanation": "True. Note obstacles and discuss after the task."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Driver-navigator flow of work: (1) start with a small task, e.g. a user story; (2) agree on one small goal at a time, e.g. passing a unit test; (3) switch roles regularly; (4) the driver codes; (5) the navigator reviews and notes next steps and obstacles, to discuss after the task, so as not to interrupt the driver's flow. In expert-novice pairs, the expert should navigate (d is wrong).",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "A photo-gallery app has this handler:\n\n```java\ntry {\n    gallery.upload(photo);\n} catch (Exception e) {\n    throw new GalleryException(\"Upload of \" + photo.getName() + \" failed\", e);\n}\n```\n\nWhat does the lecture's slide on incorrect exception handling say about it?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It discards the original exception, because only a new exception is thrown",
+          "explanation": "Wrong. It passes `e` as the cause."
+        },
+        {
+          "key": "b",
+          "text": "It is fully correct, because `catch (Exception)` is the safest way to handle every possible error",
+          "explanation": "Wrong. `catch (Exception)` is too generic."
+        },
+        {
+          "key": "c",
+          "text": "It would be correct if it logged `e.getMessage()` with `LOGGER.info` instead of throwing",
+          "explanation": "Wrong. Logging only the message loses the stack trace."
+        },
+        {
+          "key": "d",
+          "text": "It passes the original exception forward, but `catch (Exception)` is too generic and may mask distinct errors",
+          "explanation": "Correct. It passes the exception forward but catches too broadly."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The lecture's fix has two parts: the original exception's message and stack trace should be logged or passed forward, and the code should catch specific exceptions, since `catch(Exception)` is too generic and may mask distinct errors. This handler passes `e` as the cause (so it is not lost), but it still catches `Exception`. Logging only `e.getMessage()` loses the stack trace (c is wrong).",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "A cruise line runs its booking app on VMs in its private cloud. Next year it may move the app to a public cloud with a different provider, and the developers do not yet know every place the app will need to run. Which choice and reason match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep the VM images, because VM images are smaller than container images and move between providers easily",
+          "explanation": "Wrong. VM images are bigger."
+        },
+        {
+          "key": "b",
+          "text": "Keep the VM images, because VMs share the host OS kernel, so any provider's hypervisor can run them",
+          "explanation": "Wrong. VMs do not share the host kernel."
+        },
+        {
+          "key": "c",
+          "text": "Use container images, because VMs depend on the hypervisor and are less portable; containers fit the multicloud world",
+          "explanation": "Correct. VMs depend on hypervisors; containers fit multicloud."
+        },
+        {
+          "key": "d",
+          "text": "Ship a WAR file, because it brings its own web container, so the host does not need anything installed",
+          "explanation": "Wrong. A WAR still needs a web container installed."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"VMs are less portable compared to containers: dependent on the hypervisors\". The slide's example is an organization on its private cloud that later deploys on a public cloud with a different provider. Containers give \"flexibility which fits the multicloud world\", since developers might not know all the places their app will need to be deployed. VM images are bigger (GB vs MB), and VMs do not share the host kernel.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The figure from the lecture compares Machine Virtualization (left) with Containers (right), each running App 1, App 2 and App 3.\n\n![Two stacks: Machine Virtualization and Containers](images/banana20-Q16.png)\n\nWhich statements about the two stacks are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In the Containers stack, the three apps share one operating system",
+          "explanation": "True. All containers share one OS."
+        },
+        {
+          "key": "b",
+          "text": "In the Containers stack, the container engine sits below the operating system, directly on the infrastructure",
+          "explanation": "False. The engine sits above the OS."
+        },
+        {
+          "key": "c",
+          "text": "Only the Machine Virtualization stack gives each app its own Bins/Lib; containers share one set of libraries",
+          "explanation": "False. Each app has its own Bins/Lib in both stacks."
+        },
+        {
+          "key": "d",
+          "text": "In the Machine Virtualization stack, each app has its own guest OS on top of the hypervisor",
+          "explanation": "True. Each VM has its own guest OS."
+        },
+        {
+          "key": "e",
+          "text": "In the Machine Virtualization stack, the three apps share one guest OS, which is why VMs start faster",
+          "explanation": "False. Containers, not VMs, start faster."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Machine Virtualization: Infrastructure, then Hypervisor, then one Guest OS per app, then Bins/Lib, then the app. Containers: Infrastructure, then one Operating System, then the Container Engine, then Bins/Lib and the app. All containers share the host OS. In both stacks each app has its own Bins/Lib (c is wrong). The engine sits above the OS (b is wrong). Containers, not VMs, start faster (e is wrong).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An e-bike rental company splits its app into three microservices: Rentals, Payments and Docks, each with its own database. Each microservice runs in its own container, and Docker Compose starts them all. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Docker Compose defines and runs this multi-container app using a single config file",
+          "explanation": "True. Compose runs multi-container apps from one file."
+        },
+        {
+          "key": "b",
+          "text": "All three microservices must be written in the same language, because they run on one container engine",
+          "explanation": "False. Microservice interfaces are independent of languages."
+        },
+        {
+          "key": "c",
+          "text": "Container engines such as Docker are ideal for microservices and cloud apps",
+          "explanation": "True. Container engines are ideal for microservices."
+        },
+        {
+          "key": "d",
+          "text": "Payments can be changed and deployed on its own, as long as its interface remains the same",
+          "explanation": "True. A microservice deploys independently if its interface stays."
+        },
+        {
+          "key": "e",
+          "text": "In the Compose Specification, volumes give the databases persistent storage",
+          "explanation": "True. Volumes give persistent storage."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "The Docker Compose tool \"defines and runs multi-container apps using a single config file\". The Compose Specification defines services, networks, volumes (persistent storage), configs and secrets. Container engines such as Docker are \"ideal for microservices and cloud apps\" (Ch12). A microservice can be changed and deployed independently if its interface remains the same (Ch04). Its interface is independent of languages and platforms, so the services need not share a language (b is wrong).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A board-game café's dev team brings AI into its CI/CD pipeline. Select all the proposals that go **AGAINST** the lecture's guidance.",
+      "options": [
+        {
+          "key": "a",
+          "text": "An AI bot reviews each pull request as a first pass, and a human still approves it",
+          "explanation": "False. This follows the lecture: AI review is a first pass."
+        },
+        {
+          "key": "b",
+          "text": "The AI writes the infrastructure-as-code files, so they skip human review: the AI has already checked them",
+          "explanation": "True. This goes against it: review AI-generated IaC like any code."
+        },
+        {
+          "key": "c",
+          "text": "The AI summarizes the logs of failing builds and helps triage them",
+          "explanation": "False. This follows the lecture: log summaries are a listed use."
+        },
+        {
+          "key": "d",
+          "text": "A hard-coded gate runs the linter on the agent's code, and the agent cannot skip it",
+          "explanation": "False. This follows the lecture: hard-coded gates come from Stripe."
+        },
+        {
+          "key": "e",
+          "text": "When all tests pass, the AI approves and starts the production deploy by itself, with no human gate",
+          "explanation": "True. This goes against it: AI shouldn't approve the deploy."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "\"Use with guardrails\": AI PR reviews are a first pass, not a sign-off, so humans still approve; never auto-merge to production without passing tests and a human gate; review AI-generated pipelines and IaC like any other code. \"AI can write and review the pipeline; it shouldn't approve the deploy.\" Triage of failing builds and log summaries are listed uses of AI. Hard-coded gates the agent cannot skip come from Stripe's pipeline (Ch04).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the **INCORRECT** statements about deployment environments, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Environment parity means keeping test, staging and production deliberately different",
+          "explanation": "True. This is incorrect: parity means replicating the environments."
+        },
+        {
+          "key": "b",
+          "text": "A testing environment can be set up locally",
+          "explanation": "False. This is correct: testing can be set up locally."
+        },
+        {
+          "key": "c",
+          "text": "In the lecture's promotion diagram, the staging environment is used by internal users",
+          "explanation": "False. This is correct: staging is for internal users."
+        },
+        {
+          "key": "d",
+          "text": "The testing environment contains real customer data, protected by strict access controls",
+          "explanation": "True. This is incorrect: testing uses test data and mock services."
+        },
+        {
+          "key": "e",
+          "text": "The production environment is the live environment serving actual end users",
+          "explanation": "False. This is correct: production serves end users."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Environment parity is the best practice of replicating the test, staging and production environments to reduce deployment risks (a is incorrect). The testing environment holds test data and mock services, not real user data; real customer data with strict access controls belongs to production (d is incorrect). Testing can be set up locally, staging is used by internal users, and production serves actual end users.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer types `docker build` and then `docker push` in a CMD window on her laptop. Based on the lecture's Docker architecture diagram, which statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The CMD window is the Docker host: it runs the containers and keeps the images itself",
+          "explanation": "Wrong. The CMD window is the client."
+        },
+        {
+          "key": "b",
+          "text": "The CMD window is the Docker client; it sends the commands to the Docker daemon, and the push goes to a registry",
+          "explanation": "Correct. The client sends commands to the daemon; images go to a registry."
+        },
+        {
+          "key": "c",
+          "text": "`docker push` sends the image straight from the CMD window into a running container, skipping the Docker host and its daemon",
+          "explanation": "Wrong. The push goes to a registry through the daemon."
+        },
+        {
+          "key": "d",
+          "text": "The registry, such as Docker Hub, runs the containers, and the Docker host only stores a copy of the images",
+          "explanation": "Wrong. The host runs the containers; the registry stores images."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "In the Docker architecture diagram, the Docker client (e.g. a CMD window) issues commands such as `docker build`, `docker push`, `docker run` and `docker rm`. The Docker daemon/engine/server on the Docker host (e.g. a Linux OS) manages the containers and the local images. A registry such as Docker Hub stores images. All three talk over the network protocol stack.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    }
+  ]
+}

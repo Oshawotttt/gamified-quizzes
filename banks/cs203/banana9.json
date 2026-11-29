@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "title": "banana9",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "The lecture separates software *components* from *services*. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A service is usually used locally, and is packaged as classes, JAR files or DLLs",
+          "explanation": "False. That describes a component; a service is usually used remotely."
+        },
+        {
+          "key": "b",
+          "text": "A component can be used without changing its code, by apps that are not in the control of the component developer",
+          "explanation": "True. A component is used without change by apps outside the developer's control."
+        },
+        {
+          "key": "c",
+          "text": "An app that uses a component can extend the component's behaviour",
+          "explanation": "True. The app can extend the component's behaviour."
+        },
+        {
+          "key": "d",
+          "text": "A service is usually used remotely, for example through web services, RPC, sockets or messaging",
+          "explanation": "True. A service is usually used remotely."
+        },
+        {
+          "key": "e",
+          "text": "The dependency injection pattern applies to components but not to services",
+          "explanation": "False. The DI pattern can be applied to either components or services."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "A component is used without change in its code by apps outside the developer's control, and the app can extend its behaviour. It is usually used locally (classes, JAR files, DLLs). A service is similar but usually used remotely (web services, RPC, sockets, messaging). The slide ends: \"The DI pattern can be applied to either components or services\".",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A trampoline park follows TDD for a new method `entryFee(int age, boolean weekend, boolean birthdayPackage)`. While writing tests from the specification, the developer sees that the spec does not say whether the weekend surcharge still applies when a birthday package is booked. What does the lecture suggest she do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Write the code first, then write tests that match whatever the code returns for that case",
+          "explanation": "Wrong. Tests written after the code may not catch errors."
+        },
+        {
+          "key": "b",
+          "text": "Leave that case out of the tests, since code coverage tools will point out any missing behaviour later",
+          "explanation": "Wrong. Coverage tools do not find gaps in the spec."
+        },
+        {
+          "key": "c",
+          "text": "Get the gap in the specification fixed first, before spending time on the code",
+          "explanation": "Correct. Fix spec issues first before wasting time coding."
+        },
+        {
+          "key": "d",
+          "text": "Pick the behaviour that is easiest to code, so that the tests pass sooner",
+          "explanation": "Wrong. The spec gap should be fixed, not decided by what is easiest to code."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Writing tests first helps you understand the specification. Specs can be incorrect, incomplete, ambiguous or miss corner cases, so \"fix specs issues first before wasting time coding\". Writing tests after the code means you are not sure the tests can catch errors.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A car wash app returns this JSON for one wash bay:\n\n```json\n{\n  \"bayId\": \"W-3\",\n  \"open\": true,\n  \"queueLength\": 4,\n  \"programs\": [\n    {\"code\": \"BASIC\", \"price\": 8},\n    {\"code\": \"WAX\", \"price\": 14}\n  ],\n  \"faults\": [],\n  \"attendant\": null\n}\n```\n\nWhich statements match the lecture's JSON syntax rules?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Swapping the order of `\"open\"` and `\"queueLength\"` would change the meaning of the object",
+          "explanation": "False. An object is an unordered set of name-value pairs."
+        },
+        {
+          "key": "b",
+          "text": "The value of `\"programs\"` is an array whose elements are objects",
+          "explanation": "True. An array can hold objects."
+        },
+        {
+          "key": "c",
+          "text": "`\"attendant\": null` breaks the rules; a missing value must be written as an empty string `\"\"`",
+          "explanation": "False. null is an allowed JSON value."
+        },
+        {
+          "key": "d",
+          "text": "Writing the first pair as `bayId: \"W-3\"`, without quotes around the name, would still follow the rules",
+          "explanation": "False. Names must be quoted strings."
+        },
+        {
+          "key": "e",
+          "text": "`\"faults\": []` is allowed, because an array holds an ordered list of zero or more values",
+          "explanation": "True. An array holds an ordered list of zero or more values."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "Curly braces hold an object, an *unordered* set of name-value pairs, so swapping pairs changes nothing. Names must be strings (quoted). Values can be a number, string, Boolean, array, object or null, so `null` is fine. Square brackets hold an ordered list of zero or more values, so `[]` and an array of objects are both valid.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about integration testing match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It mainly tests the interactions between components",
+          "explanation": "True. Integration testing mainly tests interactions between components."
+        },
+        {
+          "key": "b",
+          "text": "If every unit passes its own unit tests, integration tests add nothing",
+          "explanation": "False. Units that pass alone can still fail once connected."
+        },
+        {
+          "key": "c",
+          "text": "Going straight from unit tests to whole-program tests (\"big bang\" integration) makes it hard to find which component causes each issue",
+          "explanation": "True. Big bang integration makes the faulty component hard to find."
+        },
+        {
+          "key": "d",
+          "text": "An integration test covers a combination of components, but never the entire program",
+          "explanation": "False. An integration test can cover the entire program."
+        },
+        {
+          "key": "e",
+          "text": "Integration tests can be destructive, for example by changing backing data",
+          "explanation": "True. Integration tests can change backing data."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Integration testing tests a combination of components \"or the entire program\", mainly their interactions. The lecture's chain-link figure shows units that each pass unit tests but fail once connected. Avoid \"big bang\" integration, since it is hard to identify the faulty component. Integration tests can be destructive (change backing data, etc.).",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A food bank's donation API is at version 3.1.4, and its public paths start with `/v3/`. The team fixes a bug: pickup times were returned in the wrong time zone. The fix is backwards compatible, and no endpoint changes. Following the lecture, what should the new version and public path be?",
+      "options": [
+        {
+          "key": "a",
+          "text": "3.1.5, with public paths still under `/v3/`",
+          "explanation": "Correct. PATCH is for backwards-compatible bug fixes; only the major version goes in the path."
+        },
+        {
+          "key": "b",
+          "text": "3.2.0, with public paths still under `/v3/`",
+          "explanation": "Wrong. MINOR is for new features, not a bug fix."
+        },
+        {
+          "key": "c",
+          "text": "4.0.0, with public paths moved to `/v4/`",
+          "explanation": "Wrong. MAJOR is for breaking changes; this fix is backwards compatible."
+        },
+        {
+          "key": "d",
+          "text": "3.1.5, with public paths moved to `/v3.1.5/`",
+          "explanation": "Wrong. Only the major version goes at the start of the public path."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "In MAJOR.MINOR.PATCH, PATCH is for backwards-compatible bug fixes, so 3.1.4 becomes 3.1.5. The full version number is mainly for internal usage; only the major version (`/v1/`, `/v2/`, ...) goes at the start of the public API path, so the path stays `/v3/`.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A theme park counts how many shuttle trips ran late on a given day:\n\n```java\n// Returns the number of trips with minutesLate() > 0.\npublic int countLateTrips(List<Trip> trips) {\n    int late = 0;\n    for (int i = 1; i < trips.size(); i++) {\n        if (trips.get(i).minutesLate() > 0) {\n            late++;\n        }\n    }\n    return late;\n}\n```\n\nWhich test reveals the bug?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Trips [on time, late, late]; expect 2",
+          "explanation": "Wrong. The first trip is on time, so skipping it gives the expected 2."
+        },
+        {
+          "key": "b",
+          "text": "Trips [on time, on time, late]; expect 1",
+          "explanation": "Wrong. The first trip is on time, so skipping it gives the expected 1."
+        },
+        {
+          "key": "c",
+          "text": "An empty list; expect 0",
+          "explanation": "Wrong. The loop does not run, so it returns the expected 0."
+        },
+        {
+          "key": "d",
+          "text": "Trips [late, on time, on time]; expect 1",
+          "explanation": "Correct. The late trip is first, which the loop skips, so it returns 0."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The loop counter starts at 1 instead of 0, one of the lecture's \"off-by-one\" examples, so the first trip is never checked. The lecture lists the first and last elements of a list as boundary values. Only test d has a late trip in the first position: the code returns 0 instead of 1. Tests a, b and c all get the expected result.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about dependency injection match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "DI is tied to the Spring Framework; containers such as PicoContainer cannot perform it",
+          "explanation": "False. DI is not limited to a specific framework; PicoContainer is a container too."
+        },
+        {
+          "key": "b",
+          "text": "With DI, an object looks up the location and class of each dependency when it starts",
+          "explanation": "False. With DI, objects are given dependencies and need not look them up."
+        },
+        {
+          "key": "c",
+          "text": "DI is a Java standard, JSR 330",
+          "explanation": "True. DI is the JSR 330 Java standard."
+        },
+        {
+          "key": "d",
+          "text": "Objects declare their dependencies through constructor arguments or properties, and the container injects them when it creates the object",
+          "explanation": "True. The container injects dependencies when it creates the object."
+        },
+        {
+          "key": "e",
+          "text": "DI frameworks are needed because a plain Java constructor cannot take another object as an argument",
+          "explanation": "False. A plain constructor can already take an object; frameworks help at scale."
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "DI is a Java standard (JSR 330) and \"not limited to a specific framework\"; the lecture names Spring and PicoContainer as containers. Objects are given their dependencies, with no need to look them up or know their location or class. A plain constructor such as `Car(Driver injectedDriver)` already takes an object; DI frameworks are for large-scale, efficient implementation and handling common issues.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team writes unit tests for a car-sharing booking service. The service calls a payment gateway, a database and a third-party maps library. Which statements are **incorrect**, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To make the tests as fast as possible, mock everything, including the booking service class under test",
+          "explanation": "True. This is incorrect: do not mock everything, since you must test production code."
+        },
+        {
+          "key": "b",
+          "text": "Avoid mocking what you don't own, such as the third-party maps library, which may change",
+          "explanation": "False. This is correct: avoid mocking what you don't own."
+        },
+        {
+          "key": "c",
+          "text": "Mock objects are simulated objects that mimic the real components' behaviour in a controlled way",
+          "explanation": "False. This is correct: mocks mimic real behaviour in a controlled way."
+        },
+        {
+          "key": "d",
+          "text": "Testing the booking service in isolation makes it easier to debug, because errors can be localized",
+          "explanation": "False. This is correct: isolation helps localize errors."
+        },
+        {
+          "key": "e",
+          "text": "Once a mock's methods are stubbed, there is no need to verify that the interactions happened",
+          "explanation": "True. This is incorrect: if a mock was used, verify that the interactions happened."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "The summary says \"Do not mock everything – as we need to test production code!\" and \"Avoid mocking what you don't own\", e.g. third-party libraries that may change. Mocks mimic real behaviour in a controlled way, and testing in isolation helps localize errors. Stubbing and verifying are separate steps: if a mock has been used, you should verify that the interactions happened.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A sailing club's API has the endpoint `GET /boats/{boatId}/trips/{tripId}/skipper`, which returns the skipper of one trip. According to the lecture's REST best practices, what is the better design?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep it, because deeper nesting always shows the relationships between resources more clearly",
+          "explanation": "Wrong. Two or more levels of nesting can be too much."
+        },
+        {
+          "key": "b",
+          "text": "Use `/boats/{boatId}/trips/{tripId}` and return the skipper's info (e.g. `skipperId`) in the JSON data",
+          "explanation": "Correct. Return the skipper's info in the JSON data."
+        },
+        {
+          "key": "c",
+          "text": "Replace it with `GET /getSkipperForTrip?tripId=...`, since an action reads better as a verb in the path",
+          "explanation": "Wrong. Paths use nouns, not verbs."
+        },
+        {
+          "key": "d",
+          "text": "Replace it with `POST /boats/{boatId}/trips/{tripId}/skipper`, since nested resources should be read with POST",
+          "explanation": "Wrong. GET retrieves resources, not POST."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Logical nesting groups associated information (e.g. `/books/{bookId}/reviews`), but \"two or more levels can be too much\", as in `/books/{bookId}/reviews/{reviewId}/author`. The lecture's fix: return the info (e.g. `authorId`) in the JSON data. Paths use nouns, not verbs, and GET retrieves resources.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A building-management app uses an LLM to recommend an action (NOTIFY, IGNORE or ESCALATE) for each condo notice. The team calls the test below its \"evaluation\" of the AI feature.\n\n```java\n@ExtendWith(MockitoExtension.class)\nclass NoticeEvaluationTest {\n    @Mock\n    private ModelClient model;\n    @InjectMocks\n    private NoticeService noticeService;\n\n    @RepeatedTest(10)\n    void assess_ShouldEscalate_WhenLiftOutage() {\n        when(model.complete(any())).thenReturn(\n            \"{\\\"action\\\":\\\"ESCALATE\\\",\\\"source\\\":\\\"Notice 3/2026\\\"}\");\n        Notice n = refSet.get(\"lift-outage\");\n        Recommendation r = parseJson(noticeService.assess(n));\n        assertEquals(Action.ESCALATE, r.action());\n        assertTrue(docs.exists(r.source()));\n    }\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Repeating the test 10 times shows how much the model's output varies between runs",
+          "explanation": "False. The stub returns the same string every time, so there is no variation."
+        },
+        {
+          "key": "b",
+          "text": "Because the model client is mocked, the test cannot show how reliably the real model behaves; the evaluation needs the real model",
+          "explanation": "True. Use the real model only in the evaluation."
+        },
+        {
+          "key": "c",
+          "text": "Checking the action and the source, not the full text, follows the lecture's advice to assert properties of the output",
+          "explanation": "True. Assert properties, not text."
+        },
+        {
+          "key": "d",
+          "text": "`docs.exists(r.source())` shows that the cited notice supports the recommendation",
+          "explanation": "False. The citation exists, but that does not show it supports the claim."
+        },
+        {
+          "key": "e",
+          "text": "A mocked model client like this one suits unit tests of the team's own code, such as parsing the JSON reply",
+          "explanation": "True. Mock the model client in unit tests of your own code."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "\"Mock the model client in unit tests of your own code. Use the real model only in the evaluation.\" The stub returns the same string every time, so 10 repeats show no variation. Asserting the action and source is \"assert properties, not text\". The lecture's own comment on `docs.exists(...)`: \"Citation exists, but does it support the claim?\"",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A town council runs its resident-services app as a monolith: one Java code base on one server. The team is thinking of splitting it into microservices. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In the monolith, one language and one platform give better compatibility between app components",
+          "explanation": "True. One language and platform give better compatibility."
+        },
+        {
+          "key": "b",
+          "text": "In the monolith, the busy feedback-form function can be scaled on its own, without scaling the rest",
+          "explanation": "False. A monolith cannot scale one function; the entire app must be scaled."
+        },
+        {
+          "key": "c",
+          "text": "The monolith gives less flexibility in the selection of technologies",
+          "explanation": "True. A monolith gives less flexibility in technology selection."
+        },
+        {
+          "key": "d",
+          "text": "A microservice can be invoked by other apps or services through a standard interface that is independent of languages and platforms",
+          "explanation": "True. A microservice has a language- and platform-independent interface."
+        },
+        {
+          "key": "e",
+          "text": "A microservice can be changed and deployed independently, if its interface remains the same",
+          "explanation": "True. A microservice can change and deploy independently if its interface stays the same."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Monolith: one language, one platform, so better compatibility between components, but less flexibility in technology selection. It is not possible to scale one function; the entire app has to be scaled. A microservice implements one functionality behind a language- and platform-independent interface, and can be implemented, changed, deployed and scaled independently if its interface stays the same.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about JUnit unit tests match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "If an assertion evaluates to false, an `AssertionError` is thrown and JUnit reports the test as failed",
+          "explanation": "True. A false assertion throws `AssertionError` and the test fails."
+        },
+        {
+          "key": "b",
+          "text": "A method annotated with `@BeforeAll` runs before every test in the class",
+          "explanation": "False. `@BeforeAll` runs once, not before every test."
+        },
+        {
+          "key": "c",
+          "text": "Unit tests are blackbox tests, written by the customer from the requirements",
+          "explanation": "False. Unit tests are whitebox tests written by coders."
+        },
+        {
+          "key": "d",
+          "text": "`@BeforeEach` runs before every test, which helps make sure one test does not change the setup for the next",
+          "explanation": "True. `@BeforeEach` runs before every test."
+        },
+        {
+          "key": "e",
+          "text": "Every test class that uses `@BeforeEach` must also have an `@AfterEach` method",
+          "explanation": "False. `@AfterEach` is not compulsory."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "An assertion that evaluates to false throws an `AssertionError`; the JUnit runtime captures it and reports the test as failed. `@BeforeAll` runs once; `@BeforeEach` runs before every test. `@AfterEach` (tear down) is \"not compulsory\". Unit tests are whitebox tests written by coders.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A Spring component has two constructors:\n\n```java\n@Component\npublic class GreenhouseController {\n    private final MistSprayer sprayer;\n    private final HumiditySensor sensor;\n\n    public GreenhouseController(MistSprayer sprayer, HumiditySensor sensor) {\n        this.sprayer = sprayer;\n        this.sensor = sensor;\n    }\n\n    public GreenhouseController(MistSprayer sprayer) {\n        this(sprayer, new DefaultHumiditySensor());\n    }\n}\n```\n\nFollowing the lecture's notes on constructor-based injection, how does the developer tell Spring which constructor to use?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add `@Autowired` to both constructors",
+          "explanation": "Wrong. Add `@Autowired` to only one of the constructors."
+        },
+        {
+          "key": "b",
+          "text": "Switch to field injection, because constructor injection allows only one constructor per class",
+          "explanation": "Wrong. Constructor injection allows multiple constructors."
+        },
+        {
+          "key": "c",
+          "text": "Remove `final` from the fields, because Spring cannot inject dependencies into final fields",
+          "explanation": "Wrong. Fields can be `final` with constructor injection."
+        },
+        {
+          "key": "d",
+          "text": "Add `@Autowired` to one of the constructors",
+          "explanation": "Correct. \"Multiple constructors: Add @Autowired to one of the constructors.\""
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The constructor-based injection slide says: \"Multiple constructors: Add @Autowired to one of the constructors\". The same slide notes that the fields can be `final`, which allows immutable objects.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "An art gallery's spec says: \"Cancelling 7 or more days before the visit gives a full refund.\" The code wrongly refunds 90% of the price in that case. A developer asks an AI assistant to generate tests from the existing code, and gets:\n\n```java\n@Test\nvoid refund_ShouldReturnAmount_WhenCancelledEarly() {\n    Ticket t = new Ticket(40.00, 10); // price, days before visit\n    double refund = refundService.refund(t);\n    assertEquals(36.00, refund, 0.001);\n}\n```\n\nThe test passes. Which statement best describes the problem, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The AI tested what the code does, not what it should do, so the passing test \"blesses\" the bug",
+          "explanation": "Correct. The test asserts the buggy 36.00 instead of the spec's 40.00."
+        },
+        {
+          "key": "b",
+          "text": "The test is assertion-free, so it only adds coverage and can never fail",
+          "explanation": "Wrong. The test has an assertion."
+        },
+        {
+          "key": "c",
+          "text": "The test is flaky, because the refund depends on the real clock, so the result may change from one run to the next",
+          "explanation": "Wrong. The test uses no clock."
+        },
+        {
+          "key": "d",
+          "text": "The test breaks the AAA pattern, because it has no Arrange section before the method call",
+          "explanation": "Wrong. The test has an Arrange line."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"The core trap: AI tests what the code does, not what it should do. It asserts your current (possibly buggy) behavior — passing tests can 'bless' bugs.\" The spec expects 40.00, but the test asserts 36.00. Good practice: write the spec first, generate tests from the spec, and review every assertion. The test has an assertion and an Arrange line, and uses no clock.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A client of a seafood restaurant's booking service sends:\n\n```\nPOST http://localhost:8080/reservations\nContent-Type: application/json\nAccept: application/json\n\n{\n  \"partySize\": 6,\n  \"time\": \"19:30\"\n}\n```\n\nThe server code is:\n\n```java\n@RestController\npublic class ReservationController {\n    @ResponseStatus(HttpStatus.CREATED)\n    @PostMapping(\"/reservations\")\n    public Reservation addReservation(@Valid @RequestBody Reservation r) {\n        return reservationService.add(r);\n    }\n}\n```\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Content-Type: application/json` tells the server the format of the request body",
+          "explanation": "True. `Content-Type` gives the request body's format."
+        },
+        {
+          "key": "b",
+          "text": "`Accept: application/json` tells the server the response format the client wants",
+          "explanation": "True. `Accept` gives the response format the client wants."
+        },
+        {
+          "key": "c",
+          "text": "The team must add and configure a JSON conversion library by hand before this controller can handle JSON",
+          "explanation": "False. Spring Boot pulls in a conversion library by default."
+        },
+        {
+          "key": "d",
+          "text": "`Content-Type` is a response-only header, so the client should not send it",
+          "explanation": "False. Clients send `Content-Type` to state the request format."
+        },
+        {
+          "key": "e",
+          "text": "Spring converts the JSON body into a `Reservation` object, and converts the returned `Reservation` back into the HTTP response",
+          "explanation": "True. `@RestController` converts between HTTP and Java objects."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "Content negotiation: the client specifies the request format with `Content-Type` and the response format with `Accept`. With `@RestController`, Spring converts HTTP requests to Java objects and Java objects to HTTP responses. Spring Boot pulls in a conversion library by default, so the service can handle JSON right away.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A kayak rental app has this test:\n\n```java\n@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)\nclass KayakRentalIntegrationTest {\n    @LocalServerPort\n    private int port;\n    @Autowired\n    private RentalRepository rentals;\n\n    @BeforeEach\n    void setUp() {\n        RestAssured.port = port;\n        rentals.deleteAll();\n    }\n\n    @Test\n    void rentKayak_ShouldCreateRental_WhenKayakFree() {\n        given()\n            .contentType(ContentType.JSON)\n            .body(rentalJson)\n        .when()\n            .post(\"/kayaks/12/rentals\")\n        .then()\n            .statusCode(201);\n    }\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`RANDOM_PORT` starts the actual HTTP server on a random port, and `@LocalServerPort` injects that port into the test",
+          "explanation": "True. `RANDOM_PORT` starts the real server; `@LocalServerPort` injects the port."
+        },
+        {
+          "key": "b",
+          "text": "Clearing the repository before each test keeps data written by one test from affecting the next",
+          "explanation": "True. Clearing data in `@BeforeEach` keeps tests independent."
+        },
+        {
+          "key": "c",
+          "text": "If the server returns 200 instead of 201, the test still passes, since both codes mean success",
+          "explanation": "False. `.statusCode(201)` fails on 200."
+        },
+        {
+          "key": "d",
+          "text": "Spring MockMvc could test the endpoint without an actual HTTP server, which gives faster tests",
+          "explanation": "True. MockMvc tests without a real server, so tests are faster."
+        },
+        {
+          "key": "e",
+          "text": "Because `RentalRepository` is `@Autowired` rather than mocked, this is a unit test of the controller in isolation",
+          "explanation": "False. This is an integration test of the full app."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "`@SpringBootTest` creates the full Spring app context; `RANDOM_PORT` starts the real HTTP server on a random port, injected with `@LocalServerPort`. The lecture's example clears the database in `@BeforeEach`, which runs before every test so one test does not change the setup for the next. MockMvc tests without a real server, so tests are faster. `.statusCode(201)` fails on 200. This is an integration test of the full app, not a unit test.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the risks of AI-assisted development and AI features are **incorrect**, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A study found that newer Copilot versions cut vulnerable code suggestions from 36.54% to 27.25%, yet the model still suggests insecure code",
+          "explanation": "False. This is correct: it is on the \"Risks\" slide."
+        },
+        {
+          "key": "b",
+          "text": "GitClear's analysis of 150 million changed lines found a rise in churn code and a decrease in code reuse as AI-assisted development spread",
+          "explanation": "False. This is correct: it is on the \"Risks\" slide."
+        },
+        {
+          "key": "c",
+          "text": "As of 2026, frontier models no longer emit vulnerabilities, so AI-generated code no longer needs a security review",
+          "explanation": "True. This is incorrect: models emit fewer vulnerabilities, but the risk persists; always review."
+        },
+        {
+          "key": "d",
+          "text": "Because code is read about 10 times more than it is written, writing bad code faster creates pain for later readers",
+          "explanation": "False. This is correct: it is on the \"Risks\" slide."
+        },
+        {
+          "key": "e",
+          "text": "Prompts in natural language are more flexible than programming languages but ambiguous, and LLMs may fail silently",
+          "explanation": "False. This is correct: it is on the \"Integrate AI Capabilities\" slide."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture says frontier models in 2026 emit *fewer* vulnerabilities than the 2024 versions studied, \"but the risk persists — always review AI-generated code for security.\" Options a, b, d and e are stated on the \"Risks\" and \"Integrate AI Capabilities\" slides.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A university's LLM feature answers students' questions about exam rules. Its evaluation pass rate was 85% two weeks ago and is 70% today. In between, a teammate edited the prompt and the provider may have updated the model, but the team kept only the pass rates. Now it cannot tell whether the drop is a real regression or just noise. Which practice from the lecture would have prevented this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Setting the model's temperature to 0, so that every run of the same input gives exactly the same output",
+          "explanation": "Wrong. Temperature 0 does not make a model deterministic."
+        },
+        {
+          "key": "b",
+          "text": "Re-running the evaluation several more times until the pass rate climbs back to 85%",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        },
+        {
+          "key": "c",
+          "text": "Recording the prompt, model version, parameters, retrieval context and criteria with each run",
+          "explanation": "Correct. Recording each run's setup lets you tell a regression from noise."
+        },
+        {
+          "key": "d",
+          "text": "Lowering the pass-rate threshold to 70% now that the latest results are known",
+          "explanation": "Wrong. The threshold should be fixed before you run."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"Record prompt, model version, parameters, retrieval context and criteria, or you cannot tell a regression from noise.\" Temperature 0 does not make a model deterministic; rerunning until green is not a testing strategy; and the threshold should be fixed before you run.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A developer builds a coding-agent loop. Which statements about scheduling it match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Cloud scheduling (cloud routines or CI schedule triggers) can run the loop about once a minute",
+          "explanation": "False. Cloud scheduling has about a 1-hour minimum."
+        },
+        {
+          "key": "b",
+          "text": "A local `/loop` needs the machine to stay on, but it can see your local files",
+          "explanation": "True. Local `/loop` needs the machine on and sees local files."
+        },
+        {
+          "key": "c",
+          "text": "A local `/loop` keeps running after the laptop lid is closed, so it suits overnight work",
+          "explanation": "False. Laptops get their lids closed; overnight work goes to the cloud."
+        },
+        {
+          "key": "d",
+          "text": "Cloud scheduling runs with the machine off, which gives true autonomy",
+          "explanation": "True. Cloud scheduling runs with the machine off."
+        },
+        {
+          "key": "e",
+          "text": "A mature loop uses both: local for tight inner checks, cloud for the overnight sweep",
+          "explanation": "True. A mature loop uses both."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Local (`/loop`): the machine must stay on, about a 1-minute interval, and it can see your local files. Cloud (cloud routines / CI schedule triggers): runs with the machine off, about a 1-hour minimum, true autonomy. Overnight work goes to the cloud (\"laptops get their lids closed\"), and a mature loop uses both.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A swimming complex charges by age: under 12 pays $1.00, 12 to 59 pays $3.00, and 60 and above pays $1.50. Valid ages are 0 to 120; any other age gives an error message. Which statements are correct, based on the lecture's input space partitioning and boundary value analysis?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The tests 5, 30 and 70 cover every partition",
+          "explanation": "False. They miss both invalid partitions."
+        },
+        {
+          "key": "b",
+          "text": "There are five partitions: below 0, 0 to 11, 12 to 59, 60 to 120, and above 120",
+          "explanation": "True. Three valid price bands plus two invalid ranges."
+        },
+        {
+          "key": "c",
+          "text": "Adding tests for ages 20, 35 and 45 improves the test suite, because they cover new partitions",
+          "explanation": "False. They all sit in the 12 to 59 partition."
+        },
+        {
+          "key": "d",
+          "text": "Ages 11 and 12 are boundary values between two partitions",
+          "explanation": "True. 11 and 12 sit on either side of a boundary."
+        },
+        {
+          "key": "e",
+          "text": "Once each partition has one test, testing 59 and 60 as well adds nothing",
+          "explanation": "False. Bugs often occur at boundaries, so 59 and 60 are useful."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "Partitions come from the cases in the specification, ranges of numbers and the set of invalid inputs, giving three valid price bands plus two invalid ranges. Tests 5, 30 and 70 miss both invalid partitions. 20, 35 and 45 all sit in the 12 to 59 partition, so they are similar test cases to avoid. Bugs often occur at boundaries (off-by-one), so values such as 11/12 and 59/60 are the most useful to add.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    }
+  ]
+}

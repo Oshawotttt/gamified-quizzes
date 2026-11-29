@@ -1,0 +1,711 @@
+{
+  "version": 1,
+  "title": "banana14",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A hair salon's website is kept in Git. In each situation below, you are on `master` and run `git merge promo`. In which situations does Git stop with a merge conflict, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Since the common ancestor, `master` changed the opening-hours line in `contact.html` to \"9am-6pm\", and `promo` changed the same line to \"10am-8pm\"",
+          "explanation": "True. The same line was changed differently in both branches."
+        },
+        {
+          "key": "b",
+          "text": "Since the common ancestor, `master` changed only `services.html`, and `promo` changed only `contact.html`",
+          "explanation": "False. Changes to different files merge without a conflict."
+        },
+        {
+          "key": "c",
+          "text": "`master` has no new commits since `promo` was created, and `promo` changed the price table in `services.html`",
+          "explanation": "False. `master` has not moved, so this is a fast-forward."
+        },
+        {
+          "key": "d",
+          "text": "Since the common ancestor, both branches edited the heading of `index.html`: `master` to \"Book Online\" and `promo` to \"June Specials\"",
+          "explanation": "True. The same heading was changed differently in both branches."
+        },
+        {
+          "key": "e",
+          "text": "Since the common ancestor, `promo` changed the header of `index.html`, and `master` changed the footer at the other end of the same file",
+          "explanation": "False. Changes to different parts of one file merge without a conflict."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "A conflict happens \"if the same part of the same file was changed differently in the two branches\" (a, d). Changes to different files, or to different parts of one file, merge without a conflict. In c, `master` has not moved, so the merge is a fast-forward: Git just moves the `master` pointer forward.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An ice-cream van company adds security work to each phase of its DevOps pipeline. Which pairings of tool and phase match the lecture's DevSecOps \"Shift Left\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Snyk, for software component analysis → Test",
+          "explanation": "False. Snyk is a Build tool."
+        },
+        {
+          "key": "b",
+          "text": "IriusRisk, alongside Jira and Slack, for security analysis and planning → Plan",
+          "explanation": "True. IriusRisk is a Plan tool."
+        },
+        {
+          "key": "c",
+          "text": "Copilot, alongside Gerrit and SpotBugs, for static code analysis and code reviews → Code",
+          "explanation": "True. Copilot is listed under Code."
+        },
+        {
+          "key": "d",
+          "text": "Chef, to watch live applications for attacks → Operate",
+          "explanation": "False. Chef is a Release tool, for configuration values."
+        },
+        {
+          "key": "e",
+          "text": "Osquery, for runtime verification → Deploy",
+          "explanation": "True. Osquery is a Deploy tool."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The slide lists Plan: Jira, Slack, IriusRisk; Code: Gerrit, PMD, SpotBugs, Copilot; Deploy: Osquery, Chaos Monkey. Snyk is a Build tool (with OWASP Dependency-Check and SonarQube). Chef is a Release tool (with Ansible and Docker), for configuration values. Operate uses Imperva RASP and Alert Logic.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "A pet-adoption shelter's backlog has the card \"As an adopter, I want to book a visit with a dog.\" The product owner and the team then talk through what a visit booking needs: the dog's name, a date and time slot, and the adopter's phone number. The team writes down what was agreed. Which user story component is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Card: the story itself, which is traditionally written on paper cards",
+          "explanation": "Wrong. The card is the story line itself, not the agreed details."
+        },
+        {
+          "key": "b",
+          "text": "Confirmation: the acceptance criteria and tests that show the story is done",
+          "explanation": "Wrong. Confirmation holds acceptance criteria."
+        },
+        {
+          "key": "c",
+          "text": "Conversation: the detailed requirement communicated between the product owner and the team",
+          "explanation": "Correct. Conversation is the detailed requirement; write down what is agreed."
+        },
+        {
+          "key": "d",
+          "text": "Epic: a large story that groups related stories and their details",
+          "explanation": "Wrong. An epic is a large story, not a story component."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The three components are Card, Conversation and Confirmation. Conversation is \"the detailed requirement communicated between product owner and team\" and you \"write down what is agreed upon\", like the lecture's \"Book info: titles, price, ISBN\". Confirmation holds acceptance criteria, e.g. \"Seller can add books, viewer can't add\".",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A moving company hires a team to build a quotation system. For the first four months, the team writes a 150-page specification and design document. No part of the system runs yet. Which Agile Manifesto value does this go against most directly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Individuals and interactions over processes and tools",
+          "explanation": "Wrong. The problem is documents versus running software, not people and tools."
+        },
+        {
+          "key": "b",
+          "text": "Working software over comprehensive documentation",
+          "explanation": "Correct. Comprehensive documentation but no working software."
+        },
+        {
+          "key": "c",
+          "text": "Customer collaboration over contract negotiation",
+          "explanation": "Wrong. The problem is not the customer relationship."
+        },
+        {
+          "key": "d",
+          "text": "Responding to change over following a plan",
+          "explanation": "Wrong. The problem is not about change."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The team has produced comprehensive documentation but no working software, which the manifesto values more. The other three values are about people, the customer relationship and change, not about documents versus running software.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Two developers build a piano-tuning service's booking app in IntelliJ. The `.idea/` folder was committed early on, and now almost every pull from the server gives a conflict in `.idea/workspace.xml`. Which steps follow the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add `.idea/` to the `.gitignore` file",
+          "explanation": "True. Use `.gitignore` to exclude IDE files."
+        },
+        {
+          "key": "b",
+          "text": "Zip the `.idea/` folder and commit the zip instead, so that Git stops comparing its files line by line",
+          "explanation": "False. Zipping files is not version control."
+        },
+        {
+          "key": "c",
+          "text": "Delete the `.git` directory and run `git init` again, to restart the history without the IDE files",
+          "explanation": "False. Removing `.git` wipes all Git info."
+        },
+        {
+          "key": "d",
+          "text": "Run `git checkout .idea/workspace.xml`, which removes the file from Git tracking for good",
+          "explanation": "False. `git checkout <file>` only discards working-directory changes."
+        },
+        {
+          "key": "e",
+          "text": "Run `git rm --cached .idea/workspace.xml`, then `git commit`; the file leaves Git but stays in the folder",
+          "explanation": "True. `git rm --cached` then commit stops tracking it."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "Git DON'Ts: do not commit IDE-specific files such as `.idea`, which \"will cause conflicts easily\"; use `.gitignore` to exclude them. To stop tracking a committed file, run `git rm --cached <file>` and then `git commit`. Zipping files is \"not version control\", editing or removing `.git` confuses Git's tracking and wipes all Git info, and `git checkout <file>` only discards working-directory changes.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team rates every story on a 1, 2 or 3 scale, and tracks its progress by how many stories it finishes, not by how many points. Which statement about this matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is story triangulation: each new story is compared with the 1-, 2- and 3-point stories already estimated",
+          "explanation": "Wrong. Triangulation compares stories to keep point meanings stable."
+        },
+        {
+          "key": "b",
+          "text": "It is not allowed, because agile estimation must use a Fibonacci scale and add up the points",
+          "explanation": "Wrong. Story counting is allowed; it counts stories, not points."
+        },
+        {
+          "key": "c",
+          "text": "It is planning poker played with a smaller deck of cards",
+          "explanation": "Wrong. Planning poker is a way to reach a consensus estimate."
+        },
+        {
+          "key": "d",
+          "text": "It is story counting, which some teams like: the total is the number of stories, not points",
+          "explanation": "Correct. The total is the number of stories, not points."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"Some teams like story counting: stories ranked on 1, 2, 3 point scale - or Fibonacci scale. Total number of stories not points.\" Triangulation compares a story with others to keep point meanings stable, and planning poker is a way to reach a consensus estimate. Neither describes counting stories.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about AI across the SDLC, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "In Plan, AI can draft requirements, user stories and test ideas, but validation stays human",
+          "explanation": "False. This is correct: validation stays human."
+        },
+        {
+          "key": "b",
+          "text": "Of all the SDLC phases, Test gets the biggest speedup from AI, through generated tests",
+          "explanation": "True. This is incorrect: Code gets the biggest speedup."
+        },
+        {
+          "key": "c",
+          "text": "Translating code from one programming language to another is one of AI's uses in the Code phase",
+          "explanation": "False. This is correct: translation is a Code-phase use."
+        },
+        {
+          "key": "d",
+          "text": "As coding gets faster, the bottleneck moves upstream into planning, because review, integration and deployment speed up just as much",
+          "explanation": "True. This is incorrect: the bottleneck moves downstream."
+        },
+        {
+          "key": "e",
+          "text": "Coordination and operations become the new constraints, echoing the Dev / Ops divide",
+          "explanation": "False. This is correct: coordination and operations become the constraints."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The Code phase gets \"the biggest speedup\", including translation between languages. Because code is produced faster, the bottleneck moves downstream: more to review, integrate, secure and deploy. Coordination and operations become the new constraints.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A driving school's lesson-booking platform has 180 story points left in its release backlog. Over the last four 2-week sprints, the team completed about 30 points per sprint. Before the next sprint, two new developers join and the team switches to a new front-end framework. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "About 6 sprints is a starting estimate only: velocity is not a perfect predictor, and new members or new technology can change it",
+          "explanation": "True. 180 / 30 = 6, and velocity can change."
+        },
+        {
+          "key": "b",
+          "text": "The team cannot estimate a duration at all until it has run three sprints with the new members",
+          "explanation": "False. Velocity can come from history, one iteration or a guess."
+        },
+        {
+          "key": "c",
+          "text": "The highest-priority stories should go into the first iteration",
+          "explanation": "True. The highest-priority stories go first."
+        },
+        {
+          "key": "d",
+          "text": "With two more developers, the plan should assume that velocity rises in proportion to the team size",
+          "explanation": "False. The lecture gives no rule that velocity grows with team size."
+        },
+        {
+          "key": "e",
+          "text": "The largest stories should go into the first iteration, while the team still has the most time left",
+          "explanation": "False. Priority, not size, decides the first iteration."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Number of iterations = total points / velocity = 180 / 30 = 6. Velocity can come from history, one initial iteration, or a guess, and it \"can change due to new technology, new members, etc.\", so the lecture gives no rule that it grows with team size. \"The highest priority stories should go to the first iteration.\"",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A puppet-show company's ticketing repo gives this compact output of `git log --graph --all`. Each `*` is a commit, the lines link commits to their parents, and the newest commit is at the top.\n\n```\n*   7d3e91c (HEAD -> master) Merge branch 'seat-map'\n|\\\n| * b62f0a4 (seat-map) Add seat map view\n* | 5c18e2d Fix ticket price rounding\n|/\n* a90b7f3 Add show listing\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The merge was a fast-forward, so `master` simply moved forward to `b62f0a4`",
+          "explanation": "False. Both branches had new commits, so it was a three-way merge."
+        },
+        {
+          "key": "b",
+          "text": "`7d3e91c` has two parents: `5c18e2d` and `b62f0a4`",
+          "explanation": "True. A merge commit has two parents."
+        },
+        {
+          "key": "c",
+          "text": "`5c18e2d` and `b62f0a4` both have `a90b7f3` as their parent, so they are different versions created from a common previous version",
+          "explanation": "True. Both come from `a90b7f3`."
+        },
+        {
+          "key": "d",
+          "text": "`HEAD` points to `seat-map`, because it was the last branch to be merged",
+          "explanation": "False. `HEAD` points to the current branch, `master`."
+        },
+        {
+          "key": "e",
+          "text": "`a90b7f3` is the common ancestor that the three-way merge used",
+          "explanation": "True. The common ancestor is `a90b7f3`."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Both branches had new commits after `a90b7f3`, so Git ran a basic three-way merge (common ancestor plus the two branch tips) and created a new merge commit with two parents, like the lecture's `caf2ca`. A fast-forward makes no new commit. `HEAD` points to the current branch, `master`.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team must build a statutory pension calculator. Its rules are fixed by law, fully written down and not expected to change during the project. Which statement is consistent with the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Waterfall assumes the plan is clear from the start; that holds here, so its logical, organised, plan-following style fits",
+          "explanation": "Correct. Waterfall assumes the plan is clear from the start, which holds here."
+        },
+        {
+          "key": "b",
+          "text": "Waterfall should be avoided, because the lecture says that following any plan always leads to \"achieving failure\"",
+          "explanation": "Wrong. \"Achieving failure\" is a risk, not a rule against every plan."
+        },
+        {
+          "key": "c",
+          "text": "An iterative process fits better, because, unlike waterfall, it assumes that the plan is clear from the start",
+          "explanation": "Wrong. Waterfall, not iterative, assumes the plan is clear from the start."
+        },
+        {
+          "key": "d",
+          "text": "Waterfall fits, because its phases repeat in short cycles and each cycle ends with an executable release",
+          "explanation": "Wrong. Short cycles with executable releases describe iterative processes."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The lecture lists waterfall's strengths as logical, organised and following a plan, and says waterfall \"assumes plan is clear from start\". The iterative process is the one that handles uncertainty, with an executable release each iteration. \"Achieving failure\" is the risk of executing a plan that leads nowhere, not a rule against every plan.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team holds its sprint planning meeting. Select all the INCORRECT statements, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "The sprint backlog holds every story in the product backlog, ordered by priority",
+          "explanation": "True. This is incorrect: the sprint backlog holds only the stories selected for the sprint."
+        },
+        {
+          "key": "b",
+          "text": "The sprint is time-boxed, typically at 2 to 4 weeks",
+          "explanation": "False. This is correct: sprints are 2-4 weeks, time-boxed."
+        },
+        {
+          "key": "c",
+          "text": "The team is cross-functional: besides developers, it can include business people, designers and operations",
+          "explanation": "False. This is correct: the team is cross-functional."
+        },
+        {
+          "key": "d",
+          "text": "If some stories are not finished by the last day, the sprint is extended until they are done",
+          "explanation": "True. This is incorrect: sprints are time-boxed."
+        },
+        {
+          "key": "e",
+          "text": "By the end of the sprint, the work should be integrated, tested and potentially deployable",
+          "explanation": "False. This is correct: the sprint should end with a working product."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "The sprint backlog holds only the \"stories selected for the current sprint\" (and later their tasks). A sprint is \"2-4 weeks: time-boxed\", so it is not stretched to fit unfinished work. The team is cross-functional (dev, business, designers, operations) and should end with a working product.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "You clone a boat-charter company's repo. On the server, a teammate has also pushed a branch `charter-quotes`. You want to work on it locally, and later bring in the teammate's new commits with `git pull`. What does the lecture say to do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Run `git clone` again, naming the branch, because a clone copies only the `master` branch",
+          "explanation": "Wrong. A clone is already a full copy of every version."
+        },
+        {
+          "key": "b",
+          "text": "Run `git checkout charter-quotes`, which gives a local tracking branch that `git pull` can fetch and merge into",
+          "explanation": "Correct. Checking out a remote branch gives a tracking branch."
+        },
+        {
+          "key": "c",
+          "text": "Run `git branch charter-quotes`, which creates a branch at the teammate's latest commit and tracks it",
+          "explanation": "Wrong. `git branch` only creates a pointer at HEAD."
+        },
+        {
+          "key": "d",
+          "text": "Run `git fetch origin`, then commit straight onto `origin/charter-quotes` so the work is shared at once",
+          "explanation": "Wrong. Do not commit straight onto a remote-tracking ref; check out a local tracking branch."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "You can check out another remote branch with `git checkout <remote_branch>`. That gives a tracking branch: a local branch with a direct relationship to a remote branch, so `git pull` can fetch and merge. A clone is already a full copy of every version of every file. `git branch <name>` only creates a pointer to the commit you are on (HEAD).",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about DevOps and DevSecOps match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Security, including access control and defence against attacks, was traditionally considered a job of the Ops team",
+          "explanation": "True. Security was traditionally the Ops team's job."
+        },
+        {
+          "key": "b",
+          "text": "Because security is multi-disciplinary, the lecture recommends giving each DevOps team its own dedicated security engineer",
+          "explanation": "False. There are not enough security engineers for each team."
+        },
+        {
+          "key": "c",
+          "text": "In the lecture's diagram by Matthew Skelton, agile covers plan, design, build and test, and DevOps extends it into deploy and operate",
+          "explanation": "True. DevOps extends agile into deploy and operate."
+        },
+        {
+          "key": "d",
+          "text": "Once security is shifted left, security work ends at Release, since the earlier phases have already caught the flaws",
+          "explanation": "False. Deploy and Operate still have security checks."
+        },
+        {
+          "key": "e",
+          "text": "DevSecOps automates core security by embedding security practices and considerations early in the SDLC",
+          "explanation": "True. DevSecOps embeds security early."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "\"Key Operational Concerns\" says security was \"traditionally considered a job of the Ops team\". The Skelton diagram shows the DevOps oval extending agile into deploy and operate. There are \"not enough security engineers to assign to each DevOps team\", so the team must build security into its own process. Shift left still has Deploy and Operate checks, such as watching live apps for attacks.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A product owner is deciding when to add details to user stories. Which pairings of practice and consequence match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Starting a story while some questions are still open → the story must go back to the backlog, since every question must be answered before it starts",
+          "explanation": "False. Not all questions must be answered before a story starts."
+        },
+        {
+          "key": "b",
+          "text": "Answering every question far in advance, where some answers later prove wrong → rework",
+          "explanation": "True. Wrong answers need rework."
+        },
+        {
+          "key": "c",
+          "text": "Writing acceptance criteria early → they become inaccurate, so they should be added just before the story is completed",
+          "explanation": "False. Acceptance criteria should be written as early as possible."
+        },
+        {
+          "key": "d",
+          "text": "Waiting for all the answers before any work starts → delays",
+          "explanation": "True. Waiting for all answers causes delays."
+        },
+        {
+          "key": "e",
+          "text": "Giving the team too many implementation details → loss of creativity",
+          "explanation": "True. Too much detail causes a loss of creativity."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Providing all answers in advance is costly: wrong answers need rework, waiting for all answers causes delays, and too much implementation detail causes a loss of creativity. All questions must be addressed before a story is completed, but not all before it is started. Acceptance criteria \"should be written as early as possible\".",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Files in a project move through the Git file status lifecycle: Untracked, Unmodified, Modified and Staged. Which transitions match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`git add` on a brand-new file moves it from Untracked straight to Staged",
+          "explanation": "True. Add moves Untracked to Staged."
+        },
+        {
+          "key": "b",
+          "text": "Editing a committed file moves it from Unmodified to Modified",
+          "explanation": "True. Edit moves Unmodified to Modified."
+        },
+        {
+          "key": "c",
+          "text": "`git commit -a` moves a brand-new, never-added file from Untracked to Unmodified, since `-a` skips the staging phase",
+          "explanation": "False. `-a` includes only tracked files."
+        },
+        {
+          "key": "d",
+          "text": "Staging a changed file moves it from Modified to Staged",
+          "explanation": "True. Stage moves Modified to Staged."
+        },
+        {
+          "key": "e",
+          "text": "`git rm --cached` on a committed file, followed by `git commit`, moves it from Unmodified to Untracked",
+          "explanation": "True. Remove moves Unmodified to Untracked."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The lifecycle diagram shows: add the file (Untracked → Staged), edit the file (Unmodified → Modified), stage the file (Modified → Staged), remove the file (Unmodified → Untracked) and commit (Staged → Unmodified). `git commit -a` auto-includes only tracked files, so a new file still needs `git add` first.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements match the lecture's \"Agile Flavors\" slide, with its umbrella of agile methods and the State of Agile chart?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Agile is one specific method, and Scrum and XP are two names for that same method",
+          "explanation": "False. Agile is an umbrella term with many methods."
+        },
+        {
+          "key": "b",
+          "text": "Scrumban sits among the scaled frameworks for large organisations, together with SAFe and LeSS",
+          "explanation": "False. Scrumban is under the agile umbrella; SAFe and LeSS are scaled frameworks."
+        },
+        {
+          "key": "c",
+          "text": "Agile is an umbrella term: Crystal, FDD and DSDM appear under it alongside Scrum, XP and Kanban",
+          "explanation": "True. Crystal, FDD and DSDM are under the umbrella."
+        },
+        {
+          "key": "d",
+          "text": "In the chart, a Scrum/XP hybrid is the most common choice, ahead of plain Scrum",
+          "explanation": "False. The Scrum/XP hybrid is 6%, behind Scrum."
+        },
+        {
+          "key": "e",
+          "text": "In the chart, Scrum is by far the most used, at about two-thirds of respondents",
+          "explanation": "True. Scrum is at 66%."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "The umbrella lists XP, DSDM, Scrum, LSD, Crystal, FDD, Kanban, AUP and Scrumban as agile methods. The scaled frameworks below it are SAFe, LeSS, Nexus, DAD and others. The State of Agile chart shows Scrum at 66%, ScrumBan at 9% and the Scrum/XP hybrid at 6%.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "A dragon-boat regatta's results app must go live before race day, and race day cannot move. How does the lecture say release planning works here?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Move the release date once velocity shows that not every story fits, since realistic targets come first",
+          "explanation": "Wrong. The deadline can be fixed; scope shrinks instead."
+        },
+        {
+          "key": "b",
+          "text": "Let the developers alone pick the stories for the release, since only they know the team's velocity",
+          "explanation": "Wrong. The product owner prioritizes, with the dev team's help."
+        },
+        {
+          "key": "c",
+          "text": "Put every requested story into the release, and run extra sprints in parallel so that they all fit",
+          "explanation": "Wrong. Usually not everything can be delivered by a deadline."
+        },
+        {
+          "key": "d",
+          "text": "Keep the deadline fixed; the product owner, with the dev team's help, prioritises and decides which stories go in",
+          "explanation": "Correct. The product owner prioritizes stories for the fixed deadline."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"The release deadline can be fixed. Need to decide which stories could be included in the release. Need to know roughly how long.\" The \"product owner must prioritize\", \"with the assistance of dev team\". With a deadline, usually not everything can be delivered, so realistic targets mean less scope, not a later date.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team of five developers now uses AI coding assistants. Select all the INCORRECT statements, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Since each developer is faster with AI, the team's throughput rises at the same rate",
+          "explanation": "True. This is incorrect: team throughput is gated by coordination and review."
+        },
+        {
+          "key": "b",
+          "text": "AI-generated changes still cause merge conflicts, and they can be harder to understand",
+          "explanation": "False. This is correct: AI changes still cause conflicts."
+        },
+        {
+          "key": "c",
+          "text": "Once AI writes most of the code, small, frequent commits matter less, since the AI can split the changes up later",
+          "explanation": "True. This is incorrect: small frequent commits still matter."
+        },
+        {
+          "key": "d",
+          "text": "A commit message generated by Copilot can be committed as it is, since it is based on the actual code changes",
+          "explanation": "True. This is incorrect: Copilot messages need review."
+        },
+        {
+          "key": "e",
+          "text": "A developer who commits AI-written code is still accountable for it",
+          "explanation": "False. This is correct: accountability rests with the committer."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "\"AI raises individual throughput; team throughput is still gated by coordination and review.\" Small frequent commits are among the things that still hold a team together, unchanged. Copilot's generated commit messages need to be reviewed and modified to make sure they are correct. Accountability rests with the committer.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture's DevOps infinity loop has a Dev side (plan, code, build, test) and an Ops side (deploy, operate, monitor). Which stage links the Dev side to the Ops side, and where does the loop go after monitor?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Build links the two sides; after monitor, the loop ends with the retirement of the system",
+          "explanation": "Wrong. Release links the sides, and the loop goes back to plan."
+        },
+        {
+          "key": "b",
+          "text": "Release links the two sides; after monitor, the loop goes back to plan",
+          "explanation": "Correct. Release links the sides; after monitor, back to plan."
+        },
+        {
+          "key": "c",
+          "text": "Deploy links the two sides; after monitor, the loop goes back to test",
+          "explanation": "Wrong. Deploy is already on the Ops side."
+        },
+        {
+          "key": "d",
+          "text": "Release links the two sides; after monitor, the loop stops until a new project starts",
+          "explanation": "Wrong. The loop runs continuously."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The loop runs plan, code, build, test, then release into deploy, operate and monitor, and back to plan, continuously. Deploy is already on the Ops side. Retirement belongs to the software lifecycle diagram, not to the DevOps loop.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A hotel's housekeeping app uses the feature branch workflow. A developer starts the story \"room status board\". Which actions follow the lecture's feature branch workflow?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Commit a quick fix for the board straight onto `master`, since `master` holds the production code",
+          "explanation": "False. Do not commit directly to the master branch."
+        },
+        {
+          "key": "b",
+          "text": "Keep the `room-status` branch only in the local repo until it is finished, then push `master`",
+          "explanation": "False. Feature branches should be pushed to the remote repo."
+        },
+        {
+          "key": "c",
+          "text": "Do the work on a dedicated branch `room-status`, and push that branch to the remote repo too",
+          "explanation": "True. Work on dedicated branches and push them."
+        },
+        {
+          "key": "d",
+          "text": "Merge `room-status` into `master` without any review as soon as the tests pass locally",
+          "explanation": "False. Pull requests let members review before the merge."
+        },
+        {
+          "key": "e",
+          "text": "Open a pull request so that teammates can review `room-status` before it is merged into `master`",
+          "explanation": "True. Pull requests let members review before the merge."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "In the feature branch workflow, all feature work is on dedicated branches, and these \"should also be pushed to the remote repo\". The master branch contains stable production code, so \"do not commit directly to the master branch\". Pull requests let members review each other's work before the merge.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    }
+  ]
+}

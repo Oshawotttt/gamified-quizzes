@@ -1,0 +1,714 @@
+{
+  "version": 1,
+  "title": "banana18",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "A university robotics club is choosing a version control system. One member wants the club's repositories to share work directly with each other, not only through one server. Which statement matches the lecture's comparison of distributed and centralized versioning?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Git and Mercurial support diverse collaboration graphs, in which all repos have the same role",
+          "explanation": "Correct. All repos have the same role in Git and Mercurial."
+        },
+        {
+          "key": "b",
+          "text": "Subversion supports this, as long as one of the copies is named the master",
+          "explanation": "Wrong. In Subversion each copy must talk to the master server."
+        },
+        {
+          "key": "c",
+          "text": "Mercurial is centralized: a master server stores the only repository, and each copy must talk to it",
+          "explanation": "Wrong. Mercurial is distributed."
+        },
+        {
+          "key": "d",
+          "text": "Git supports this only if the team does not designate any repo as the \"central\" one",
+          "explanation": "Wrong. A team can still designate one Git repo as central."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "A collaboration graph shows who is sharing what with whom. In a centralized system such as Subversion, a master server stores the only repository and each copy needs to talk to it. Git and Mercurial support diverse collaboration graphs: all repos have the same role, and a team can still designate one Git repo as the \"central\" one.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team building a library's room-booking app follows the lecture's \"User Stories and Software Process\" slide. Which practices match it?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Users are interviewed at kickoff, then see the software again only at final acceptance",
+          "explanation": "False. Users are involved throughout the project."
+        },
+        {
+          "key": "b",
+          "text": "Users are involved throughout the duration of the project",
+          "explanation": "True. Users are involved throughout the project."
+        },
+        {
+          "key": "c",
+          "text": "The stories for every iteration are fixed at kickoff, so none are selected later",
+          "explanation": "False. Stories are selected in each iteration."
+        },
+        {
+          "key": "d",
+          "text": "Estimation is done for the stories",
+          "explanation": "True. Estimation is done for the stories."
+        },
+        {
+          "key": "e",
+          "text": "Software is released after each iteration and demonstrated to users for feedback",
+          "explanation": "True. Software is released and demonstrated after each iteration."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The slide: users are involved throughout the project, estimation is done for stories, a sprint duration is set, the stories to develop are selected in each iteration, and software is released and deployed after each iteration, with a demonstration to users to get feedback for the next sprint.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "Spring uses component scanning on these classes:\n\n```java\npublic interface FareCalculator { double fare(Trip trip); }\n\n@Component\npublic class PeakFareCalculator implements FareCalculator { ... }\n\npublic class OffPeakFareCalculator implements FareCalculator { ... }\n\n@Component\npublic class CableCarTicketService {\n    private final FareCalculator calculator;\n    @Inject\n    public CableCarTicketService(FareCalculator calculator) {\n        this.calculator = calculator;\n    }\n}\n```\n\nWhat happens when Spring creates `CableCarTicketService`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An exception occurs, because two classes implement `FareCalculator`",
+          "explanation": "Wrong. Only one class is a bean, so there is no conflict."
+        },
+        {
+          "key": "b",
+          "text": "Spring injects `OffPeakFareCalculator`, because a class with no annotation is the default choice",
+          "explanation": "Wrong. A class with no annotation is not a bean."
+        },
+        {
+          "key": "c",
+          "text": "Creation fails, because `@Inject` is a Java standard annotation that Spring ignores",
+          "explanation": "Wrong. `@Inject` tells Spring where injection is needed."
+        },
+        {
+          "key": "d",
+          "text": "Spring injects `PeakFareCalculator`, the only `FareCalculator` marked as a bean",
+          "explanation": "Correct. Only `PeakFareCalculator` is marked `@Component`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Annotating a class with `@Component` (or `@Controller`, `@Repository`) marks it for injection fulfillment, and Spring searches for these beans to perform injections. `OffPeakFareCalculator` has no annotation, so it is not a bean. Spring finds exactly one bean of the type; the exception occurs only if it finds more than one. `@Inject` is the standard JSR-330 annotation that tells Spring where injection is needed.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "`git checkout` appears several times in the lecture. Select all the INCORRECT statements about it.",
+      "options": [
+        {
+          "key": "a",
+          "text": "`git checkout <file>` first saves your uncommitted edits to the staging area, so they can be restored",
+          "explanation": "True. This is incorrect: the changes are gone."
+        },
+        {
+          "key": "b",
+          "text": "`git checkout <branch>` switches to that branch, and HEAD now points to it",
+          "explanation": "False. This is correct: it is on the branching slide."
+        },
+        {
+          "key": "c",
+          "text": "Before `git merge iss53`, running `git checkout master` is not needed, since `git merge` always merges into `master`",
+          "explanation": "True. This is incorrect: check out `master` first, then merge."
+        },
+        {
+          "key": "d",
+          "text": "`git checkout -b <name>` creates a new branch and switches to it",
+          "explanation": "False. This is correct: it is on the branching slide."
+        },
+        {
+          "key": "e",
+          "text": "After a clone, `git checkout <remote_branch>` gives a tracking branch that `git pull` can fetch and merge for",
+          "explanation": "False. This is correct: it is on the remote-repository slide."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. `git checkout <file>` reverts the file to its most recently committed version, and all its changes in the working directory are gone. To merge a branch into `master`, the lecture first runs `git checkout master`, then `git merge <name>`. Options b, d and e are stated on the branching and remote-repository slides.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the first requirements meeting for a hospital's shift-swap app, the developers talk only about microservices, message queues and container clusters. The nurse managers soon stop asking questions. What does the lecture say about this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The project loses, because the technical side dominates with jargon, tools and frameworks",
+          "explanation": "Correct. If either side dominates the communication, the project loses."
+        },
+        {
+          "key": "b",
+          "text": "This is fine, since the technical team should set the requirements when the business side cannot",
+          "explanation": "Wrong. Neither side should dominate."
+        },
+        {
+          "key": "c",
+          "text": "Only a business side that dominates is a risk; a technical focus keeps the estimates accurate",
+          "explanation": "Wrong. Either side dominating is a risk."
+        },
+        {
+          "key": "d",
+          "text": "The team should write the full requirements document up front, so that such meetings are not needed",
+          "explanation": "Wrong. Requirements are a communication problem, solved by talking."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Software requirements are a communication problem between the business side and the technical team. If either side dominates the communication, the project loses. The business side may care only about features and time; the technical side may talk only about tech jargon, tools and frameworks.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's REST slides show a client sending `GET http://mysite.com:8080/books` and getting back a JSON list of books. Select all the INCORRECT statements, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "REST does not allow HTML; resources may be exchanged only as JSON",
+          "explanation": "True. This is incorrect: REST uses HTML too."
+        },
+        {
+          "key": "b",
+          "text": "The server is the resource provider and the client is the resource consumer",
+          "explanation": "False. This is correct: the server provides, the client consumes."
+        },
+        {
+          "key": "c",
+          "text": "APIs exposed at the server side enable data exchange between the provider and the consumer",
+          "explanation": "False. This is correct: server-side APIs enable data exchange."
+        },
+        {
+          "key": "d",
+          "text": "The client hosts the URLs `/books`, `/books/1` and `/books/2`, and the server calls them to pull data",
+          "explanation": "True. This is incorrect: the server exposes the URLs."
+        },
+        {
+          "key": "e",
+          "text": "HTTP is the foundation of data communication for the Web, and hypertext documents include links (URLs) to other resources",
+          "explanation": "False. This is correct: it is on the REST slides."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. REST uses web standards such as HTTP, URL, JSON and HTML. In the REST diagram, the server (resource provider) exposes the URLs, and the client (resource consumer) sends the GET request and receives the JSON. Options b, c and e are on the REST slides.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a tide-table app's repository, `master` is at C2. A developer creates `tide-alerts` and commits C3 on it. An urgent bug comes in: she switches to `master`, creates `hotfix`, commits the fix as C4, switches back to `master`, runs `git merge hotfix` and deletes `hotfix`. She then switches to `tide-alerts` and commits C5. Which statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "C5 contains the fix, because `master` had moved to C4 before C5 was made",
+          "explanation": "Wrong. C5's parent is C3, which lacks the fix."
+        },
+        {
+          "key": "b",
+          "text": "Deleting `hotfix` removed C4, so `master` went back to C2",
+          "explanation": "Wrong. Deleting a branch removes only a pointer."
+        },
+        {
+          "key": "c",
+          "text": "C5's parent is C3, so the fix in C4 reaches `tide-alerts` only through a later merge",
+          "explanation": "Correct. The fix reaches `tide-alerts` only through a merge."
+        },
+        {
+          "key": "d",
+          "text": "`git merge hotfix` created a new merge commit whose two parents are C2 and the fix commit C4",
+          "explanation": "Wrong. Merging `hotfix` is a fast-forward, with no new commit."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "This is the lecture's `iss53`/`hotfix` example. Merging `hotfix` into `master` is a fast-forward merge: the `master` pointer just moves forward to C4, with no new commit. Deleting `hotfix` removes only a pointer. C5 is made on `tide-alerts`, whose last commit is C3, so the fix joins it only when the branches are merged (a three-way merge with common ancestor C2).",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A museum's volunteer portal has the story \"A volunteer can view information about each shift\". Which actions follow the lecture's slides on how to add details to a user story?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Break a large story into smaller stories",
+          "explanation": "True. Break down a large story."
+        },
+        {
+          "key": "b",
+          "text": "Replace the conversations with a detailed specification, since developers read documents closely",
+          "explanation": "False. The discussions are more important than documents."
+        },
+        {
+          "key": "c",
+          "text": "Get details from a series of conversations with users; the discussions matter more than documents",
+          "explanation": "True. Get details from conversations with users."
+        },
+        {
+          "key": "d",
+          "text": "Leave the acceptance criteria and tests until the story is about to be closed",
+          "explanation": "False. Acceptance criteria should be written as early as possible."
+        },
+        {
+          "key": "e",
+          "text": "Add a description and diagram attachments to the story",
+          "explanation": "True. Add descriptions and diagram attachments."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The \"Adding Details: How\" slides: break down a large story, obtain details from a series of conversations with users (\"the discussions are more important than documents\"), and add descriptions and diagram attachments. Acceptance criteria and tests should be written as early as possible. The \"Why User Stories?\" slide notes that developers hardly read documents.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture lists six parts that a loop is built from. Which statements match it?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A cron job that nobody updates is enough for automations, since any trigger makes the loop turn",
+          "explanation": "False. Automations need a real trigger, not a cron job nobody updates."
+        },
+        {
+          "key": "b",
+          "text": "Moves are what happens in a turn; parts are what you need in hand",
+          "explanation": "True. Moves happen in a turn; parts are in hand."
+        },
+        {
+          "key": "c",
+          "text": "Connectors (MCP) let the loop reach the issue tracker, the database and Slack",
+          "explanation": "True. Connectors (MCP) reach outside systems."
+        },
+        {
+          "key": "d",
+          "text": "If one part is missing, the loop fails loudly at once, so the gap is easy to spot",
+          "explanation": "False. A missing part is a failure in disguise."
+        },
+        {
+          "key": "e",
+          "text": "Memory keeps state on disk: the agent forgets, but the repo does not",
+          "explanation": "True. The agent forgets; the repo doesn't."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The \"Six Parts\" slide: automations (scheduling) need a real trigger, \"not a cron job nobody updates\"; worktrees, skills, connectors (MCP), sub-agents and memory complete the set. With all six a loop has a skeleton; miss one and you get \"a failure in disguise\", not a loud failure.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team uses GitHub Copilot in VS Code together with Git. Which uses of AI in version control does the lecture list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Generating a descriptive commit message from the code changes",
+          "explanation": "True. Copilot generates commit messages."
+        },
+        {
+          "key": "b",
+          "text": "Resolving merge conflicts and committing the result with no one checking it",
+          "explanation": "False. Generated output still needs review."
+        },
+        {
+          "key": "c",
+          "text": "Generating pull request summaries",
+          "explanation": "True. Copilot generates PR summaries."
+        },
+        {
+          "key": "d",
+          "text": "Explaining commits",
+          "explanation": "True. Copilot explains commits."
+        },
+        {
+          "key": "e",
+          "text": "Helping with Git commands",
+          "explanation": "True. Copilot helps with Git commands."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "The \"AI-Assisted Version Control\" slide: Copilot can generate commit messages based on code changes, and its other features include pull request summaries, explaining commits and help with Git commands. The generated message still needs to be reviewed and modified to make sure it is correct, so nothing is committed unchecked.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A parcel-locker service is live, so its product owner adds Ops stories to the backlog. Which pairings of story and the lecture's Ops consideration are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "\"Keep the service up 99.95% of the time\" → availability: how many nines?",
+          "explanation": "True. Availability: how many nines?"
+        },
+        {
+          "key": "b",
+          "text": "\"Release new versions with zero downtime\" → deployment need",
+          "explanation": "True. Zero downtime is a deployment need."
+        },
+        {
+          "key": "c",
+          "text": "\"Record each locker opening for auditing and troubleshooting\" → logging",
+          "explanation": "True. Logging is for auditing and troubleshooting."
+        },
+        {
+          "key": "d",
+          "text": "\"Raise an alert when the database CPU stays above 80%\" → operational performance: latency, throughput",
+          "explanation": "False. An alert is a monitoring need."
+        },
+        {
+          "key": "e",
+          "text": "\"Run penetration tests against the payment page\" → testing needs",
+          "explanation": "True. Penetration testing is a testing need."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The Ops list: availability (how many nines?), scaling, operational performance (latency, throughput), deployment need (e.g. zero downtime), monitoring needs (servers, network, apps, databases, alerts), logging (troubleshooting, auditing, statistics), testing needs (dynamic security testing, penetration testing) and security and compliance. A database alert is a monitoring need.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about the Spring Framework, according to the lecture's slides.",
+      "options": [
+        {
+          "key": "a",
+          "text": "In the lecture's application-context diagram, the Product service bean creates its own Inventory service with `new`",
+          "explanation": "True. This is incorrect: the context injects the Inventory service."
+        },
+        {
+          "key": "b",
+          "text": "Spring deals with the plumbing work, so you only need to care about your domain problem",
+          "explanation": "False. This is correct: it is on the Spring slides."
+        },
+        {
+          "key": "c",
+          "text": "Other application components are also managed by Spring in the same application context",
+          "explanation": "False. This is correct: it is on the Spring slides."
+        },
+        {
+          "key": "d",
+          "text": "With component scanning, Spring discovers components on the app's classpath and creates them as beans",
+          "explanation": "False. This is correct: it is on the Spring slides."
+        },
+        {
+          "key": "e",
+          "text": "DI configuration can be done with XML files or Java annotations",
+          "explanation": "False. This is correct: it is on the Spring slides."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. In the diagram, the Inventory service bean is *injected into* the Product service bean by the Spring application context, which creates and manages the beans. Options b to e are on the two \"Spring Framework\" slides.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of a Git DON'T and the reason that the lecture gives for it are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Don't zip up your files and commit them → Git rejects zip files above its size limit",
+          "explanation": "False. Zipping files is not version control; no size limit is mentioned."
+        },
+        {
+          "key": "b",
+          "text": "Don't commit or push using someone else's account → commit logs can be used to determine individual contribution",
+          "explanation": "True. Commit logs show individual contribution."
+        },
+        {
+          "key": "c",
+          "text": "Don't commit or push using someone else's account → Git refuses commits whose author is not the repo owner",
+          "explanation": "False. No author rule is mentioned."
+        },
+        {
+          "key": "d",
+          "text": "Don't commit IDE-specific files such as `.idea` → they cause conflicts easily",
+          "explanation": "True. IDE files cause conflicts easily."
+        },
+        {
+          "key": "e",
+          "text": "Don't make arbitrary changes to the `.git` directory → it confuses Git's version tracking logic",
+          "explanation": "True. Changes to `.git` confuse Git's tracking."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The \"Git DON'Ts\" slide gives these reasons: commit logs show individual contribution; zipping files \"is not version control\", so check in source files directly; IDE files cause conflicts easily (use `.gitignore`); changes to `.git` confuse Git's version tracking logic. No size limit or author rule is mentioned.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of question or activity and Scrum event match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "\"Do you need any help?\" → sprint retrospective",
+          "explanation": "False. This is a daily standup question."
+        },
+        {
+          "key": "b",
+          "text": "A functional demo for invited users, with no slides → sprint review",
+          "explanation": "True. The sprint review is a functional demo with no slides."
+        },
+        {
+          "key": "c",
+          "text": "\"Issues to escalate?\" → daily standup",
+          "explanation": "False. This is a retrospective question."
+        },
+        {
+          "key": "d",
+          "text": "\"What are you going to do today?\" → daily standup",
+          "explanation": "True. This is a daily standup question."
+        },
+        {
+          "key": "e",
+          "text": "\"What could have been better?\" → sprint review",
+          "explanation": "False. This is a retrospective question."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The daily standup asks: what did you do yesterday, what are you going to do today, and do you need any help? The sprint review can invite users for a functional demo, with no slides or presentation. \"What could have been better?\" and \"Issues to escalate?\" are sprint retrospective questions.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about the five moves of one turn of a loop matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Discovery means handing the agent a fixed list of tasks at the start of each turn",
+          "explanation": "Wrong. Discovery finds work; don't just hand it a list."
+        },
+        {
+          "key": "b",
+          "text": "Persistence keeps the state inside the conversation, so the next turn can read it there",
+          "explanation": "Wrong. Persistence writes state outside the conversation."
+        },
+        {
+          "key": "c",
+          "text": "Drop any one of the five moves and the loop won't turn, or it turns in place",
+          "explanation": "Correct. Drop any one and the loop won't turn, or turns in place."
+        },
+        {
+          "key": "d",
+          "text": "The agent that did the work can also do verification, as long as it is told to be strict",
+          "explanation": "Wrong. Verification swaps in another agent."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The five moves are discovery (find work worth doing, \"don't just hand it a list\"), handoff (to an isolated agent), verification (swap in *another* agent whose job is to say \"no\"), persistence (write state *outside* the conversation) and scheduling. \"Drop any one and the loop won't turn, or it turns in place.\"",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "You cloned a choir's sheet-music repository on Monday. On Wednesday, a teammate pushed three commits to `master` on the server. Since the clone, you have committed locally but have not run any command that talks to the server. Where does your `origin/master` point?",
+      "options": [
+        {
+          "key": "a",
+          "text": "At the teammate's newest commit, because Git moves it as soon as the server changes",
+          "explanation": "Wrong. It does not move without a sync."
+        },
+        {
+          "key": "b",
+          "text": "At your newest local commit, because `origin/master` follows the branch you commit on",
+          "explanation": "Wrong. Local commits move only your local `master`."
+        },
+        {
+          "key": "c",
+          "text": "Nowhere, because `origin/master` is removed once the server has commits you lack",
+          "explanation": "Wrong. It stays where it was."
+        },
+        {
+          "key": "d",
+          "text": "At the commit it pointed to after the clone, until you sync with `git fetch origin`",
+          "explanation": "Correct. It does not move until `git fetch origin`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "After a clone, the remote master is named `origin/master` locally. \"If you do not sync with the origin server, your origin/master pointer does not move.\" `git fetch origin` fetches the new data and moves `origin/master` to its up-to-date position; your local commits move only your local `master`.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A product owner writes: \"As a night-shift nurse, I want to see which beds are free, so that I can admit patients faster.\" Which statements match the lecture's slide \"Behind Each Product is a Backlog\"?",
+      "options": [
+        {
+          "key": "a",
+          "text": "\"night-shift nurse\" answers the question \"who is this for?\"",
+          "explanation": "True. The user type answers \"who is this for?\"."
+        },
+        {
+          "key": "b",
+          "text": "\"admit patients faster\" answers the question \"what's the benefit?\"",
+          "explanation": "True. The goal answers \"what's the benefit?\"."
+        },
+        {
+          "key": "c",
+          "text": "\"see which beds are free\" answers the question \"what's the benefit?\"",
+          "explanation": "False. That is the intention."
+        },
+        {
+          "key": "d",
+          "text": "The story structure is not mandatory; it is just simple enough to create a conversation",
+          "explanation": "True. The structure is not mandatory."
+        },
+        {
+          "key": "e",
+          "text": "The product owner can write the story, since the product owner represents users",
+          "explanation": "True. The product owner represents users."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The structure is [type of user] (who is this for?), [do this thing] (what's the intention?) and [accomplish this goal] (what's the benefit?). \"See which beds are free\" is the intention. The slide says the structure is not mandatory, and the product owner represents users.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's first loop is \"minimal but complete\": discovery source, state file, evaluator, worktree isolation, token cap and human review. Which pairings of an item and the failure it guards against are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Human review → the manual loop, a script you run by hand and then forget to run",
+          "explanation": "False. The manual loop comes from no scheduling."
+        },
+        {
+          "key": "b",
+          "text": "State file → the amnesiac loop, which forgets its work and redoes it each morning",
+          "explanation": "True. No persistence gives the amnesiac loop."
+        },
+        {
+          "key": "c",
+          "text": "Worktree isolation → the tangled loop, where parallel agents edit the same files and collide",
+          "explanation": "True. No handoff gives the tangled loop."
+        },
+        {
+          "key": "d",
+          "text": "Discovery source → token blowout, where one bug spins all night and bills you",
+          "explanation": "False. A missing discovery source gives the blind loop."
+        },
+        {
+          "key": "e",
+          "text": "Evaluator → the nodding loop, where the agent approves its own output forever",
+          "explanation": "True. No verification gives the nodding loop."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Each failure is one move skipped: amnesiac = no persistence (state on disk), tangled = no handoff (one isolated worktree per agent), nodding = no verification (a separate evaluator). The manual loop comes from no scheduling, which a real trigger fixes, not human review. A missing discovery source gives the blind loop; token blowout is guarded by hard budget caps (the token cap).",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about the lecture's examples of one developer, and then two developers, working on `Algorithm.java`.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Pushing version 2D to the cloud first automatically merges in the unsynced changes from 2L",
+          "explanation": "True. This is incorrect: nothing merges automatically."
+        },
+        {
+          "key": "b",
+          "text": "Tools like diff help compare versions, so good changes can be retained",
+          "explanation": "False. This is correct: diff helps keep good changes."
+        },
+        {
+          "key": "c",
+          "text": "If 2L on the laptop is not synced and 2D is later pulled to the laptop, the changes in 2L might be overwritten",
+          "explanation": "False. This is correct: pulling 2D may overwrite 2L."
+        },
+        {
+          "key": "d",
+          "text": "With branches, each developer's unfinished work is pulled in by the others right away",
+          "explanation": "True. This is incorrect: others do not want unfinished changes."
+        },
+        {
+          "key": "e",
+          "text": "Log files record who made each change, when, and what it was",
+          "explanation": "False. This is correct: logs record who, when and what."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. Pulling 2D to the laptop may overwrite 2L, so there is a need to merge changes into a new version based on 2L and 2D; nothing merges automatically. With multiple branches, a developer works on their own branch because others do not want to pull in the changes if they are not done yet.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team sorts its estimated story cards on a wall into columns by point value: 1, 2, 3, 5 and 8. A new story has just been estimated at 5 points. Following the lecture's story triangulation, what should the team do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add the 5 to the column's running total, so that the column adds up to the epic's estimate",
+          "explanation": "Wrong. Points are not added up to match an epic."
+        },
+        {
+          "key": "b",
+          "text": "Compare it with the other stories in the 5-point column, to see if it is about the same",
+          "explanation": "Correct. Compare with others in the same column."
+        },
+        {
+          "key": "c",
+          "text": "Ask the product owner to confirm the 5, since the product owner knows each story's value best",
+          "explanation": "Wrong. The product owner should not estimate."
+        },
+        {
+          "key": "d",
+          "text": "Convert the 5 points into hours, and check them against the hours of the 8-point stories",
+          "explanation": "Wrong. Story points are relative, not hours."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Story triangulation estimates a story by its relationship to other stories: \"compare the newly-estimated story to others in the same column to see if it is about the same.\" This keeps the team from gradually changing the meaning of a story point. Story points are relative, not hours, and the product owner should not estimate.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    }
+  ]
+}

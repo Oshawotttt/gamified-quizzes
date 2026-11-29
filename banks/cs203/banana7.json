@@ -1,0 +1,589 @@
+{
+  "version": 1,
+  "title": "banana7",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "A server runs three apps. Setup X uses machine virtualization as in the lecture's diagram: infrastructure, a hypervisor, then one guest OS per app. Setup Y uses containers: infrastructure, one operating system, then a container engine. How many operating systems run in each setup?",
+      "options": [
+        {
+          "key": "a",
+          "text": "X runs 1 OS, which the hypervisor splits three ways; Y runs 3, one inside each container",
+          "explanation": "Wrong. X has one guest OS per app; containers do not each run a full OS."
+        },
+        {
+          "key": "b",
+          "text": "X and Y both run 3, because every container image also packages a full OS of its own",
+          "explanation": "Wrong. Containers share the host OS kernel instead of packaging their own OS."
+        },
+        {
+          "key": "c",
+          "text": "X runs 3 guest OSes; Y runs 1 OS, whose kernel all three containers share",
+          "explanation": "Correct. Each VM has its own guest OS; all containers share one host kernel."
+        },
+        {
+          "key": "d",
+          "text": "X and Y both run 1, because a hypervisor and a container engine both share one host kernel",
+          "explanation": "Wrong. VMs each run their own guest OS on the hypervisor."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "In machine virtualization each app runs in its own VM with its own guest OS on top of the hypervisor. Containers run on one host OS through a container engine, and all containers share the host OS kernel.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A cooking app has these entities. A step has no meaning without its recipe.\n\n```java\n@Entity\npublic class Recipe {\n    @Id @GeneratedValue private Integer id;\n    private String title;\n    @OneToMany(mappedBy = \"recipe\", cascade = CascadeType.ALL)\n    private List<Step> steps;\n}\n\n@Entity\npublic class Step {\n    @Id @GeneratedValue private Long id;\n    private String instruction;\n    @ManyToOne\n    @JoinColumn(name = \"recipe_id\")\n    private Recipe recipe;\n}\n```\n\nA user removes one `Step` from `recipe.getSteps()` and the recipe is saved. Which statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Default JPA mapping is an aggregation, so the step's row stays; `orphanRemoval = true` would make it a composition",
+          "explanation": "Correct. JPA assumes aggregation by default; `orphanRemoval = true` makes it a composition."
+        },
+        {
+          "key": "b",
+          "text": "`CascadeType.ALL` already deletes any step that leaves the list, so this mapping is already a composition",
+          "explanation": "Wrong. `CascadeType.ALL` cascades operations such as deleting the parent, not removal from the list."
+        },
+        {
+          "key": "c",
+          "text": "The step's row is deleted only if the `@JoinColumn` is moved from `Step` to the `Recipe` side",
+          "explanation": "Wrong. Moving the join column does not turn the mapping into a composition."
+        },
+        {
+          "key": "d",
+          "text": "JPA cannot remove a child from a list at all; the whole recipe must be deleted first and then saved again with fewer steps",
+          "explanation": "Wrong. JPA can remove a child; with `orphanRemoval = true` its row is deleted."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The lecture asks what happens when a review is removed from a book's list: JPA assumes aggregation by default, and adding `orphanRemoval = true` makes the association a composition. `CascadeType.ALL` cascades operations such as deleting the parent, not removal from the list.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the IBM System Science Institute chart in the lecture, a defect found during implementation costs $1,300 to fix. Using the same relative costs, about how much would the same defect cost to fix if it were found only in production?",
+      "options": [
+        {
+          "key": "a",
+          "text": "About $3,000",
+          "explanation": "Wrong. $3,000 is the testing cost (15 units)."
+        },
+        {
+          "key": "b",
+          "text": "About $13,000",
+          "explanation": "Wrong. This is 65 units, not the production cost of 100 units."
+        },
+        {
+          "key": "c",
+          "text": "About $130,000",
+          "explanation": "Wrong. This is 650 units, far more than the chart's 100."
+        },
+        {
+          "key": "d",
+          "text": "About $20,000",
+          "explanation": "Correct. $1,300 / 6.5 = $200 per unit, and 100 x $200 = $20,000."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The chart gives relative costs: design 1, implementation 6.5, testing 15, production 100. $1,300 / 6.5 = $200 per unit, so production costs about 100 x $200 = $20,000. $3,000 is the testing cost.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A film database has these entities:\n\n```java\n@Entity\npublic class Film {\n    @Id @GeneratedValue private Integer id;\n    private String title;\n    @ManyToMany\n    @JoinTable(name = \"film_cast\",\n        joinColumns = @JoinColumn(name = \"film_id\"),\n        inverseJoinColumns = @JoinColumn(name = \"actor_id\"))\n    private Set<Actor> cast = new HashSet<>();\n}\n\n@Entity\npublic class Actor {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @ManyToMany(mappedBy = \"cast\")\n    private Set<Film> films = new HashSet<>();\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Actor table gets a `film_id` column, and the Film table gets an `actor_id` column",
+          "explanation": "False. The tables themselves get no foreign key columns; the junction table holds them."
+        },
+        {
+          "key": "b",
+          "text": "A junction table `film_cast` holds two foreign keys, `film_id` and `actor_id`, that reference the two parent tables",
+          "explanation": "True. Many-to-many needs a junction table with two foreign keys."
+        },
+        {
+          "key": "c",
+          "text": "`mappedBy = \"cast\"` on Actor names the field in Film that holds the join table mapping",
+          "explanation": "True. `mappedBy` names the owning field in the other entity."
+        },
+        {
+          "key": "d",
+          "text": "Adding `cascade = CascadeType.ALL` to `cast` is the right choice, so that deleting a film also deletes its actors",
+          "explanation": "False. Deleting a film should not delete its actors."
+        },
+        {
+          "key": "e",
+          "text": "Deleting a film should not trigger the removal of the actors linked to it",
+          "explanation": "True. Actors live on beyond any one film."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Many-to-many needs a junction table with two foreign keys; `@JoinTable` goes on one entity and `mappedBy` on the other, naming the owning field. The tables themselves get no foreign key columns (a). Removing a book should not remove its authors, and the same holds for films and actors (d wrong, e right).",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team practises continuous delivery: every commit is built and tested, deployed to staging automatically, and a release manager deploys to production by hand. The team wants to move to continuous deployment. What has to change?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A second manual approval is added in staging, so two people sign off before each production release",
+          "explanation": "Wrong. Adding approvals is more manual work, not continuous deployment."
+        },
+        {
+          "key": "b",
+          "text": "The manual production step goes, so every change that passes the automated tests reaches production",
+          "explanation": "Correct. With no human intervention, only failed tests stop a change."
+        },
+        {
+          "key": "c",
+          "text": "The automated tests on each commit are dropped, since customer feedback from production replaces them",
+          "explanation": "Wrong. The tests stay, as they become the only gate."
+        },
+        {
+          "key": "d",
+          "text": "Developers deploy from their own machines straight to production, skipping the CI build and staging",
+          "explanation": "Wrong. Changes still go through the CI build."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Continuous delivery auto-deploys to staging with a manual production deployment. Continuous deployment extends it: no human intervention, and only failed tests stop a change reaching production. The tests stay, as they are now the only gate.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A cinema booking service has this method:\n\n```java\n@Transactional\npublic void reserveSeats(List<Seat> seats) {\n    for (Seat seat : seats) {\n        seatRepository.save(seat);\n    }\n}\n```\n\nA customer reserves four seats. The third `save` breaks a unique constraint, because another customer already holds that seat, and the exception leaves the method. What is in the database afterwards?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The first two seats, because each `save` call commits on its own as soon as it returns",
+          "explanation": "Wrong. The whole method runs in one transaction, so the saves do not commit one by one."
+        },
+        {
+          "key": "b",
+          "text": "The first, second and fourth seats, because only the failing save is skipped",
+          "explanation": "Wrong. Atomicity means all or nothing, not skipping one failure."
+        },
+        {
+          "key": "c",
+          "text": "All four seats, because durability means that saved data is never lost",
+          "explanation": "Wrong. Durability applies only to committed changes."
+        },
+        {
+          "key": "d",
+          "text": "None of the four seats, because the transaction is all or nothing",
+          "explanation": "Correct. The exception rolls back all the saves."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "`@Transactional` runs the method in one transaction. Atomicity: all or nothing, so either all operations succeed or none do. The exception rolls back the first two saves too; durability only applies to committed changes.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An event ticketing app has the repository below. No class in the project implements this interface.\n\n```java\n@Repository\npublic interface TicketRepository extends CrudRepository<Ticket, Long> {\n    List<Ticket> findByEventNameAndPriceBetween(String eventName, double min, double max);\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Spring Data JPA creates the implementation at runtime from the interface, and it is ready to use when the app starts",
+          "explanation": "True. Spring Data JPA creates the implementation at runtime."
+        },
+        {
+          "key": "b",
+          "text": "`Long` is the type of the `Ticket` entity's ID property",
+          "explanation": "True. `CrudRepository<Type, Id>` takes the ID type."
+        },
+        {
+          "key": "c",
+          "text": "`findByEventNameAndPriceBetween` has its query derived from the method name",
+          "explanation": "True. Query derivation builds the query from the method name."
+        },
+        {
+          "key": "d",
+          "text": "The app fails to start until a `JdbcTicketRepository` class that uses `JdbcTemplate` is written",
+          "explanation": "False. `@Query` covers complex cases and native SQL."
+        },
+        {
+          "key": "e",
+          "text": "A query too complex for the naming convention can be given with `@Query`, which can also run native SQL",
+          "explanation": "True. No JdbcTemplate class is needed."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Spring Data JPA creates repository implementations automatically at runtime from the interface; `CrudRepository<Type, Id>` takes the entity type and its ID type. Query derivation builds the query from the method name, and `@Query` (also native SQL) covers cases the naming convention cannot. No JdbcTemplate class is needed (d).",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An AI assistant writes this part of a GitHub Actions workflow for a clinic's appointments app:\n\n```yaml\n- name: Log in to Docker Hub\n  uses: docker/login-action@v3\n  with:\n    username: clinicbot\n    password: Dh!7xQ2pLm\n- name: Build and push Docker image\n  uses: docker/build-push-action@v6\n  with:\n    context: .\n    push: true\n    tags: clinicbot/appointments-app:latest\n```\n\nWhich actions follow the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Review the AI-generated workflow like any other code before it is merged",
+          "explanation": "True. Review AI-generated pipelines like any other code."
+        },
+        {
+          "key": "b",
+          "text": "Merge it as is, since an AI-generated pipeline needs no human review once the build succeeds",
+          "explanation": "False. AI-generated pipelines still need human review."
+        },
+        {
+          "key": "c",
+          "text": "Move the credentials into GitHub secrets and refer to them as `${{ secrets.DOCKER_USERNAME }}` and `${{ secrets.DOCKER_PASSWORD }}`",
+          "explanation": "True. The sample workflow reads credentials from GitHub secrets."
+        },
+        {
+          "key": "d",
+          "text": "Paste the real password into the AI chat, so the assistant can check that the login works",
+          "explanation": "False. Keep secrets out of prompts."
+        },
+        {
+          "key": "e",
+          "text": "Let AI triage failing builds and suggest fixes for scan findings, as a first pass that humans then approve",
+          "explanation": "True. AI output is a first pass that humans approve."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Guardrails: review AI-generated pipelines like any other code, keep secrets out of prompts, and keep a human gate. The sample workflow reads Docker Hub credentials from GitHub secrets. AI may triage failing builds and suggest scan fixes, but its output is a first pass that humans approve.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about the Jakarta Persistence API (JPA).",
+      "options": [
+        {
+          "key": "a",
+          "text": "JPA is a specification; Hibernate and EclipseLink are implementations of it",
+          "explanation": "False. This is correct: JPA is a specification with several implementations."
+        },
+        {
+          "key": "b",
+          "text": "JPA is one ORM library, so moving from Hibernate to EclipseLink means rewriting the persistence code",
+          "explanation": "True. This is incorrect: JPA is a standardized, portable API, not one library."
+        },
+        {
+          "key": "c",
+          "text": "JPA was first meant for relational databases, but it can also be used with NoSQL",
+          "explanation": "False. This is correct: JPA can also be used with NoSQL."
+        },
+        {
+          "key": "d",
+          "text": "In the lecture's layer stack, the JPA layer replaces the JDBC layer, so JDBC is no longer used",
+          "explanation": "True. This is incorrect: the JPA layer sits on top of the JDBC layer."
+        },
+        {
+          "key": "e",
+          "text": "By default, `@Entity` maps a class to a table with the same name as the class",
+          "explanation": "False. This is correct: the default table name is the class name."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. JPA is a specification implemented by ORM tools such as Hibernate and EclipseLink, giving a standardized, portable API (b is wrong). In the layer stack the JPA layer sits on top of the JDBC layer, not in place of it (d is wrong). a, c and e are correct statements.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A company ships its HR system as one archive. It contains two web modules, each packaged as a WAR, plus several shared JAR files. Which format and runtime does the lecture match to this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An EAR file, deployed on a full-fledged application server such as WebSphere",
+          "explanation": "Correct. An EAR holds several WARs and JARs and needs a full application server."
+        },
+        {
+          "key": "b",
+          "text": "A WAR file, which needs only a JVM installation to run the whole system",
+          "explanation": "Wrong. A WAR needs a web container, and this archive holds several WARs."
+        },
+        {
+          "key": "c",
+          "text": "A JAR file, deployed inside a web container such as Tomcat or Jetty",
+          "explanation": "Wrong. A JAR needs only a JVM; this archive holds several WARs."
+        },
+        {
+          "key": "d",
+          "text": "An EAR file, which needs only a web container such as Jetty to run",
+          "explanation": "Wrong. An EAR needs a full application server, not only a web container."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "An EAR contains complete enterprise apps (multiple WAR and JAR files) and needs a full-fledged application server, e.g. WebSphere. A WAR needs a web container such as Tomcat or Jetty, and a JAR needs only a JVM.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a warehouse app, transaction T1 lowers the stock of item X from 10 to 4 but has not committed yet. At the same moment, transaction T2 reads the stock of item X and gets 10. Which ACID property explains what T2 sees?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Atomicity",
+          "explanation": "Wrong. Atomicity is about all or nothing, not what others see."
+        },
+        {
+          "key": "b",
+          "text": "Durability",
+          "explanation": "Wrong. Durability is about committed changes surviving."
+        },
+        {
+          "key": "c",
+          "text": "Isolation",
+          "explanation": "Correct. Changes are not visible to others before commit."
+        },
+        {
+          "key": "d",
+          "text": "Consistency",
+          "explanation": "Wrong. Consistency is about valid states, not what others see before commit."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Isolation: changes in a transaction are not visible to others before commit. T1 has not committed, so T2 still sees the old value of 10.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of scenario and service model are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A team rents cloud VMs, then installs and patches the OS, the JDK and its app itself: IaaS",
+          "explanation": "True. In IaaS, the user manages the OS and everything above it."
+        },
+        {
+          "key": "b",
+          "text": "Staff use a hosted HR product in the browser and manage no part of the stack: PaaS",
+          "explanation": "False. A hosted product used in the browser is SaaS."
+        },
+        {
+          "key": "c",
+          "text": "A company buys servers for its own building and manages every layer from network to app: IaaS",
+          "explanation": "False. Owning and running your own servers is on-premises."
+        },
+        {
+          "key": "d",
+          "text": "A team manages only its own application and data, while the provider runs every layer below: SaaS",
+          "explanation": "False. Managing only apps and data is PaaS."
+        },
+        {
+          "key": "e",
+          "text": "A team deploys only its app and data; the provider manages the libraries, OS, servers and network: PaaS",
+          "explanation": "True. In PaaS, the user manages only apps and data."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "In IaaS the user manages the OS and everything above it; in PaaS only applications and data; in SaaS the provider manages everything. The hosted HR product is SaaS (b), owning and running your own servers is on-premises (c), and managing apps and data only is PaaS (d).",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A video-lecture platform adds AI features such as transcripts and semantic search. It has thousands of 2 GB recordings, plus their transcripts and embeddings. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Store each recording as a BLOB in SQL Server, since BLOB columns are not bound by any file or database size limit",
+          "explanation": "False. BLOBs are bound by file and database size limits."
+        },
+        {
+          "key": "b",
+          "text": "Keep the metadata and file paths in the database, and the recordings in file or cloud storage such as S3",
+          "explanation": "True. Keep metadata and paths in the DB and files in storage such as S3."
+        },
+        {
+          "key": "c",
+          "text": "Fast storage access matters little for AI services, since the processing is always done in overnight batches",
+          "explanation": "False. AI services need fast storage access for real-time processing."
+        },
+        {
+          "key": "d",
+          "text": "Keeping embeddings in the existing SQL database eases integration with the relational data, but performance can be a concern",
+          "explanation": "True. SQL vector storage eases integration but may perform poorly."
+        },
+        {
+          "key": "e",
+          "text": "A specialized vector database can be used to store and query the embeddings",
+          "explanation": "True. Vector databases store and query embeddings."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "BLOBs are constrained by the overall file and database size limits (a), and AI services need fast storage access for real-time processing (c). Good practice keeps metadata and file paths in the DB and files in file or cloud storage such as S3. SQL vector storage eases integration but performance can be a concern; vector databases store and query embeddings.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A support engineer wants to reproduce a customer's bug. She proposes copying the full production customer database into the team's testing environment, which developers run locally. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Go ahead: environment parity means the testing environment should hold exactly the same data as production",
+          "explanation": "Wrong. Environment parity copies the setup, not customer data."
+        },
+        {
+          "key": "b",
+          "text": "Not as proposed: testing uses test data and mock services, not real customer data, which stays in production",
+          "explanation": "Correct. The testing environment uses test data and mock services."
+        },
+        {
+          "key": "c",
+          "text": "Go ahead, but copy it into staging instead, because staging is the environment that is open to all end users",
+          "explanation": "Wrong. Staging has limited access, not open to end users."
+        },
+        {
+          "key": "d",
+          "text": "Not needed: bugs can only be reproduced in production, so the engineer should debug directly on the live system",
+          "explanation": "Wrong. The testing environment can be set up locally for this."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The testing environment contains test data and mock services, not real user data, and can be set up locally. Production holds real customer data with strict security and access controls. Environment parity means replicating the environments' setup, not copying customer data; staging has limited access, not end users.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "Based on the lecture's RAG diagram with the Chroma vector database, which order matches how the app answers a user's question?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Query, LLM writes an answer, the answer is embedded and stored in Chroma, Chroma returns its best stored answer",
+          "explanation": "Wrong. Chroma finds similar documents for the query; it does not store answers."
+        },
+        {
+          "key": "b",
+          "text": "Query, Chroma looks for exact keyword matches, the LLM is retrained on those documents, the LLM answers",
+          "explanation": "Wrong. Chroma does semantic search, and no retraining is involved."
+        },
+        {
+          "key": "c",
+          "text": "Query, the query goes into the LLM context window, the answer is embedded, Chroma checks that the answer is correct",
+          "explanation": "Wrong. Chroma retrieves documents before the LLM answers; it does not check answers."
+        },
+        {
+          "key": "d",
+          "text": "Query, query embedding generated, Chroma finds similar documents, LLM gets them in its context window and answers",
+          "explanation": "Correct. This is the order in the lecture's Chroma RAG diagram."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In the Chroma RAG diagram the app's query goes through 'Gen Embedding' to Chroma, which finds similar documents by vector distance (semantic search, not exact matches). The matching documents go into the LLM context window, which produces the answer. No retraining is involved.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about embeddings and vector databases are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Semantic search finds items through exact matches on the keywords stored with them",
+          "explanation": "False. Semantic search finds similar items, not exact keyword matches."
+        },
+        {
+          "key": "b",
+          "text": "Embeddings map words, sentences or documents to numerical vectors in a high-dimensional space",
+          "explanation": "True. Embeddings are vectors in a high-dimensional space."
+        },
+        {
+          "key": "c",
+          "text": "Embeddings enable similarity comparison and classification of data such as text, images and audio",
+          "explanation": "True. Embeddings enable similarity comparison and classification."
+        },
+        {
+          "key": "d",
+          "text": "In practice, embeddings are learned from large text corpora, and their dimensions are usually hard to interpret",
+          "explanation": "True. Real embeddings are learned and hard to interpret."
+        },
+        {
+          "key": "e",
+          "text": "A vector database measures the distance between the query vector and the stored vectors to find similar items",
+          "explanation": "True. Vector databases measure vector distance."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Embeddings are vector representations of unstructured data (text, images, audio, video) in a high-dimensional space that capture semantic meaning and enable similarity comparison and classification. Real embeddings are learned from large corpora and are not as interpretable as the king/queen example. Semantic search finds similar items by their characteristics, not exact matches (a), by measuring vector distance.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A voucher service loads all vouchers in two ways:\n\n```java\n// Version A: plain JDBC\nConnection conn = DriverManager.getConnection(url, \"root\", \"\");\nStatement stmt = conn.createStatement();\nResultSet rs = stmt.executeQuery(\"select id, code from voucher\");\nList<Voucher> vouchers = new ArrayList<>();\nwhile (rs.next()) {\n    vouchers.add(new Voucher(rs.getLong(\"id\"), rs.getString(\"code\")));\n}\nconn.close();\n\n// Version B: Spring Data JPA\nList<Voucher> vouchers = new ArrayList<>();\nvoucherRepository.findAll().forEach(vouchers::add);\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Version A maps each result set row to a `Voucher` object by hand",
+          "explanation": "True. JDBC maps result sets to objects by hand."
+        },
+        {
+          "key": "b",
+          "text": "Version A has to handle connections and result sets itself, the JDBC boilerplate that an ORM removes",
+          "explanation": "True. JDBC needs code for connections, result sets and exceptions."
+        },
+        {
+          "key": "c",
+          "text": "Version B sends no SQL to the database, because JPA keeps the objects in memory",
+          "explanation": "False. An ORM still generates SQL."
+        },
+        {
+          "key": "d",
+          "text": "Moving from MySQL to PostgreSQL means the query string in Version B must be rewritten",
+          "explanation": "False. An ORM is DB-independent, so no query string needs rewriting."
+        },
+        {
+          "key": "e",
+          "text": "A drawback of Version B is that its generated SQL might not be the most performant, and its \"magic\" can confuse",
+          "explanation": "True. ORM drawbacks include possibly slow SQL and confusing \"magic\"."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "JDBC needs code for connections, result sets and exceptions, and manual mapping from result sets to objects. An ORM removes this boilerplate and is DB-independent (d wrong), but it still generates SQL (c wrong); its drawbacks include possibly non-performant SQL and confusing \"magic\".",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    }
+  ]
+}

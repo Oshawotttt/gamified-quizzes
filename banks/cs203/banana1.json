@@ -1,0 +1,420 @@
+{
+  "version": 1,
+  "title": "banana1",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "You cloned a project last week. You are now on a flight with no network connection. Which commands can still run successfully?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`git push origin search`",
+          "explanation": "False. `push` sends commits to the remote `origin`, so it needs the network."
+        },
+        {
+          "key": "b",
+          "text": "`git commit -m \"Add price filter\"`",
+          "explanation": "True. Committing works on the local repository, which holds the whole history."
+        },
+        {
+          "key": "c",
+          "text": "`git fetch origin`",
+          "explanation": "False. `fetch` downloads from the remote `origin`, so it needs the network."
+        },
+        {
+          "key": "d",
+          "text": "`git checkout -b experiment`",
+          "explanation": "True. Creating and switching branches is a local operation."
+        },
+        {
+          "key": "e",
+          "text": "`git pull`",
+          "explanation": "False. `pull` fetches from the remote first, so it needs the network."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "In Git most operations are local: the entire project history is in your local repository. Committing and creating or switching branches need no server. `push`, `fetch` and `pull` all talk to the remote `origin`, so they need the network.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "Spring scans the classes below.\n\n```java\npublic interface PaymentGateway { ... }\n\n@Component\npublic class StripeGateway implements PaymentGateway { ... }\n\n@Component\npublic class PayNowGateway implements PaymentGateway { ... }\n\n@Component\npublic class CheckoutService {\n    private final PaymentGateway gateway;\n    @Autowired\n    public CheckoutService(PaymentGateway gateway) {\n        this.gateway = gateway;\n    }\n}\n```\n\nWhat happens when Spring tries to create `CheckoutService`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Spring injects whichever gateway class it finds first on the classpath",
+          "explanation": "Wrong. Spring does not pick one; finding more than one bean of the same type is an error."
+        },
+        {
+          "key": "b",
+          "text": "Spring injects both gateways, calling the constructor once for each bean",
+          "explanation": "Wrong. A constructor needs one bean; Spring does not call it once per bean."
+        },
+        {
+          "key": "c",
+          "text": "An exception occurs, because Spring finds more than one bean of the required type",
+          "explanation": "Correct. Two `@Component` classes implement `PaymentGateway`, so the injection is ambiguous and an exception occurs."
+        },
+        {
+          "key": "d",
+          "text": "Spring leaves `gateway` null, because the constructor uses `@Autowired` instead of `@Inject`",
+          "explanation": "Wrong. `@Autowired` is Spring's own annotation and can be used instead of `@Inject`."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture: Spring searches for `@Component`/`@Controller`/`@Repository` beans to perform injections, and if it finds more than one bean of the same type, an exception occurs. `@Autowired` is Spring's own annotation and can be used instead of `@Inject`.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "You are halfway through a user story on branch `loyalty-points` when a critical bug appears in production. Which sequence matches the lecture's example branching workflow?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fix the bug on `loyalty-points`, push that branch to production, then create a fix branch to record it",
+          "explanation": "Wrong. The fix goes on a branch made from production, not on the unfinished story branch."
+        },
+        {
+          "key": "b",
+          "text": "Merge `loyalty-points` into the production branch first, then add the fix there so both ship together",
+          "explanation": "Wrong. The unfinished story must never go to production."
+        },
+        {
+          "key": "c",
+          "text": "Switch to the production branch, commit the fix straight onto it, push it, then delete `loyalty-points`",
+          "explanation": "Wrong. The lecture creates a separate fix branch and keeps the story branch to continue later."
+        },
+        {
+          "key": "d",
+          "text": "Switch to production, create a fix branch, merge it once tested and push, then return to `loyalty-points`",
+          "explanation": "Correct. This is the lecture's workflow: fix branch from production, merge after testing, push, then return to the story."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The workflow on the \"Branching and Merging\" slide: switch to the production branch, create a branch to add the fix, merge the fix branch after it is tested and push to production, then switch back to the original user story and continue. The unfinished story never goes to production.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "`iss53` (commits C3 and C5) was merged into `master` with a three-way merge, which created merge commit C6. You then run `git branch -d iss53`. What happens to commits C3 and C5?",
+      "options": [
+        {
+          "key": "a",
+          "text": "They stay in the history, because C6 has C5 as one of its parents and a branch is only a pointer",
+          "explanation": "Correct. A branch is only a pointer; C6 still points to C5, and C5 to C3."
+        },
+        {
+          "key": "b",
+          "text": "They are deleted with the branch, so merge commit C6 is left with only one parent",
+          "explanation": "Wrong. Deleting a branch removes only the pointer, not the commits."
+        },
+        {
+          "key": "c",
+          "text": "They are copied onto `master` with new commit IDs before the branch is removed",
+          "explanation": "Wrong. Git does not copy commits when a branch is deleted."
+        },
+        {
+          "key": "d",
+          "text": "Git refuses to delete `iss53`, because a branch that has already been merged must always be kept",
+          "explanation": "Wrong. The lecture deletes `iss53` with `git branch -d` right after the merge."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "A branch is just a pointer to a commit, and each commit points to its parent(s). The lecture removes `iss53` with `git branch -d iss53` right after the merge; only the pointer goes. C6 still points to C5 (and C5 to C3), so the commits remain in the history graph.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A clinic appointment API follows the lecture's REST best practices. Which pairings of situation and returned status code are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A request arrives with no login credentials at all: 401 Unauthorized",
+          "explanation": "True. 401 means the client is not authenticated."
+        },
+        {
+          "key": "b",
+          "text": "A logged-in patient asks for another patient's records, which they may not view: 403 Forbidden",
+          "explanation": "True. 403 means authenticated but not allowed."
+        },
+        {
+          "key": "c",
+          "text": "The code catches every unexpected error and explicitly returns 500 Internal Server Error",
+          "explanation": "False. 500 means problems at the server; the lecture says not to return it explicitly."
+        },
+        {
+          "key": "d",
+          "text": "The request body gives the appointment date in an invalid format: 400 Bad Request",
+          "explanation": "True. 400 means the client-side input is not proper."
+        },
+        {
+          "key": "e",
+          "text": "A `POST` creates a new appointment successfully: 201 Created",
+          "explanation": "True. 201 means a resource was created."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "401 = not authenticated; 403 = authenticated but not allowed; 400 = client-side input is not proper; 201 = resource created. The lecture says 500 means problems at the server and you should not use it explicitly.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A client sends this HTTP request:\n\n```\nPUT https://api.parkhub.sg/v1/lots/7 HTTP/1.1\nContent-Type: application/json\nAuthorization: Basic xxxx\n\n{\n  \"capacity\": 120\n}\n```\n\nWhich statements match the lecture's description of HTTP text messages?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The first line is the request line: method name, URI and HTTP version",
+          "explanation": "True. The request line holds the method name, URI and HTTP version."
+        },
+        {
+          "key": "b",
+          "text": "`Authorization: Basic xxxx` is the status line of the request",
+          "explanation": "False. It is a header; a status line belongs to a response."
+        },
+        {
+          "key": "c",
+          "text": "Every HTTP request must have a body",
+          "explanation": "False. The body is optional."
+        },
+        {
+          "key": "d",
+          "text": "The body follows the headers directly on the next line, with no blank line in between",
+          "explanation": "False. A blank line separates the headers from the body."
+        },
+        {
+          "key": "e",
+          "text": "`Content-Type: application/json` is a header that says the body is in JSON",
+          "explanation": "True. Content-Type gives the request body's format."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "A request has a request line (Method-name URI HTTP-version), headers (name: value), and an optional body separated from the headers by a blank line. A status line belongs to a response (HTTP-version status-code status-text). Content-Type gives the request's format.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "After a team adopts AI coding assistants, each developer opens three times as many pull requests per week, yet the team ships features no faster. Which explanation matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI-generated changes cannot cause merge conflicts, so the remaining delay must come from slow CI build servers",
+          "explanation": "Wrong. AI changes still cause merge conflicts."
+        },
+        {
+          "key": "b",
+          "text": "Review and integration become the bottleneck: team throughput is still gated by coordination and review",
+          "explanation": "Correct. More code means more to review and integrate, so review becomes the bottleneck."
+        },
+        {
+          "key": "c",
+          "text": "Accountability for AI-written code moves to the reviewers, who are then slow to approve it",
+          "explanation": "Wrong. Accountability stays with the committer."
+        },
+        {
+          "key": "d",
+          "text": "AI-written code skips review by default, so the team loses the time fixing it after release",
+          "explanation": "Wrong. Review is the bottleneck, not a step that AI code skips."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The lecture: AI makes individuals faster, but teams don't automatically get faster. More code means more to review, integrate and merge, so review becomes the bottleneck. AI changes still cause merge conflicts, and accountability stays with the committer.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team's LLM-based support-ticket classifier worked well in a demo but behaves badly in production. Which causes does the lecture's slide on integrating AI capabilities point to?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Prompts are written in natural language, which is flexible but more ambiguous than a programming language",
+          "explanation": "True. The slide says prompts are flexible but ambiguous."
+        },
+        {
+          "key": "b",
+          "text": "LLMs always return output in exactly the format that the prompt asks for",
+          "explanation": "False. The slide lists inconsistent output formats as a problem."
+        },
+        {
+          "key": "c",
+          "text": "The LLM may fail silently instead of raising an error",
+          "explanation": "True. The slide says LLMs may fail silently."
+        },
+        {
+          "key": "d",
+          "text": "Pretrained LLMs can be reached only through RPC, not through REST APIs",
+          "explanation": "False. The next slide shows LLMs are integrated via REST APIs."
+        },
+        {
+          "key": "e",
+          "text": "The same input can produce different outputs, because LLMs are stochastic",
+          "explanation": "True. The slide says LLMs are stochastic."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The slide lists: prompts are flexible but ambiguous, LLMs may fail silently, output formats are inconsistent, and LLMs are stochastic. \"Easy to build interesting demos, challenging to put into production.\" The next slide shows LLMs are integrated via REST APIs.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "`HEAD` points to `master`, which is at commit C1. You run `git checkout -b search`, make commit C2, run `git checkout master`, then make commit C3. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`HEAD` now points to `search`",
+          "explanation": "False. `git checkout master` moved HEAD back to `master`."
+        },
+        {
+          "key": "b",
+          "text": "`search` points to C2 and `master` points to C3",
+          "explanation": "True. C2 was made on `search` and C3 on `master`."
+        },
+        {
+          "key": "c",
+          "text": "C2 and C3 both have C1 as their parent, so the history has diverged",
+          "explanation": "True. Both commits come from C1, so the history has diverged."
+        },
+        {
+          "key": "d",
+          "text": "Merging `search` into `master` now would be a fast-forward merge",
+          "explanation": "False. The history has diverged, so a three-way merge is needed."
+        },
+        {
+          "key": "e",
+          "text": "`git log --graph --all` shows the history of both branches",
+          "explanation": "True. `--all` shows every branch in the graph."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "`git checkout -b` creates the branch and switches HEAD to it; `git checkout master` moves HEAD back, so the next commit moves `master`. Commits made from the same parent are different versions of a common previous version, so the project has diverged (the lecture's branching example) and a merge would need a three-way merge.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team's coding-agent loop is triggered automatically at 8 a.m. It writes fixes in isolated worktrees, a separate reviewer agent checks them, and progress is saved to a state file. But every morning it finds nothing to do until an engineer pastes in that day's list of tickets. Which failure from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nodding loop: the verification move is missing",
+          "explanation": "Wrong. Verification is present: a separate reviewer agent checks the fixes."
+        },
+        {
+          "key": "b",
+          "text": "Amnesiac loop: the persistence move is missing",
+          "explanation": "Wrong. Persistence is present: progress is saved to a state file."
+        },
+        {
+          "key": "c",
+          "text": "Blind loop: the discovery move is missing",
+          "explanation": "Correct. The loop is handed its work every day, so discovery is missing."
+        },
+        {
+          "key": "d",
+          "text": "Manual loop: the scheduling move is missing",
+          "explanation": "Wrong. Scheduling is present: the loop is triggered at 8 a.m."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Discovery means finding work worth doing, not being handed a list. Skipping it gives the blind loop: \"you still hand it the work every day\". Scheduling (the 8 a.m. trigger), handoff (worktrees), verification (reviewer agent) and persistence (state file) are all present.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An app adds an LLM feature with this call:\n\n```\ncurl https://api.openai.com/v1/chat/completions \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $OPENAI_API_KEY\" \\\n  -d '{ \"model\": \"gpt-5\", \"messages\": [ {\"role\": \"user\", \"content\": \"Summarise this review\"} ] }'\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The app calls the LLM through a REST API over HTTP, like any other web service",
+          "explanation": "True. Pretrained LLMs are integrated via REST APIs, like other web services."
+        },
+        {
+          "key": "b",
+          "text": "The reply's message has `\"role\": \"user\"`, because the API echoes the prompt back",
+          "explanation": "False. The reply message comes back with `\"role\": \"assistant\"`."
+        },
+        {
+          "key": "c",
+          "text": "The `-d` body is JSON that names the model and the list of messages",
+          "explanation": "True. The request body is JSON with the model and the messages."
+        },
+        {
+          "key": "d",
+          "text": "The `Content-Type` header says the request body is in JSON",
+          "explanation": "True. Content-Type states the request body's format."
+        },
+        {
+          "key": "e",
+          "text": "`/v1/` puts the API's major version at the start of the path, as in the lecture's versioning advice",
+          "explanation": "True. Public APIs put the major version at the start of the path."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Pretrained LLMs are offered by cloud services and integrated via REST APIs (OpenAI example). The request body is JSON; the reply message comes back with `\"role\": \"assistant\"`. Content-Type states the request format, and public APIs put the major version (/v1/) at the start of the path.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "In loop engineering's four-layer stack, prompt engineering is at the bottom and loop engineering at the top. What does the lecture say happens as you move up the layers?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each higher layer replaces the one below, so prompts no longer matter once you have a loop",
+          "explanation": "Wrong. Layers stack; they do not replace the ones below."
+        },
+        {
+          "key": "b",
+          "text": "You get closer to the work, so mistakes are caught sooner than with a single prompt",
+          "explanation": "Wrong. Higher layers are farther from the work, not closer."
+        },
+        {
+          "key": "c",
+          "text": "The scope shrinks to one run, with its tools, actions and definition of \"done\"",
+          "explanation": "Wrong. Arming a single run is the harness layer; scope grows upward."
+        },
+        {
+          "key": "d",
+          "text": "You are farther from the work, and a mistake survives longer before you catch it",
+          "explanation": "Correct. The higher the layer, the longer a mistake survives before you catch it."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"The higher the layer, the farther you are from the work, and the longer a mistake survives before you catch it.\" Layers stack, they don't replace; scope grows upward; arming a single run is the harness layer.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    }
+  ]
+}

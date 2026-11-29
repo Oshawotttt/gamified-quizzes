@@ -1,0 +1,720 @@
+{
+  "version": 1,
+  "title": "banana16",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A ukulele school keeps its lesson-booking app in Git. Which statements about Git's history graph and branches match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`HEAD` points to the newest commit in the repository, whichever branch that commit is on",
+          "explanation": "False. `HEAD` points to the current branch."
+        },
+        {
+          "key": "b",
+          "text": "`main` is now the default branch name in Git and GitHub, though many existing repos still use `master`",
+          "explanation": "True. `main` is now the default name."
+        },
+        {
+          "key": "c",
+          "text": "A branch is a name pointing to a commit, so creating one does not copy the project's files",
+          "explanation": "True. A branch is just a pointer to a commit."
+        },
+        {
+          "key": "d",
+          "text": "Each commit points to its parent commit, and the first commit points to an empty placeholder parent",
+          "explanation": "False. The first commit has no parent."
+        },
+        {
+          "key": "e",
+          "text": "You can review the commit graph with `git log --graph`",
+          "explanation": "True. `git log --graph` shows the commit graph."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "A branch is just a name (pointer) to a commit, cheap to create, and `HEAD` points to the *current branch*, not to the newest commit anywhere. Every commit points to its parent *except* the first commit, which has none. The lecture notes `main` is now Git's and GitHub's default name, and `git log --graph` shows the commit graph.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A ramen bar's loyalty app hashes passwords. To see how hashing behaves, a developer runs the same cryptographic hash function on the 4-character password `miso` and on the full text of a 300-page novel. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Both inputs give a fixed-length digest; the novel does not produce a longer hash",
+          "explanation": "True. A hash gives a fixed-length digest for any input."
+        },
+        {
+          "key": "b",
+          "text": "Given only the digest of `miso`, it is very hard to recover the input, because hashing is a one-way transformation",
+          "explanation": "True. Hashing is one-way."
+        },
+        {
+          "key": "c",
+          "text": "With the correct decryption key, the server can turn the stored digest back into `miso`",
+          "explanation": "False. Hashing has no key to reverse it."
+        },
+        {
+          "key": "d",
+          "text": "Without a salt, a precomputed lookup table of common password hashes can reveal `miso` from its hash",
+          "explanation": "True. Lookup tables are the attack salting stops."
+        },
+        {
+          "key": "e",
+          "text": "The server stores the hash and, when the user logs in, compares the hash of the typed password with the stored hash",
+          "explanation": "True. Store the hash and compare hashes at login."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "A cryptographic hash turns any input into a fixed-length digest (the lecture's figure). Hashing is one-way, so there is no key to reverse it: the server stores the hash and compares hashes at login. Lookup tables of precomputed hashes are the attack that salting is meant to stop.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture shows the pipeline behind Stripe's \"Minions\", which merge more than 1,300 machine-written pull requests per week. Which order matches it, from start to end?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Human trigger → LLM agent gathers its own context → LLM agent writes code → LLM agent decides whether to run the linter → hard-coded git commit → human review",
+          "explanation": "Wrong. The orchestrator assembles context, and the agent cannot skip the linter."
+        },
+        {
+          "key": "b",
+          "text": "Scheduled timer → deterministic orchestrator assembles context → LLM agent writes code → hard-coded linter gate → LLM agent commits → merge without human review",
+          "explanation": "Wrong. A human triggers it, and every PR is human-reviewed."
+        },
+        {
+          "key": "c",
+          "text": "Human trigger → deterministic orchestrator assembles context → LLM agent writes code → hard-coded linter gate → LLM agent fixes the lint → hard-coded git commit → human review",
+          "explanation": "Correct. This is Stripe's pipeline."
+        },
+        {
+          "key": "d",
+          "text": "Human trigger → deterministic orchestrator assembles context → LLM agent writes code → human review → hard-coded linter gate → LLM agent commits",
+          "explanation": "Wrong. Human review comes last, after the hard-coded commit."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Stripe's pipeline: human trigger (@bot in Slack) → deterministic orchestrator assembles context (not the LLM) → LLM agent writes code → hard-coded linter gate the agent cannot skip → LLM agent fixes the lint → hard-coded git commit → human review. Reliability comes from the constraints, and every PR is still human-reviewed.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A mushroom farm's sensor app is on GitHub. A developer committed and pushed `db-secrets.properties`, which holds the production database password. The team wants Git to stop tracking the file, keep the file on the developer's disk, and stop it from showing up as an untracked file. Which statements match the lectures?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`git revert HEAD` erases the commit that added the file, so the file disappears from the project history",
+          "explanation": "False. `git revert` adds an inverting commit and keeps history."
+        },
+        {
+          "key": "b",
+          "text": "`git checkout db-secrets.properties` is the lecture's command to untrack a file while keeping it in the folder",
+          "explanation": "False. `git checkout <file>` only discards working-directory changes."
+        },
+        {
+          "key": "c",
+          "text": "`git rm --cached db-secrets.properties` followed by `git commit` removes the file from Git, but it stays in the developer's folder",
+          "explanation": "True. `git rm --cached` then commit untracks it."
+        },
+        {
+          "key": "d",
+          "text": "After the file is untracked, earlier commits no longer contain the password, because Git keeps only the latest snapshot",
+          "explanation": "False. Earlier snapshots still hold the password."
+        },
+        {
+          "key": "e",
+          "text": "Listing `db-secrets.properties` in `.gitignore` stops it from showing up as an untracked file",
+          "explanation": "True. `.gitignore` keeps it from showing as untracked."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "`git rm --cached <file>` then `git commit` removes the file from Git but leaves it in your folder, and `.gitignore` keeps it from showing as untracked. `git checkout <file>` only discards working-directory changes. `git revert HEAD` adds a new, inverting commit and keeps the history, and earlier snapshots still hold the password. That is why hard-coded secrets, and keys leaking on GitHub, are a risk.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md; indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A hot-air balloon operator's booking system handles several kinds of sensitive data. Which pairings of need and technique match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep each passenger's passport number so that staff can read it back later → hash it with argon2",
+          "explanation": "False. Data you must read back needs encryption, not hashing."
+        },
+        {
+          "key": "b",
+          "text": "Store passengers' login passwords → hash them with a unique salt per user, using an algorithm such as bcrypt",
+          "explanation": "True. Store a salted hash with bcrypt."
+        },
+        {
+          "key": "c",
+          "text": "Hide the weather-service API key in the team's public repository → Base64-encode it before committing",
+          "explanation": "False. Base64 is encoding, easily reversed."
+        },
+        {
+          "key": "d",
+          "text": "Send a signed waiver that only the insurer can read → encrypt it with the insurer's public key",
+          "explanation": "True. Only the insurer's private key can open it."
+        },
+        {
+          "key": "e",
+          "text": "Let the insurer check that a flight report really came from the operator and was not altered → sign it with the operator's private key",
+          "explanation": "True. The insurer verifies with the operator's public key."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Passwords: store a salted hash (bcrypt, scrypt, argon2). Data you must read back needs encryption, which is two-way; hashing is one-way. Only the insurer's private key opens what is encrypted with the insurer's public key, and a signature made with the operator's private key is verified with the operator's public key. Base64 is encoding, not encryption, and is easily turned back into plaintext.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a mahjong club's scoring app, a developer commits and Git prints:\n\n```\n$ git commit -m \"Add tile scoring\"\n[scoring 3f9a2c1] Add tile scoring\n 2 files changed, 14 insertions(+)\n```\n\nWhat do `scoring` and `3f9a2c1` tell you?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`scoring` is the remote the commit was pushed to; `3f9a2c1` is the commit's sequence number in that remote",
+          "explanation": "Wrong. A commit is local; nothing is pushed."
+        },
+        {
+          "key": "b",
+          "text": "`scoring` is the branch the commit was made on; `3f9a2c1` is the start of the commit's unique ID, a SHA1 hash of its content",
+          "explanation": "Correct. It names the branch and the start of the SHA1 ID."
+        },
+        {
+          "key": "c",
+          "text": "`scoring` is the name of the staging area; `3f9a2c1` is the ID of the blob that holds both changed files",
+          "explanation": "Wrong. `scoring` is the branch, and the ID is a commit's, not a blob's."
+        },
+        {
+          "key": "d",
+          "text": "`scoring` is a tag on the commit; `3f9a2c1` is the time at which the commit was made, written in hexadecimal",
+          "explanation": "Wrong. The ID is a SHA1 hash, not a time."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The output names the current branch and the start of the new commit's ID. Each commit is identified by a unique hexadecimal ID, a SHA1 hash of its content (compare the lecture's `[master (root-commit) 77ac537] First commit`). A commit is local; nothing is pushed.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A pickleball league's API receives the request bodies below. Which of them follow the lecture's JSON syntax rules?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`{\"court\": 3, \"doubles\": true, \"players\": []}`",
+          "explanation": "True. Valid: quoted names and an empty array."
+        },
+        {
+          "key": "b",
+          "text": "`{court: 3, \"doubles\": true}`",
+          "explanation": "False. Names must be quoted strings."
+        },
+        {
+          "key": "c",
+          "text": "`{\"players\": [\"Ana\", \"Ben\"], \"fee\": undefined}`",
+          "explanation": "False. `undefined` is not a JSON value."
+        },
+        {
+          "key": "d",
+          "text": "`{\"match\": {\"id\": 17, \"score\": [11, 9]}, \"referee\": null}`",
+          "explanation": "True. Valid: nested objects and null."
+        },
+        {
+          "key": "e",
+          "text": "`{\"ranks\": [1, 2, 3], 4: \"Dee\"}`",
+          "explanation": "False. Names must be strings."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "JSON names must be strings, so `court` without quotes and the name `4` break the rules. Values may be a number, string, Boolean, array, object or null; `undefined` is not among them. Arrays hold zero or more values (`[]` is fine), and objects can be nested.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A tram museum's volunteer API uses Spring Security with a JWT filter. A volunteer's token expired yesterday. Her app sends `GET /exhibits/12/notes` with the header `Authorization: Bearer <expired token>`. A developer has added a log line at the very start of the `@RestController` method that handles this path, but nothing is logged. Which explanation matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The `DispatcherServlet` checks the token's signature itself, finds it invalid, and drops the request without sending any response",
+          "explanation": "Wrong. The `DispatcherServlet` has no security of its own."
+        },
+        {
+          "key": "b",
+          "text": "The controller method ran, but Spring Security removes logging from any method that receives a request with an expired token",
+          "explanation": "Wrong. The controller never ran."
+        },
+        {
+          "key": "c",
+          "text": "The filter renews the expired token by reading the volunteer's password from the token's payload, then sends the request to a backup controller",
+          "explanation": "Wrong. The filter answers 401; it does not renew tokens."
+        },
+        {
+          "key": "d",
+          "text": "The security filter checks the token before the request reaches the `DispatcherServlet`; the user is not authenticated, so it answers HTTP 401 and the controller never runs",
+          "explanation": "Correct. Filters check before the servlet; unauthenticated gives 401."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Authentication and authorization happen in security filters placed in front of the servlet, before a request reaches `@RestController`. The `DispatcherServlet` has no security of its own. If the user is not authenticated (her token has expired, so she must sign in again), the filter answers 401/403 and the request never reaches the controller.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A crossword app's repository is new. Commit 1 adds `grid.txt` with the content \"v1\". Commit 2 adds `clues.txt` and leaves `grid.txt` unchanged. Commit 3 changes `grid.txt` to \"v2\" and leaves `clues.txt` unchanged. Following the lecture's Git object graph, how many objects of each kind does Git store?",
+      "options": [
+        {
+          "key": "a",
+          "text": "3 commits, 3 trees and 3 blobs",
+          "explanation": "Correct. 3 commits, 3 trees, and each file version stored once."
+        },
+        {
+          "key": "b",
+          "text": "3 commits, 1 tree and 5 blobs",
+          "explanation": "Wrong. Each commit points to its own tree."
+        },
+        {
+          "key": "c",
+          "text": "3 commits, 3 trees and 5 blobs",
+          "explanation": "Wrong. Unchanged files are shared, so 3 blobs."
+        },
+        {
+          "key": "d",
+          "text": "1 commit, 3 trees and 3 blobs",
+          "explanation": "Wrong. There are 3 commits."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Each commit points to a tree, which is a snapshot of the whole project, so there are 3 commits and 3 trees. Each version of a file is stored only once as a blob, and commits share it: grid v1, clues and grid v2 make 3 blobs. This matches the lecture's figure with test.txt and new.txt.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A loop that runs itself also errs by itself, quietly. Which statements about the lecture's four silent costs are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each cost sounds an alarm as soon as it starts, so the loop can stop itself in time",
+          "explanation": "False. None of them sounds an alarm."
+        },
+        {
+          "key": "b",
+          "text": "The four costs reinforce one another and come due all at once",
+          "explanation": "True. They reinforce one another and come due together."
+        },
+        {
+          "key": "c",
+          "text": "Verification debt is a single bug that spins all night and runs up the bill",
+          "explanation": "False. That is token blowout."
+        },
+        {
+          "key": "d",
+          "text": "Comprehension rot means the codebase grows faster than your understanding of it",
+          "explanation": "True. Code grows faster than your understanding."
+        },
+        {
+          "key": "e",
+          "text": "Cognitive surrender means the loop's token spending grows each night until it hits the cap",
+          "explanation": "False. Cognitive surrender is accepting whatever it returns."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The four silent costs: verification debt (unverified output piling up), comprehension rot (code grows faster than your understanding), cognitive surrender (you stop having an opinion and accept what it returns) and token blowout (one bug spins all night and bills you). They reinforce one another, come due all at once, and none of them sounds an alarm while the loop runs.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A sauna's booking app has these controllers:\n\n```java\n@RestController\npublic class SessionBookingController {\n    // ...\n    @ResponseStatus(HttpStatus.NOT_FOUND)\n    @ExceptionHandler(SlotNotFoundException.class)\n    public void handleSlotNotFound() {\n        // friendly message\n    }\n}\n\n@RestController\npublic class SeasonPassController {\n    // also throws SlotNotFoundException; no handler here\n}\n```\n\nThe team wants every controller in the app to answer `SlotNotFoundException` with the same friendly 404. What does the lecture suggest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nothing: an `@ExceptionHandler` method in any one controller already handles that exception for every controller in the app",
+          "explanation": "Wrong. A handler in one controller covers only that controller."
+        },
+        {
+          "key": "b",
+          "text": "Let each controller return the full stack trace with HTTP 500, so that clients can see exactly which class failed",
+          "explanation": "Wrong. Don't reveal system structure in errors."
+        },
+        {
+          "key": "c",
+          "text": "Move the handler method into a class annotated with `@ControllerAdvice`, which handles exceptions for the whole app, not just one controller",
+          "explanation": "Correct. `@ControllerAdvice` handles exceptions app-wide."
+        },
+        {
+          "key": "d",
+          "text": "Annotate `SlotNotFoundException` with `@Valid`, so that Spring turns it into a 404 response in every controller",
+          "explanation": "Wrong. `@Valid` is for input validation."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Exception-handling methods are annotated with `@ExceptionHandler`. A class annotated with `@ControllerAdvice` handles exceptions for the entire app, not just for one controller. The aims are friendly error messages and not revealing too much about the system structure, so returning stack traces is the wrong way round.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "In a thrift store's repository, `master` is at commit C1. A developer creates `price-tags` from C1 and commits C2 on it. No new commits are made on `master`. She runs `git checkout master` and `git merge price-tags`. Later, branch `donations` is created from C2 and gets commit C3, while `master` gets commit C4. On `master`, she runs `git merge donations`. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The first merge is a fast-forward: Git just moves the `master` pointer forward to C2",
+          "explanation": "True. No new commits on `master`, so fast-forward."
+        },
+        {
+          "key": "b",
+          "text": "The first merge creates a new merge commit whose two parents are C1 and C2",
+          "explanation": "False. A fast-forward makes no new commit."
+        },
+        {
+          "key": "c",
+          "text": "The second merge always stops with a conflict, because both branches have new commits since C2",
+          "explanation": "False. A conflict needs the same part changed differently."
+        },
+        {
+          "key": "d",
+          "text": "The second merge is a basic three-way merge that uses the common ancestor C2 and the two branch tips C4 and C3",
+          "explanation": "True. Diverged branches need a three-way merge."
+        },
+        {
+          "key": "e",
+          "text": "The second merge creates a new snapshot and commits it; this merge commit has two parents",
+          "explanation": "True. The merge commit has two parents."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "With no new commits on `master`, merging `price-tags` is a fast-forward: Git only moves the pointer. Diverged branches need a basic three-way merge using the common ancestor (C2) and the two tips; Git creates a new snapshot and commits it, and this merge commit has two parents. A conflict happens only if the same part of the same file was changed differently in the two branches.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of annotation and role match the lecture's slides on the Spring Framework?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`@Component` → a simple bean",
+          "explanation": "True. `@Component` is a simple bean."
+        },
+        {
+          "key": "b",
+          "text": "`@Controller` → a servlet controller",
+          "explanation": "True. `@Controller` is a servlet controller."
+        },
+        {
+          "key": "c",
+          "text": "`@Repository` → a servlet controller that handles HTTP requests",
+          "explanation": "False. `@Repository` is for data access."
+        },
+        {
+          "key": "d",
+          "text": "`@Inject` → the standard JSR-330 annotation that tells Spring where injection needs to be applied",
+          "explanation": "True. `@Inject` is the JSR-330 annotation."
+        },
+        {
+          "key": "e",
+          "text": "`@Autowired` → the standard JSR-330 annotation; `@Inject` is Spring's own replacement for it",
+          "explanation": "False. `@Autowired` is Spring's own; it can be used instead of `@Inject`."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "`@Component` marks a simple bean, `@Controller` a servlet controller, and `@Repository` data access. `@Inject` is the standard JSR-330 annotation that tells Spring where injection is needed. `@Autowired` is specific to Spring and can be used instead of `@Inject`, not the other way round.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A canal-boat hire company's app uses OAuth2, with an authorization server and a resource server. Which pairings of task and server match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Define the permissions (scope) that a token grants → resource server",
+          "explanation": "False. The authorization server defines scope."
+        },
+        {
+          "key": "b",
+          "text": "Authenticate the user, e.g. with username and password, and generate tokens → authorization server",
+          "explanation": "True. The authorization server authenticates and issues tokens."
+        },
+        {
+          "key": "c",
+          "text": "Validate the access token sent with each request and check its scope → resource server",
+          "explanation": "True. The resource server validates the token and scope."
+        },
+        {
+          "key": "d",
+          "text": "Issue new access tokens from a refresh token → resource server",
+          "explanation": "False. Refresh tokens get new access tokens from the authorization server."
+        },
+        {
+          "key": "e",
+          "text": "Secure endpoints based on token claims and send 401/403 error responses → resource server",
+          "explanation": "True. The resource server secures endpoints and sends 401/403."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The authorization server authenticates the user, generates tokens and defines permissions (scope); a refresh token is used to obtain new access tokens from it. The resource server protects API resources with access tokens: it validates the token, checks the scope, secures endpoints based on token claims and sends 401/403 error responses.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about Git's three states and the areas of a Git project, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "A modified file is one that has been changed and already marked so that its change goes into the next snapshot",
+          "explanation": "True. This is incorrect: that describes staged, not modified."
+        },
+        {
+          "key": "b",
+          "text": "The staging area, or index, is a file storing information about what will go into the next commit",
+          "explanation": "False. This is correct: the index stores what goes into the next commit."
+        },
+        {
+          "key": "c",
+          "text": "The `.git` directory stores the metadata and object database for the project, and is the most important part of Git",
+          "explanation": "False. This is correct: `.git` is the most important part."
+        },
+        {
+          "key": "d",
+          "text": "Committed means the data is safely stored on the remote server, so every commit needs a network connection",
+          "explanation": "True. This is incorrect: committed means stored in the local `.git` database."
+        },
+        {
+          "key": "e",
+          "text": "The working directory holds the project files pulled out of the Git database and placed on local disk for you to change",
+          "explanation": "False. This is correct: the working directory holds files to change."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Modified means changed but not committed; a file whose change is marked to go into the next snapshot is *staged*. Committed means the data is safely stored in your local `.git` database, and most Git operations are local, so no network is needed. b, c and e are correct descriptions from the lecture.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "Two engineers at a spice-trading firm build the same coding-agent loop from the same parts. Six months later, one has a codebase she still understands; the other has piles of unverified changes that nobody understands. According to the lecture, what typically separates the two outcomes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The model: the first engineer used a bigger model, which made her checks unnecessary",
+          "explanation": "Wrong. The lecture puts it down to checkpoints, not model size."
+        },
+        {
+          "key": "b",
+          "text": "One or two checkpoints: a loop is a faithful multiplier that amplifies what its builder brings",
+          "explanation": "Correct. A loop amplifies what its builder brings."
+        },
+        {
+          "key": "c",
+          "text": "The schedule: the second engineer's loop ran every minute instead of every hour",
+          "explanation": "Wrong. The schedule is not what separates the outcomes."
+        },
+        {
+          "key": "d",
+          "text": "Nothing: built from the same parts, the same loop always gives the same outcome",
+          "explanation": "Wrong. The same loop yields opposite outcomes."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"Stay the engineer\": a loop is a faithful multiplier. Bring understanding and it amplifies understanding; bring laziness and it amplifies laziness. The same loop, built by two people, yields opposite outcomes, separated by one or two checkpoints.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A robotics club's parts catalogue API has this Spring Security setup:\n\n```java\n@Bean\npublic SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n    http\n        .authorizeHttpRequests((authz) -> authz\n            .requestMatchers(HttpMethod.GET, \"/parts\", \"/parts/**\").permitAll()\n            .requestMatchers(HttpMethod.POST, \"/parts\").authenticated())\n        .httpBasic(Customizer.withDefaults())\n        .sessionManagement(configurer ->\n            configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS));\n    return http.build();\n}\n\n@Bean\npublic BCryptPasswordEncoder encoder() {\n    return new BCryptPasswordEncoder();\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An anonymous `GET /parts/42/photos` is let through without a login",
+          "explanation": "True. `**` matches zero or more segments and GET is `permitAll()`."
+        },
+        {
+          "key": "b",
+          "text": "A `POST /parts` with no `Authorization` header is answered with 403 Forbidden",
+          "explanation": "False. Not logged in gives 401, not 403."
+        },
+        {
+          "key": "c",
+          "text": "Spring Security never creates an `HttpSession`, so each `POST /parts` must carry the Basic credentials again",
+          "explanation": "True. `STATELESS` means credentials on every request."
+        },
+        {
+          "key": "d",
+          "text": "Spring Security detects the `BCryptPasswordEncoder` bean and configures HTTP Basic authentication to use it",
+          "explanation": "True. Spring Security wires the `PasswordEncoder` into Basic."
+        },
+        {
+          "key": "e",
+          "text": "Because the encoder is BCrypt, the Basic credentials can be sent safely over plain HTTP",
+          "explanation": "False. Basic credentials are only Base64-encoded; HTTPS is still needed."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "`**` matches zero or more path segments, so `GET /parts/42/photos` falls under `permitAll()`. `STATELESS` tells Spring Security never to create an `HttpSession`, so each request carries its credentials. Spring Security detects and wires the `PasswordEncoder` bean into HTTP Basic. A user who has not logged in gets 401, not 403. Basic credentials are only Base64-encoded, so HTTPS is still needed.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of practice and collaboration workflow match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Developers integrate their changes into a single, always-releasable main branch at least once a day → feature branch workflow",
+          "explanation": "False. An always-releasable trunk is trunk-based development."
+        },
+        {
+          "key": "b",
+          "text": "Can lead to long-lived branches and complex merges → trunk-based development",
+          "explanation": "False. Long-lived branches are a feature branch workflow risk."
+        },
+        {
+          "key": "c",
+          "text": "One central repo with a single branch, suitable for small teams; merge in the central repo's updates before you push → centralized workflow",
+          "explanation": "True. This is the centralized workflow."
+        },
+        {
+          "key": "d",
+          "text": "Each feature is built on a dedicated branch that is also pushed to the remote, and `master` holds stable production code → feature branch workflow",
+          "explanation": "True. This is the feature branch workflow."
+        },
+        {
+          "key": "e",
+          "text": "Emphasizes small, frequent commits and requires strong testing and CI/CD practices → trunk-based development",
+          "explanation": "True. This is trunk-based development."
+        }
+      ],
+      "answer": [
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Centralized workflow: one central repo, one branch, suited to small teams, and you merge in central updates before pushing. Feature branch workflow: dedicated feature branches, also pushed to the remote, a stable `master` and pull requests; it can lead to long-lived branches and complex merges. Trunk-based development: an always-releasable trunk, integration at least daily, small frequent commits, and strong testing and CI/CD.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A sand-sculpture festival's ticket kiosk has three versions of the same class:\n\n```java\n// Version A\npublic class TicketPrinter {\n    private Printer printer;\n    public TicketPrinter() {\n        this.printer = new ThermalPrinter();\n    }\n}\n\n// Version B\npublic class TicketPrinter {\n    private final Printer printer;\n    @Autowired\n    public TicketPrinter(Printer printer) {\n        this.printer = printer;\n    }\n}\n\n// Version C\npublic class TicketPrinter {\n    private Printer printer;\n    @Autowired\n    public void setPrinter(Printer printer) {\n        this.printer = printer;\n    }\n}\n```\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Version A has a hard-coded reference to the dependency's implementation, so a unit test cannot easily give it a mock printer",
+          "explanation": "True. `new ThermalPrinter()` is hard-coded and hard to mock."
+        },
+        {
+          "key": "b",
+          "text": "In Versions B and C, `TicketPrinter` does not look up its printer and does not need to know the printer's location or class",
+          "explanation": "True. With DI, objects are given their dependencies."
+        },
+        {
+          "key": "c",
+          "text": "Version C makes the printer a required dependency: the object cannot be created until a printer is supplied",
+          "explanation": "False. Setter injection allows optional dependencies."
+        },
+        {
+          "key": "d",
+          "text": "Version A shows inversion of control, because `TicketPrinter` itself controls the creation of its dependency",
+          "explanation": "False. Creating its own dependency is the normal control flow; IoC is its inverse."
+        },
+        {
+          "key": "e",
+          "text": "Version B allows an immutable object, while in Version C the printer can be changed anytime after the object is created",
+          "explanation": "True. Constructor injection allows `final`; setters allow change."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "Version A hard-codes `new ThermalPrinter()`: tightly coupled and hard to unit test with mocks. That is the *normal* control flow; IoC is its inverse. With DI, objects are given their dependencies, with no need to look them up or know their location or class. Constructor injection is for required dependencies and allows `final` fields; setter injection allows optional dependencies, with no immutability.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about Basic and JWT authentication, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "JWT is simpler to implement than Basic, because the server only has to compare a password on each request",
+          "explanation": "True. This is incorrect: Basic is the simpler one."
+        },
+        {
+          "key": "b",
+          "text": "Basic sends Base64-encoded credentials on every request and has no built-in expiration or revocation",
+          "explanation": "False. This is correct: it is on the \"Basic vs. JWT\" slide."
+        },
+        {
+          "key": "c",
+          "text": "Once issued, a JWT cannot be revoked, so JWTs should be given lifetimes of several months",
+          "explanation": "True. This is incorrect: JWTs are short-lived and can be revoked."
+        },
+        {
+          "key": "d",
+          "text": "With JWT, the client sends a signed token after an initial login, and the server verifies its signature and claims on each request",
+          "explanation": "False. This is correct: it is on the \"Basic vs. JWT\" slide."
+        },
+        {
+          "key": "e",
+          "text": "JWT is preferred for modern, stateless, scalable APIs that need claims, expiry and cross-service verification",
+          "explanation": "False. This is correct: it is on the \"Basic vs. JWT\" slide."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Basic is very simple to implement; JWT needs issuance, signing and verification, key management and more. JWTs are short-lived, signed tokens that can be blacklisted and revoked. b, d and e are correct statements from the lecture's \"Basic vs. JWT\" slide.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    }
+  ]
+}

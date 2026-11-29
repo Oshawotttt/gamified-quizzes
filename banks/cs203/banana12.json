@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "title": "banana12",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A heritage-trail app is built from many objects: controllers, services, repositories, a map plugin and a payment plugin. Several of them come from different teams. Which statements match the lecture's slides on building object-oriented software with dependency injection?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Only large enterprise apps have collaborating objects; the simplest apps are made of a single object",
+          "explanation": "False. Even the simplest app has a few collaborating objects."
+        },
+        {
+          "key": "b",
+          "text": "Composing the objects into a coherent app is called \"wiring\", and lightweight containers such as Spring and PicoContainer do it via DI",
+          "explanation": "True. Composing objects is wiring, done by containers via DI."
+        },
+        {
+          "key": "c",
+          "text": "The DI pattern applies only to local components such as JAR files, not to services that are used remotely",
+          "explanation": "False. DI applies to either components or services."
+        },
+        {
+          "key": "d",
+          "text": "Since the objects are built by unrelated teams, each object should create its own dependencies with `new`, so no team relies on a container",
+          "explanation": "False. Creating dependencies with `new` is the tight coupling DI removes."
+        },
+        {
+          "key": "e",
+          "text": "Reasons for using a DI framework include large-scale, efficient implementation and the handling of common issues",
+          "explanation": "True. DI frameworks help with large scale, efficiency and common issues."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "An app consists of many objects with dependencies between them, possibly built by unrelated teams; composing them is \"wiring\", done by lightweight containers (Spring, PicoContainer) via DI. \"Even the simplest application has a few collaborating objects\", and \"the DI pattern can be applied to either components or services\". The lecture asks \"Why need DI frameworks?\" and answers: large scale, efficient implementation, and handling of common issues. Creating dependencies with `new` is the tightly coupled code DI removes.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A marina's LLM feature reads harbour notices and names the group of boat owners affected. One notice reads \"Pier C closes for repairs on 3 Dec\", and the expected group is \"owners with berths on Pier C\". Which of these checks is a metamorphic test, as described in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Store the first run's reply, then `assertEquals` every later reply against that exact wording",
+          "explanation": "Wrong. Comparing exact text fails for the wrong reason: same facts, other words."
+        },
+        {
+          "key": "b",
+          "text": "Have a second model score each reply against the written rubric, then check a sample by hand",
+          "explanation": "Wrong. This is LLM-as-judge."
+        },
+        {
+          "key": "c",
+          "text": "Reword the notice (\"On 3 Dec, Pier C is shut for repairs\") and expect the same group",
+          "explanation": "Correct. Rephrase the input and expect the same group."
+        },
+        {
+          "key": "d",
+          "text": "Parse each reply as JSON and assert that its action is one of NOTIFY, IGNORE or ESCALATE",
+          "explanation": "Wrong. This is a deterministic assertion on format and allowed values."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"Metamorphic tests: rephrase the input and expect the same affected group.\" Option b is LLM-as-judge, option d is a deterministic assertion on format and allowed values, and option a compares exact text, which the lecture warns fails for the wrong reason (same facts, other words).",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A car-rental app has a class `Vehicle` (plate) with subclasses `ElectricCar` (batteryKwh) and `Van` (maxLoad). It maps them as in the lecture's figure by M. Fowler: one table per class. Which statements match the lecture's slide on the object-relational mismatch?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Relational DBs don't support inheritance, so one object's data ends up spread over several tables",
+          "explanation": "True. Relational DBs don't support inheritance."
+        },
+        {
+          "key": "b",
+          "text": "In this mapping, the `ElectricCar` table holds every field of `Vehicle` (such as `plate`) as well as its own `batteryKwh` column",
+          "explanation": "False. Each table holds only the fields declared in its class."
+        },
+        {
+          "key": "c",
+          "text": "OO design is not limited to one-to-one, one-to-many and many-to-many relationships",
+          "explanation": "True. OO is not limited to the three relational relationship types."
+        },
+        {
+          "key": "d",
+          "text": "Two questions the mapping raises are how to link the corresponding rows, and how to bring the data back from several tables efficiently",
+          "explanation": "True. The slide asks how to link the rows and bring the data back efficiently."
+        },
+        {
+          "key": "e",
+          "text": "Using JPA removes the object-relational mismatch entirely, because JPA is a Java standard",
+          "explanation": "False. The mismatch remains and can lead to complications."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "The slide: OO is about objects, their attributes and behaviours, and how objects relate, and it is not limited to the three relational relationship types. Relational DBs don't support inheritance; in the figure each table holds only the fields declared in its class. The slide asks how to link the corresponding rows and how to bring the data back from multiple tables efficiently. The summary says there are mismatches between the two models, and the ORM drawbacks list says the mismatch \"can lead to complications\".",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "An online magazine's API has `GET /articles/{id}`. Each call also marks the article as read for the user and adds 1 to the article's stored view count. Based on the lecture's HTTP methods table, which statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It breaks GET's \"safe\" property: a safe method should never change the resource",
+          "explanation": "Correct. A safe method should never change the resource."
+        },
+        {
+          "key": "b",
+          "text": "It is fine, because GET is idempotent, so the changes each call makes to the article do not matter",
+          "explanation": "Wrong. GET must also be safe, and these calls change the resource."
+        },
+        {
+          "key": "c",
+          "text": "It breaks the HTTP rules only when the endpoint returns 201 Created instead of 200 OK",
+          "explanation": "Wrong. The status code does not decide whether a method is safe."
+        },
+        {
+          "key": "d",
+          "text": "It should become a DELETE request instead, because DELETE is both safe and idempotent",
+          "explanation": "Wrong. DELETE is idempotent but not safe."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The table lists GET as safe and idempotent. \"Safe: a method should never change the resource.\" Updating the read flag and the view count changes the resource on every call. DELETE is idempotent but not safe, and the status code does not decide whether a method is safe.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A mini-golf course's `PricingService` has this test. JaCoCo reports 100% branch coverage for `roundPrice`.\n\n```java\n@Test\nvoid roundPrice_runs() {\n    PricingService pricing = new PricingService();\n    pricing.roundPrice(2, false);   // weekday\n    pricing.roundPrice(2, true);    // weekend\n    pricing.roundPrice(0, true);    // no players\n}\n```\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The 100% branch coverage shows that `roundPrice` meets its specification",
+          "explanation": "False. Coverage is not a good adequacy criterion."
+        },
+        {
+          "key": "b",
+          "text": "The test never checks a price, so a wrong price would not make it fail",
+          "explanation": "True. With no assertions, a wrong price would not make it fail."
+        },
+        {
+          "key": "c",
+          "text": "The name `roundPrice_runs` follows the lecture's naming convention, since it starts with the method being tested",
+          "explanation": "False. The name has no scenario or expected behaviour."
+        },
+        {
+          "key": "d",
+          "text": "This is assertion-free testing: tests that only aim to achieve coverage, which the lecture calls meaningless",
+          "explanation": "True. Assertion-free tests only chase coverage and are meaningless."
+        },
+        {
+          "key": "e",
+          "text": "The best fix is to add `if` statements inside this test that check the price for each case",
+          "explanation": "False. Avoid `if` statements in tests; give each case its own test."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "Assertion-free tests \"cover code, but never fail due to lack of assertions. Such tests are meaningless.\" Coverage \"is not a good adequacy criterion\"; use it to find places where testing is inadequate. The naming convention has three parts: method, scenario and expected behaviour, and this name has no scenario or expected result. The lecture says to avoid `if` statements and multiple Arrange, Act, Assert sections in a test, so each case should be its own test with its own assertion.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A cable-car operator is planning four LLM features. For which one does the lecture's Retrieval Augmented Generation (RAG) approach fit best?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Writing a short, cheerful poem for the cable car's anniversary poster",
+          "explanation": "Wrong. A poem needs no outside knowledge."
+        },
+        {
+          "key": "b",
+          "text": "Fixing the grammar of a paragraph that staff paste into the prompt",
+          "explanation": "Wrong. The paragraph is already in the prompt."
+        },
+        {
+          "key": "c",
+          "text": "Translating one fixed safety announcement from English into Malay",
+          "explanation": "Wrong. The announcement is already in the prompt."
+        },
+        {
+          "key": "d",
+          "text": "Answering riders' questions about the timetable that began this month",
+          "explanation": "Correct. A new timetable is not in the training data, so RAG retrieves it."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "RAG retrieves relevant context from a data source and passes it to the LLM as part of the prompt. Its use case: \"the LLM needs knowledge which is not included in the information used for its training\", as in the lecture's product manual example. A timetable that began this month is not in the model's training data. It would be stored in a vector database; the user query and the relevant text are then submitted to the LLM. The other tasks need no outside knowledge, or already have the text in the prompt.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements match how the lecture introduces loop engineering?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Loop engineering replaces prompt, context and harness engineering, so those layers are no longer needed",
+          "explanation": "False. The layers stack; they don't replace."
+        },
+        {
+          "key": "b",
+          "text": "It is the latest step in a year of \"XX engineering\": prompt, then context, then harness, then loop",
+          "explanation": "True. Prompt, then context, then harness, then loop."
+        },
+        {
+          "key": "c",
+          "text": "The name came first, and teams then built the practice to match it",
+          "explanation": "False. The practice came first, the name second."
+        },
+        {
+          "key": "d",
+          "text": "The idea is to stop prompting the agent line by line, and to design the system that prompts it for you",
+          "explanation": "True. Design the system that prompts the agent for you."
+        },
+        {
+          "key": "e",
+          "text": "It was named in June 2026, credited to Osmani, Steinberger and Cherny",
+          "explanation": "True. Named in June 2026 by Osmani, Steinberger, Cherny."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "\"A year of 'XX engineering': prompt → context → harness → loop.\" Loop engineering: \"stop prompting the agent line by line — design the system that prompts it for you\". It was \"named in June 2026 (Osmani, Steinberger, Cherny); the practice came first, the name second\". The four layers \"stack, they don't replace\".",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A paddleboard rental team writes BDD scenarios in Gherkin for the story \"As a renter, I want to unlock a board locker with the app, so that I don't have to queue at the counter.\" Select all the INCORRECT statements, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Gherkin is meant to be read and written only by developers, because it is a programming language",
+          "explanation": "True. This is incorrect: Gherkin is easy to read and write for all."
+        },
+        {
+          "key": "b",
+          "text": "The scenarios are derived from the story's acceptance criteria",
+          "explanation": "False. This is correct: scenarios come from acceptance criteria."
+        },
+        {
+          "key": "c",
+          "text": "BDD is requirement specification by examples, stated in the form of scenarios",
+          "explanation": "False. This is correct: BDD is specification by examples."
+        },
+        {
+          "key": "d",
+          "text": "A second scenario, for a renter whose account is overdrawn, can expect a rejection message and the locker staying shut",
+          "explanation": "False. This is correct: it mirrors the ATM overdrawn scenario."
+        },
+        {
+          "key": "e",
+          "text": "In \"Given the renter's account is in credit, When the renter scans the locker code, Then the locker opens\", the Then line states the event that occurs",
+          "explanation": "True. This is incorrect: the event is the When line."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. Gherkin is \"simple, easy to read/write for all\". The form is \"Given some initial context, When an event occurs, Then ensure some outcomes\", so the event is the When line, not the Then line. Statements b, c and d match the slide; d mirrors the lecture's ATM \"account is overdrawn\" scenario.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A co-working space's app has this entity and repository. No class in the project implements `DeskBookingRepository`.\n\n```java\n@Entity\npublic class DeskBooking {\n    @Id @GeneratedValue private Long id;\n    private String floor;\n    private LocalDate bookedOn;\n    // ...\n}\n\n@Repository\npublic interface DeskBookingRepository extends CrudRepository<DeskBooking, Long> {\n    List<DeskBooking> findByFloorAndBookedOnBetween(String floor, LocalDate from, LocalDate to);\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Spring Data JPA creates the implementation automatically at runtime, and it is ready to use when the app starts",
+          "explanation": "True. Spring Data JPA creates the implementation at runtime."
+        },
+        {
+          "key": "b",
+          "text": "The project must still contain a class that implements `findByFloorAndBookedOnBetween` with an SQL string, since only CRUD methods are generated",
+          "explanation": "False. Query derivation builds the query from the method name."
+        },
+        {
+          "key": "c",
+          "text": "`Between` means the `bookedOn` value must fall between the two given dates",
+          "explanation": "True. `Between` means the value falls between the given values."
+        },
+        {
+          "key": "d",
+          "text": "`By` marks the start of the properties to match, here `floor` and `bookedOn`",
+          "explanation": "True. `By` starts the properties to match."
+        },
+        {
+          "key": "e",
+          "text": "If a query gets too complex for the naming convention, it can be given with `@Query`, which can also run native SQL",
+          "explanation": "True. `@Query` can also run native SQL."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Spring Data JPA's key feature is to \"create repository implementations automatically, at runtime, from a repository interface\"; \"the implemented repository is ready to be used when the app starts\". Query derivation builds the query from the method name, extending the repository beyond CRUD: `By` starts the properties to match, `And` joins them, and `Between` means the value must fall between the given values. When the naming convention does not work, use `@Query`, which can also execute native SQL.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer's agent loop has run every night for two months. She notices that when it returns a change, she no longer forms her own view of it; she just accepts what it returns. Which of the lecture's four silent costs is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Verification debt",
+          "explanation": "Wrong. Verification debt is unverified output piling up."
+        },
+        {
+          "key": "b",
+          "text": "Cognitive surrender",
+          "explanation": "Correct. You stop having an opinion and just accept what it returns."
+        },
+        {
+          "key": "c",
+          "text": "Comprehension rot",
+          "explanation": "Wrong. Comprehension rot is the codebase outgrowing your understanding."
+        },
+        {
+          "key": "d",
+          "text": "Token blowout",
+          "explanation": "Wrong. Token blowout is one bug spinning all night."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"Cognitive surrender: you stop having an opinion and just accept what it returns.\" Verification debt is unverified output piling up between \"runs\" and \"right\"; comprehension rot is the codebase growing faster than your understanding of it; token blowout is one bug spinning all night and billing you. The four costs reinforce one another, and none of them sounds an alarm while the loop runs.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A hot-spring spa's LLM feature reads a notice and recommends which guests to inform, citing the notice. For the notice \"Outdoor pools closed 5 to 7 Jan (Notice 2/2027)\", the team runs one input six times:\n\n| Run | Output |\n|---|---|\n| 1 | Correct group, source cited |\n| 2 | Correct group, worded differently, source cited |\n| 3 | Wrong group: \"all staff\" |\n| 4 | Correct group, source cited |\n| 5 | Correct group, no source |\n| 6 | Correct group, source cited |\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Run 2 counts as a pass, because variation is not failure",
+          "explanation": "True. Variation is not failure."
+        },
+        {
+          "key": "b",
+          "text": "The runs show two failure types: a wrong fact (run 3) and a missed constraint (run 5)",
+          "explanation": "True. Run 3 has a wrong fact; run 5 misses the source."
+        },
+        {
+          "key": "c",
+          "text": "The report should give the pass rate per input, the failure types and the variation between runs",
+          "explanation": "True. This is step 5 of designing an evaluation."
+        },
+        {
+          "key": "d",
+          "text": "The pass rate for this input is 5 of 6, because run 5 still names the right group",
+          "explanation": "False. A missing source fails, so the pass rate is 4 of 6."
+        },
+        {
+          "key": "e",
+          "text": "Six runs only illustrate the idea; estimating the feature's reliability needs far more",
+          "explanation": "True. Estimating reliability needs far more runs."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "\"Variation is not failure: two differently worded answers can both pass. Failure is a required property not met.\" A missing source is a missed constraint, so run 5 fails, and the pass rate is 4 of 6. Step 5 of designing an evaluation: \"Report pass rate per input, failure types, and variation between runs.\" The lecture's own 5-run table ends with \"Five runs illustrate the idea. Estimating reliability needs far more.\"",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An esports league's app has these entities:\n\n```java\n@Entity\npublic class Tournament {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @OneToMany(mappedBy = \"tournament\", cascade = CascadeType.ALL)\n    private List<Match> matches;\n}\n\n@Entity\npublic class Match {\n    @Id @GeneratedValue private Long id;\n    private String result;\n    @ManyToOne\n    @JoinColumn(name = \"tournament_id\")\n    private Tournament tournament;\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The foreign key column `tournament_id` is in the `Tournament` table",
+          "explanation": "False. The foreign key is in the Match table."
+        },
+        {
+          "key": "b",
+          "text": "Removing a tournament also removes all of its matches, because of the cascade",
+          "explanation": "True. Cascading removes the matches with the tournament."
+        },
+        {
+          "key": "c",
+          "text": "Removing one match from a tournament's `matches` list deletes that match, because the cascade covers it",
+          "explanation": "False. JPA assumes aggregation by default for list removal."
+        },
+        {
+          "key": "d",
+          "text": "Adding `orphanRemoval = true` to `matches` would turn the association into an aggregation",
+          "explanation": "False. `orphanRemoval = true` makes it a composition."
+        },
+        {
+          "key": "e",
+          "text": "`@OneToMany` on `Tournament` and `@ManyToOne` on `Match` describe the same relationship from its two sides",
+          "explanation": "True. They are two sides of the same coin."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "Many-to-one and one-to-many are \"two sides of the same coin\". In the lecture's Book/Review example, if a book is removed, all associated reviews are removed as well (cascading), and the foreign key `book_id` is in the Review table, so here `tournament_id` is in the Match table. For removing a child from the list, \"JPA assumes aggregation by default\"; adding `orphanRemoval = true` makes the association a composition.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A theatre box office has this class:\n\n```java\n@Component\npublic class TicketScanService {\n    @Autowired private BarcodeReader reader;\n    @Autowired private SeatMap seats;\n    @Autowired private EntryLog log;\n    // ...\n}\n```\n\nSelect all the INCORRECT statements about this style of injection, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Field injection needs less code to write than constructor or setter injection",
+          "explanation": "False. This is correct: field injection is less code."
+        },
+        {
+          "key": "b",
+          "text": "A new dependency is just one more annotated field, so it is too easy to add dependencies, which can hide a single responsibility violation",
+          "explanation": "False. This is correct: it is too easy to add dependencies."
+        },
+        {
+          "key": "c",
+          "text": "Because Spring injects the fields directly, they can be declared `final`, so the object is immutable",
+          "explanation": "True. This is incorrect: field injection gives no immutability."
+        },
+        {
+          "key": "d",
+          "text": "The class is coupled to the DI container: there is no way to create it with all its required dependencies without the container",
+          "explanation": "False. This is correct: it is coupled to the DI container."
+        },
+        {
+          "key": "e",
+          "text": "The dependencies can be changed anytime after the object is instantiated",
+          "explanation": "False. This is correct: dependencies can change after instantiation."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. Field injection gives \"no immutability: dependencies can be changed anytime after the object is instantiated\"; final fields for immutable objects are a point of constructor-based injection. The field injection slide lists \"less code to write\", \"single responsibility violation: too easy to add dependencies!\" and \"DI container coupling: field injection has no way of instantiating the class with all its required dependencies\".",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A dumpling shop's `OrderServiceImpl.confirm(order)` must send exactly one SMS to the customer, however many items the order has. The test class uses `@Mock private SmsGateway sms;` and `@InjectMocks private OrderServiceImpl service;`. After calling `service.confirm(order)`, which line checks this requirement?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`when(sms.send(any(String.class))).thenReturn(true);`",
+          "explanation": "Wrong. Stubbing defines what the mock returns but checks nothing."
+        },
+        {
+          "key": "b",
+          "text": "`assertNotNull(sms);`",
+          "explanation": "Wrong. This only checks that the mock exists."
+        },
+        {
+          "key": "c",
+          "text": "`@BeforeAll` that creates one shared `SmsGateway` for every test",
+          "explanation": "Wrong. `@BeforeAll` is setup that runs once."
+        },
+        {
+          "key": "d",
+          "text": "`verify(sms, times(1)).send(order.getPhone());`",
+          "explanation": "Correct. `verify` with `times(1)` checks exactly one call."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Verifying: \"Mockito, make sure this method was called with these arguments\", and it is \"possible to also verify if the method is called how many times\", as in `verify(books, times(1)).save(book)`. Option a is stubbing: it defines what the mock returns but checks nothing. Option b only checks that the mock exists, and `@BeforeAll` is setup that runs once.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A language school's app has `@Transactional public void enrol(Student s, Course c)`, which saves an enrolment, an invoice and an updated seat count. Select all the INCORRECT statements about transactions, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Spring's transaction support integrates well with JDBC and JPA transaction handling",
+          "explanation": "False. This is correct: it is on the transaction management slide."
+        },
+        {
+          "key": "b",
+          "text": "Atomicity means each save inside `enrol` is committed on its own, so the ones that succeed are kept if a later one fails",
+          "explanation": "True. This is incorrect: atomicity is all or nothing."
+        },
+        {
+          "key": "c",
+          "text": "In Spring Boot, the `@Transactional` annotation goes on the method that should be executed in a transaction",
+          "explanation": "False. This is correct: it is on the transaction management slide."
+        },
+        {
+          "key": "d",
+          "text": "Isolation means the new enrolment becomes visible to other transactions as soon as it is saved, before the commit",
+          "explanation": "True. This is incorrect: changes are not visible before commit."
+        },
+        {
+          "key": "e",
+          "text": "Durability means the changes are persisted even before the transaction commits",
+          "explanation": "True. This is incorrect: only committed changes get persisted."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The question asks for the INCORRECT statements. Atomicity is \"all or nothing: either all operations succeed, or none\". Isolation: \"changes in a transaction is not visible to others before commit\". Durability: \"committed changes get persisted\". Statements a and c are on the \"Transaction Management in Spring\" slide.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An engineer works with a coding agent. Which pairings of activity and layer of the lecture's four-layer stack are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Rewording the instruction so the model understands what to fix → prompt",
+          "explanation": "True. Prompt is the words you write for the model."
+        },
+        {
+          "key": "b",
+          "text": "Arming a single run with tools and actions, and defining what counts as \"done\" → harness",
+          "explanation": "True. Harness arms a single run with tools and \"done\"."
+        },
+        {
+          "key": "c",
+          "text": "Choosing which files and notes go into the model's window for this run → harness",
+          "explanation": "False. Choosing what goes into the window is context."
+        },
+        {
+          "key": "d",
+          "text": "Setting the agent to run by itself on a nightly cloud schedule → context",
+          "explanation": "False. Running on a schedule by itself is loop."
+        },
+        {
+          "key": "e",
+          "text": "Making the agent run itself, over and over, without waiting for the engineer → loop",
+          "explanation": "True. Loop makes it run itself, over and over."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "Prompt: the words you write for the model. Context: what goes into the window right now (so c is context, not harness). Harness: arming a single run with tools, actions and what counts as \"done\". Loop: make it run itself, over and over (so d is loop, not context); it automates the \"waiting for you\" that the harness leaves behind.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team unit-tests a class that books karts at a karting track. The class talks to a payment back end, a database and a file system. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The booking class itself should also be mocked, so that no production code at all runs during the unit test",
+          "explanation": "False. Do not mock everything; you need to test production code."
+        },
+        {
+          "key": "b",
+          "text": "Testing the class in isolation makes it easier to debug, because errors can be localized",
+          "explanation": "True. Testing in isolation localizes errors."
+        },
+        {
+          "key": "c",
+          "text": "Mock objects mimic the real components' behaviour in a controlled way, as minimal representations of their APIs",
+          "explanation": "True. Mocks mimic real behaviour in a controlled way."
+        },
+        {
+          "key": "d",
+          "text": "Unit tests are blackbox tests written by customers to evaluate the system's compliance with the requirements",
+          "explanation": "False. Unit tests are whitebox tests by coders."
+        },
+        {
+          "key": "e",
+          "text": "Mocks give fast execution of test cases",
+          "explanation": "True. Mocks give fast test execution."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "\"Testing functions in isolation makes it easier to debug: able to localize errors.\" Mock objects are \"simulated objects mimicking the real behaviors in a controlled way\", \"minimal representations of APIs for these components\", with \"fast execution of test cases\". The summary says \"Do not mock everything – as we need to test production code!\" Unit tests are whitebox tests written by coders; evaluating compliance with the requirements is acceptance testing.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A surveying firm matches each data need to a persistence approach. Which pairings match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Full manual control of every SQL statement, maintained by the developer whenever the objects change → JDBC",
+          "explanation": "True. JDBC gives manual control of the SQL."
+        },
+        {
+          "key": "b",
+          "text": "A 25 MB scanned site plan stored inside each MongoDB document → good practice, since NoSQL handles large files well",
+          "explanation": "False. MongoDB has a 16MB limit per document."
+        },
+        {
+          "key": "c",
+          "text": "A standardized persistence API that works the same with Hibernate or EclipseLink → JPA",
+          "explanation": "True. JPA gives a standardized, portable API."
+        },
+        {
+          "key": "d",
+          "text": "Finding past reports similar in meaning to a query → an exact-match `WHERE` clause in a relational DB",
+          "explanation": "False. Similarity in meaning is semantic search in a vector database."
+        },
+        {
+          "key": "e",
+          "text": "Building the app without writing SQL queries → an ORM",
+          "explanation": "True. With an ORM you can write the app without SQL."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "JDBC allows manual controls: you create the SQL that maps objects to the DB and maintain it when objects change. JPA is a specification implemented by ORM tools such as Hibernate and EclipseLink, giving a standardized API and portability. With an ORM you \"can write an application without using SQL queries\". MongoDB has a 16MB limit per document, and large files belong in cloud object storage with metadata and a reference in the DB. Finding items similar in meaning is semantic search in a vector database, \"rather than by exact matches\".",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "`ShiftPlanner` needs a `LeaveTracker`, and `LeaveTracker` needs a `ShiftPlanner`. Both classes get each other through constructor injection with `@Inject`. When both are configured as beans, the container throws an exception at runtime. Which change follows the lecture's solution?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add a second constructor to each class and put `@Autowired` on one of the two constructors",
+          "explanation": "Wrong. A second constructor is still constructor injection."
+        },
+        {
+          "key": "b",
+          "text": "Replace `@Inject` with `@Autowired`, because only `@Autowired` can handle circular references",
+          "explanation": "Wrong. `@Autowired` can simply be used instead of `@Inject`."
+        },
+        {
+          "key": "c",
+          "text": "Switch to setter injection: no-argument constructors plus `@Inject` setters",
+          "explanation": "Correct. The lecture's solution is setter injection."
+        },
+        {
+          "key": "d",
+          "text": "Declare both injected fields `final`, so that Spring can create the two beans in either order",
+          "explanation": "Wrong. `final` fields come with constructor injection."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "With constructor injection only, one bean would have to be injected into the other before being fully initialized itself, a chicken-and-egg case; the DI container detects the circular reference at runtime and throws an exception. \"Solution: setter injection\", shown in the lecture with no-argument constructors and `@Inject` setters. A second constructor is still constructor injection, `@Autowired` can simply be used instead of `@Inject`, and `final` fields come with constructor injection.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer asks an AI assistant to write tests for her new `refundAmount` method, then reviews them. According to the lecture, which attitude should she bring?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Accept the AI's tests once they all pass, since they were generated straight from her own code",
+          "explanation": "Wrong. Tests from the code assert its current, possibly buggy, behaviour."
+        },
+        {
+          "key": "b",
+          "text": "Try to make the code fail, and review every assertion the AI wrote",
+          "explanation": "Correct. Try to make it fail and review every assertion."
+        },
+        {
+          "key": "c",
+          "text": "Rerun any failing AI-written test until it passes, since AI-written tests are often flaky",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        },
+        {
+          "key": "d",
+          "text": "Judge the tests mainly by their coverage numbers, and aim for 100% path coverage",
+          "explanation": "Wrong. 100% path coverage is not feasible."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The testing attitude: \"Coding: try to make code work. Testing: try to make it fail → be brutal!\" For AI-written tests: \"You try to make it fail; AI's instinct is to make it pass — you supply the skepticism\", and review every assertion. Tests generated from the code assert its current, possibly buggy, behaviour. Rerunning until green is not a testing strategy, and 100% path coverage is not feasible.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    }
+  ]
+}

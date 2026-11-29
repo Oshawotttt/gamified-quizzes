@@ -1,0 +1,718 @@
+{
+  "version": 1,
+  "title": "banana13",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "An escape-room booking project uses Git. Its `.gitignore` contains the pattern `*.log`. Before committing, the working directory looks like this:\n\n- `Room.java`: tracked, edited since the last commit, not staged\n- `Hints.md`: a new file that has never been added\n- `build.log`: a new file written by the build\n\nThe developer runs `git commit -a -m \"Add room timer\"`. What goes into the commit?",
+      "options": [
+        {
+          "key": "a",
+          "text": "All three files, because `-a` includes every file in the working directory",
+          "explanation": "Wrong. `-a` includes only tracked files."
+        },
+        {
+          "key": "b",
+          "text": "Nothing, because no file was staged with `git add` before the commit",
+          "explanation": "Wrong. `-a` auto-includes tracked files and skips staging."
+        },
+        {
+          "key": "c",
+          "text": "Only the change to `Room.java`; `Hints.md` stays untracked and `build.log` is ignored",
+          "explanation": "Correct. `-a` takes tracked changes; untracked and ignored files are left out."
+        },
+        {
+          "key": "d",
+          "text": "`Room.java` and `Hints.md`, because both are new or changed; only `build.log` is left out, because it matches `.gitignore`",
+          "explanation": "Wrong. `Hints.md` was never added, so it is untracked and needs `git add` first."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "`git commit -a` auto-includes all tracked files and skips the staging phase. `Hints.md` was never added, so it is untracked and needs `git add` first. Files that match `.gitignore` are not tracked and do not even show as untracked.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A seed bank's specification says: \"A seed packet that is 10 years old or older must be re-tested for germination.\" The code is:\n\n```java\nboolean needsRetest(int ageYears) {\n    if (ageYears > 10) {\n        return true;\n    }\n    return false;\n}\n```\n\nThe suite has two tests: `needsRetest(15)` expects `true`, and `needsRetest(3)` expects `false`. Both pass. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Since coverage is 100%, the suite is adequate and the method can be released",
+          "explanation": "False. Coverage is not a good adequacy criterion."
+        },
+        {
+          "key": "b",
+          "text": "The two tests give 100% statement coverage and 100% branch coverage",
+          "explanation": "True. Both tests run every statement and both branches."
+        },
+        {
+          "key": "c",
+          "text": "The two tests also cover every path through the method, yet they miss the bug",
+          "explanation": "True. One `if` gives two paths, and both are covered, yet `>` should be `>=`."
+        },
+        {
+          "key": "d",
+          "text": "Adding `needsRetest(20)` would reveal the bug, since more tests in the same partition add confidence",
+          "explanation": "False. 20 is in the same partition as 15 and behaves the same way."
+        },
+        {
+          "key": "e",
+          "text": "Adding a test with `ageYears = 10`, a boundary value, would reveal the bug",
+          "explanation": "True. At 10 the spec expects `true` but the code returns `false`."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The method has one `if`, so two paths; both tests together run every statement, both branches and both paths. Still, the `>` should be `>=`. The lecture warns that too much focus on coverage may miss incorrect behaviours for boundary values: coverage is not a good adequacy criterion. Bugs often occur at boundaries due to off-by-one mistakes (`<` instead of `<=`), so 10 reveals it; 20 is in the same partition as 15 and behaves the same way.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A herbarium lets volunteers upload plant specimen records through a web form. Which statements about input validation match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Blacklisting is preferred over whitelisting, because a list of known dangerous values is short and easy to keep complete",
+          "explanation": "False. The number of bad inputs is extremely large, so whitelisting is safer."
+        },
+        {
+          "key": "b",
+          "text": "Malformed data can break the boundary between input data and executable code, so data from users should not be trusted",
+          "explanation": "True. Do not trust data from users."
+        },
+        {
+          "key": "c",
+          "text": "Input validation is a last line of defence, run only after the specimen data has been stored",
+          "explanation": "False. Input validation is the first line of defence."
+        },
+        {
+          "key": "d",
+          "text": "Whitelisting is a contract between users and your code: the more restrictive the contract, the less likely the app suffers from security vulnerabilities",
+          "explanation": "True. A more restrictive contract means fewer vulnerabilities."
+        },
+        {
+          "key": "e",
+          "text": "Validation can limit input to logically acceptable values, e.g. checking that a specimen count is a positive integer",
+          "explanation": "True. Validation can check that an integer is positive."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "\"Do not trust data from users\": malformed data can break the boundary between input data and executable code. Input validation is the first line of defence and can ensure, e.g., that a value is non-null or an integer is positive. For blacklisting, the number of possible bad inputs is extremely large, so whitelisting (a restrictive contract) is the safer approach.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "In a glassblowing studio's repository, a developer on `master` runs `git merge kiln-schedule`, then `git status`:\n\n```\nOn branch master\nYou have unmerged paths.\n  (fix conflicts and run \"git commit\")\n\nUnmerged paths:\n  (use \"git add <file>...\" to mark resolution)\n        both modified:   schedule.html\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The same part of `schedule.html` was changed differently in `master` and in `kiln-schedule`",
+          "explanation": "True. A conflict means the same part was changed differently in both branches."
+        },
+        {
+          "key": "b",
+          "text": "Git has already created the merge commit; the output only warns that `schedule.html` looks unusual",
+          "explanation": "False. Git pauses the merge; no merge commit exists yet."
+        },
+        {
+          "key": "c",
+          "text": "Once `schedule.html` is edited and `git add` is run on it, the merge is complete with no further commit",
+          "explanation": "False. You still run `git commit` to finalize the merge."
+        },
+        {
+          "key": "d",
+          "text": "Git has paused the merge and added conflict-resolution markers to `schedule.html`",
+          "explanation": "True. Git pauses and adds conflict-resolution markers."
+        },
+        {
+          "key": "e",
+          "text": "Running `git add schedule.html` straight away, without editing it, resolves the conflict by keeping `master`'s version",
+          "explanation": "False. You must edit the file to resolve it before `git add`."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "A conflict occurs when the same part of the same file was changed differently in the two branches. Git pauses the merge and adds conflict-resolution markers. You open the file and edit it manually, run `git add` on each file to mark resolution, check with `git status`, then run `git commit` to finalize the merge.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A fencing club's tournament app has the tests below. None of them changes the code between runs. According to the lecture's definition, which ones are flaky tests?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A test expects a bout to last 3 minutes, but the code always returns 2 minutes, so the test fails on every run",
+          "explanation": "False. A test that fails every time is a plain failure that exposes a bug."
+        },
+        {
+          "key": "b",
+          "text": "A test checks that bouts \"scheduled for today\" appear on the dashboard. It reads the real clock, and fails when the suite runs just after midnight",
+          "explanation": "True. The real clock is a cause of flakiness."
+        },
+        {
+          "key": "c",
+          "text": "A test starts an asynchronous score upload, sleeps for 200 ms, then checks that the upload has finished. It fails when the build server is busy",
+          "explanation": "True. Timing and async waits cause flakiness."
+        },
+        {
+          "key": "d",
+          "text": "After the LLM provider updates its model, the evaluation of the AI bout-summary feature drops from a 92% to a 70% pass rate and stays there on every rerun",
+          "explanation": "False. A model update is a regression, not flakiness."
+        },
+        {
+          "key": "e",
+          "text": "The test runner does not fix the test order. A test passes when it runs after the fencer-registration test, and fails when it runs before it",
+          "explanation": "True. Test order is a cause of flakiness."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "A flaky test passes and fails on the same code without any change. Traditional causes include shared state, test order, timing and async waits, the real clock and the real network (fix the cause; never sleep and hope). A test that fails every time is a plain failure that exposes a bug. A model update that changes behaviour is a regression, not flakiness; rerunning the evaluation finds it.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A calligraphy course platform serves its front end from `https://learn.inkcraft.example`. The front end's JavaScript calls the back-end API at `https://api.inkcraft.example`, and the browser blocks the requests. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The two URLs are different origins: the protocol and the port match, but the hosts differ",
+          "explanation": "True. The hosts differ, so the origins differ."
+        },
+        {
+          "key": "b",
+          "text": "The same-origin policy compares only the domain; the protocol and the port do not matter",
+          "explanation": "False. An origin is protocol, domain and port together."
+        },
+        {
+          "key": "c",
+          "text": "The browser applies this restriction, since browsers restrict cross-origin HTTP requests initiated from scripts",
+          "explanation": "True. Browsers restrict cross-origin requests from scripts."
+        },
+        {
+          "key": "d",
+          "text": "The same-origin policy matters here because the team builds a front-end web GUI for its own back-end API",
+          "explanation": "True. The policy matters for a front end calling its own back-end API."
+        },
+        {
+          "key": "e",
+          "text": "Moving the API to port 443 would make the two URLs the same origin, so no CORS set-up would be needed",
+          "explanation": "False. The hosts still differ, so changing the port cannot help."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "An origin is the combination of protocol, domain and port; two URLs have the same origin only if all three match. Here the hosts differ, so changing the port cannot make them the same origin. The lecture notes the policy is important if you develop a front-end web GUI for your back-end API, and that browsers restrict cross-origin HTTP requests initiated from scripts; CORS supports secure cross-origin requests.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A film-festival ticketing team uses the feature branch workflow. Its feature branches often live for four to six weeks, and merging them back has become slow and full of conflicts. Which change matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Let every developer commit directly to `master`, because the stable `master` branch of the feature branch workflow is what causes the conflicts",
+          "explanation": "Wrong. You never commit directly to `master` in this workflow."
+        },
+        {
+          "key": "b",
+          "text": "Use short-lived feature branches (1 to 2 days), or trunk-based development with integration into the trunk at least daily",
+          "explanation": "Correct. Short-lived branches or daily trunk integration reduce conflicts."
+        },
+        {
+          "key": "c",
+          "text": "Switch to the centralized workflow, because the lecture says it suits large teams that build many features in parallel",
+          "explanation": "Wrong. The centralized workflow suits small teams."
+        },
+        {
+          "key": "d",
+          "text": "Keep the long-lived branches, but zip each branch's files every week and commit the zip file to `master` so nothing is lost",
+          "explanation": "Wrong. Zipping files is not version control."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The feature branch workflow \"can lead to long-lived branches and complex merges\"; short-lived feature branches (1-2 days) may be used. Trunk-based development integrates into the trunk at least once daily and reduces merge conflicts. You never commit directly to `master` in the feature branch workflow, the centralized workflow suits small teams, and zipping files is not version control.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A bonsai nursery's `OrderServiceImpl.placeOrder(order)` must save the order and then send the customer a confirmation. The developer forgot the confirmation:\n\n```java\npublic Order placeOrder(Order order) {\n    Order saved = orders.save(order);\n    // sender.sendConfirmation(saved); is missing\n    return saved;\n}\n```\n\nThe unit test is:\n\n```java\n@ExtendWith(MockitoExtension.class)\nclass OrderServiceTest {\n    @Mock\n    private OrderRepository orders;\n    @Mock\n    private ConfirmationSender sender;\n    @InjectMocks\n    private OrderServiceImpl orderService;\n\n    @Test\n    void placeOrder_ShouldSaveAndConfirm_WhenValid() {\n        Order order = new Order(\"Juniper\", 2);\n        when(orders.save(any(Order.class))).thenReturn(order);\n\n        Order placed = orderService.placeOrder(order);\n\n        assertNotNull(placed);\n    }\n}\n```\n\nWhat happens, and what does the lecture suggest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The test fails, because Mockito reports an error whenever a mocked method that was not stubbed is never called",
+          "explanation": "Wrong. Mockito does not fail a test for an unstubbed method that is not called."
+        },
+        {
+          "key": "b",
+          "text": "The test fails, because `@InjectMocks` can inject only one mock into the class under test",
+          "explanation": "Wrong. `@InjectMocks` injects all the mocks."
+        },
+        {
+          "key": "c",
+          "text": "The test passes, and the only way to catch the bug is to replace both mocks with the real database and email server",
+          "explanation": "Wrong. Verifying the interaction catches it without real components."
+        },
+        {
+          "key": "d",
+          "text": "The test passes; adding `verify(sender).sendConfirmation(order);` would make it catch the missing call",
+          "explanation": "Correct. Verify the interactions when a mock is used."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "`@InjectMocks` creates the class instance and injects the mocks. `save` is stubbed and returns the order, so `assertNotNull` passes even though no confirmation is sent. The lecture: if a mock has been used, you should verify that the interactions happened (\"Mockito, make sure this method was called with these arguments\"). Mocks give fast, controlled unit tests; you do not need the real components to catch this.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A blood bank's donor API has roles NURSE and ADMIN. Only ADMIN may delete donor records. Part of its Spring Security configuration is:\n\n```java\n.requestMatchers(HttpMethod.GET, \"/donors/**\").authenticated()\n.requestMatchers(HttpMethod.DELETE, \"/donors/*\").authenticated()\n```\n\nA nurse logs in with her own valid password and deletes a donor record. Which statement best describes the problem?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An authorization gap: `authenticated()` only confirms identity; the server must also check the role, e.g. `hasRole(\"ADMIN\")`",
+          "explanation": "Correct. `authenticated()` confirms identity; check the role too."
+        },
+        {
+          "key": "b",
+          "text": "An authentication flaw: since only authenticated users can reach DELETE, the nurse's password must have been leaked to someone else",
+          "explanation": "Wrong. The nurse used her own valid password; the gap is authorization."
+        },
+        {
+          "key": "c",
+          "text": "No problem: with role-based authorization, every authenticated user automatically holds the permissions of all roles",
+          "explanation": "Wrong. Each role is assigned its own permissions."
+        },
+        {
+          "key": "d",
+          "text": "A CORS problem: the DELETE request must have come from another origin, so the browser should have blocked it",
+          "explanation": "Wrong. Nothing points to a cross-origin request; the role check is missing."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Authentication confirms identity (\"Who are you?\"); it doesn't say what users are allowed to do. The server should explicitly validate roles and permissions of an authenticated user. In role-based authorization, users are assigned roles and each role is assigned permissions; Spring Security expresses this with `hasRole(\"ADMIN\")`.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A lighthouse museum keeps its audio-tour scripts in Git. Select all the **INCORRECT** statements about Git's object graph.",
+      "options": [
+        {
+          "key": "a",
+          "text": "A commit object holds its ID, pointers to its parent and log data such as who made it, when, and the message",
+          "explanation": "False. This is correct: a commit holds its ID, parents and log data."
+        },
+        {
+          "key": "b",
+          "text": "The history graph of commits is the backbone of the full object graph stored in `.git`",
+          "explanation": "False. This is correct: the commit graph is the backbone."
+        },
+        {
+          "key": "c",
+          "text": "A tree node holds the actual content of one file, while a blob holds a snapshot of the entire project",
+          "explanation": "True. This is incorrect: the roles are swapped."
+        },
+        {
+          "key": "d",
+          "text": "If `tour.txt` is unchanged between two commits, both commits share the same stored copy of it",
+          "explanation": "False. This is correct: each file version is stored once and shared."
+        },
+        {
+          "key": "e",
+          "text": "Each commit stores its own full copy of every file, so storage grows with every commit even when files do not change",
+          "explanation": "True. This is incorrect: unchanged files are shared, not copied."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "The roles in (c) are swapped: a tree node is the snapshot of the entire project, and a blob contains the actual file content. To reduce storage, each version of a file is stored only once and multiple commits share that copy (in the lecture's figure, `new.txt` is stored once for two commits), so (e) is wrong.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A dental clinic's booking form has a \"reason for visit\" field that accepts 5 to 120 characters. A tester writes four tests with reasons of length 10, 40, 75 and 110. Which statement matches the lecture's input space partitioning?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The suite is good, because four lengths spread evenly across the whole valid range give four different partitions to cover",
+          "explanation": "Wrong. All four lengths fall in the 5 to 120 partition."
+        },
+        {
+          "key": "b",
+          "text": "Partitioning does not apply here, because the lecture uses partitions only for numeric inputs such as ages",
+          "explanation": "Wrong. The lecture's own example uses input length."
+        },
+        {
+          "key": "c",
+          "text": "All four lengths fall in one partition, so they will likely behave the same way, and the invalid partitions are missed",
+          "explanation": "Correct. Similar tests in one partition; the invalid partitions are missed."
+        },
+        {
+          "key": "d",
+          "text": "The suite is complete, because the lecture asks for at least four test cases for each partition of a range",
+          "explanation": "Wrong. Each partition needs at least one test, including the invalid ones."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The partitions are: fewer than 5, from 5 to 120, and more than 120 characters (the lecture's own example uses input length). Inputs in a partition will fail or succeed in the same way, so the four tests are similar test cases. Each partition needs at least one test case, including the set of invalid inputs.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "Four developers build a zoo's animal-feeding scheduler. Each prompts their own AI assistant, and the codebase now has four different styles of naming and error handling. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI-generated changes no longer cause merge conflicts, so the style differences are the only risk left, and the AI can be asked to review itself",
+          "explanation": "Wrong. AI changes still cause merge conflicts."
+        },
+        {
+          "key": "b",
+          "text": "Accountability for AI-written code moves to the AI vendor, so the team does not need to agree on one style",
+          "explanation": "Wrong. Accountability rests with the committer."
+        },
+        {
+          "key": "c",
+          "text": "This happens only with centralized version control; with Git, every repo has the same role, so the styles converge",
+          "explanation": "Wrong. This is caused by independent prompting, not by the version control system."
+        },
+        {
+          "key": "d",
+          "text": "Independent prompting leads to divergent styles in one codebase; shared conventions still hold the team together",
+          "explanation": "Correct. Independent prompting gives divergent styles; shared conventions hold the team together."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The lecture lists \"independent prompting → divergent styles in one codebase\" as a new coordination challenge. What still holds a team together is unchanged: shared conventions, small frequent commits, clear ownership and communication. AI-generated changes still cause merge conflicts, and accountability still rests with the committer.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements match the lecture's slides on SQL injection?",
+      "options": [
+        {
+          "key": "a",
+          "text": "SQL injection comes from mixing code and data: user data added directly to the program body can alter the program",
+          "explanation": "True. Mixing code and data causes SQL injection."
+        },
+        {
+          "key": "b",
+          "text": "A parameterized query works by deleting dangerous characters, such as `;`, from the input before it is joined to the SQL",
+          "explanation": "False. Parameterized queries keep input away from the SQL; they do not strip characters."
+        },
+        {
+          "key": "c",
+          "text": "The attackers who broke into MySQL.com posted a dump of usernames and plaintext passwords",
+          "explanation": "False. The hackers posted password hashes, not plaintext."
+        },
+        {
+          "key": "d",
+          "text": "A `PreparedStatement` is a fixed statement that is already parsed, so it does not change regardless of the input",
+          "explanation": "True. A `PreparedStatement` is fixed and already parsed."
+        },
+        {
+          "key": "e",
+          "text": "Although relatively easy to prevent, SQL injection is listed as #1 of the OWASP security risks",
+          "explanation": "True. SQL injection is relatively easy to prevent, yet still OWASP #1."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "Parameterized queries keep the user input away from the SQL commands; they do not strip characters. The MySQL.com hackers posted usernames and password hashes, not plaintext passwords.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An orchid nursery has a method `wateringPlan(String species, int humidity)`. Which of these activities are whitebox (glassbox) testing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Reading the JaCoCo report and adding a test so that the `else` branch, never run so far, is executed",
+          "explanation": "True. Using the coverage report to reach a branch uses code knowledge."
+        },
+        {
+          "key": "b",
+          "text": "Writing tests only from the humidity ranges given in the specification, without access to the source code",
+          "explanation": "False. Tests from the specification alone are blackbox."
+        },
+        {
+          "key": "c",
+          "text": "Checking only the outputs that clients can see for a list of inputs, treating the method as a closed box",
+          "explanation": "False. Treating the method as a closed box is blackbox."
+        },
+        {
+          "key": "d",
+          "text": "Noticing a special case `if (species.equals(\"Vanda\"))` in the code, and adding a test for that species",
+          "explanation": "True. Testing a special case seen in the code is whitebox."
+        },
+        {
+          "key": "e",
+          "text": "Dividing the humidity range in the specification into partitions, and picking one value from each",
+          "explanation": "False. Partitioning the spec's input domain is blackbox."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Whitebox (glassbox) testing chooses test cases with knowledge of the code internals and aims at code coverage. Blackbox testing looks at the specification and the behaviours visible to clients, with no visibility into the code, and aims at domain coverage (e.g. partitions of the input domain).",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A farmers' market app is hosted on Bitbucket and uses the feature branch workflow. A developer pushes branch `stall-map` and opens a pull request into `master`. A reviewer finds a bug. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The reviewer posts the feedback on the pull request, which works like a forum to discuss the feature",
+          "explanation": "True. Feedback is posted to the pull request."
+        },
+        {
+          "key": "b",
+          "text": "Since the pull request is already open, the developer should fix the bug by committing directly to `master`",
+          "explanation": "False. You do not commit directly to `master` in this workflow."
+        },
+        {
+          "key": "c",
+          "text": "The developer fixes the bug and pushes a new commit to `stall-map`; the change and the discussion are all tracked inside the pull request",
+          "explanation": "True. New commits and discussion are tracked in the pull request."
+        },
+        {
+          "key": "d",
+          "text": "The pull request must be closed and a new one opened for each new commit on `stall-map`",
+          "explanation": "False. The same pull request tracks new commits."
+        },
+        {
+          "key": "e",
+          "text": "After the reviewers approve, the `stall-map` branch is merged into `master`",
+          "explanation": "True. After approval the branch is merged into master."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "A pull request tells others about changes pushed to a branch; others review and approve, then the branch is merged into master. If there are problems, feedback is posted to the pull request, modifications can be made and committed, and all activities are tracked inside it. In the feature branch workflow you do not commit directly to the master branch.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A teahouse's loyalty app uses an AI coding assistant. The generated sign-up service hashes passwords with an algorithm that the team's security guide lists as outdated, and the generated build file pins an old version of a JSON library with a known vulnerability. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Insecure suggestions like these are rare: recent studies found them only in a few isolated cases",
+          "explanation": "False. AI suggests insecure code surprisingly often."
+        },
+        {
+          "key": "b",
+          "text": "These match two common weaknesses of AI-generated code: weak or outdated cryptography, and vulnerable or outdated dependencies",
+          "explanation": "True. These are two common weaknesses of AI code."
+        },
+        {
+          "key": "c",
+          "text": "To get a correct database configuration, the developer should paste the production database password into the prompt",
+          "explanation": "False. Never paste secrets into prompts."
+        },
+        {
+          "key": "d",
+          "text": "Since the code compiles and looks confident, a lighter review than for a stranger's pull request is enough",
+          "explanation": "False. Review it as critically as a stranger's pull request."
+        },
+        {
+          "key": "e",
+          "text": "Such code appears because AI mimics patterns in public code, including the insecure ones",
+          "explanation": "True. AI mimics patterns in public code, including insecure ones."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "AI coding assistants suggest insecure code surprisingly often (a meaningful share of suggestions in recent studies), because they mimic patterns in public code. You are accountable for the code: review it as critically as a stranger's pull request, and never paste secrets, credentials or customer data into prompts. Don't trust code just because it looks confident.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A carpool app's LLM feature reads a route-change notice and returns JSON with `action`, `affectedGroup` and `source`, plus a short message to riders. Step 3 of the lecture's evaluation design is to pick a check for each property: an assertion, a reference fact, a rubric or a judge. Which pairings of property and check match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The reply is valid JSON and `action` is one of NOTIFY, IGNORE or ESCALATE → deterministic assertion",
+          "explanation": "True. Format and allowed values are deterministic assertions."
+        },
+        {
+          "key": "b",
+          "text": "`affectedGroup` matches the group stored for that notice in the reference set → reference fact",
+          "explanation": "True. The reference set holds expected facts."
+        },
+        {
+          "key": "c",
+          "text": "The rider message matches the wording of the first run exactly → reference fact",
+          "explanation": "False. The reference set holds facts, not wording."
+        },
+        {
+          "key": "d",
+          "text": "The rider message is clear and useful enough for riders to act on → human rubric or LLM-as-judge",
+          "explanation": "True. Quality is scored with a rubric or judge."
+        },
+        {
+          "key": "e",
+          "text": "A source is cited → deterministic assertion",
+          "explanation": "True. Citation present is a deterministic assertion."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Deterministic assertions cover format, allowed values and citation present. A reference set holds 20 to 50 inputs with expected facts, not expected wording. Quality (useful, complete, clear enough to act on) is scored with a human rubric, or by an LLM-as-judge that applies the rubric.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A violin repair shop's team uses Git and treats one repo on a server as the \"central\" one. The server is down for a whole day. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Developers can still commit and create branches, since the entire project history is in each local repository",
+          "explanation": "True. The entire history is local."
+        },
+        {
+          "key": "b",
+          "text": "Nobody can view the project history until the server is back, because Git keeps the history only in the central repo",
+          "explanation": "False. Each local repo holds the full history."
+        },
+        {
+          "key": "c",
+          "text": "Because all Git repos have the same role, two developers could still push to and pull from each other's repos directly",
+          "explanation": "True. All Git repos have the same role."
+        },
+        {
+          "key": "d",
+          "text": "A centralized system such as Subversion would cope just as well, because each copy there also holds the full history",
+          "explanation": "False. In Subversion only the master server holds the repository."
+        },
+        {
+          "key": "e",
+          "text": "Git needs exactly one central repo, so no other repo can ever take over the role of the \"central\" one",
+          "explanation": "False. Any repo can be designated as central."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "In Git most operations are local and the entire project history is local. In distributed versioning all repos have the same role (a team just designates one as \"central\"), and you can push to or pull from any location. In a centralized system such as Subversion, a master server stores the only repository and each copy needs to talk to the master.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A falconry club's events app signs users in through a managed authorization server and protects its APIs with access tokens. Which statements about OAuth2 and managed authorization servers match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Managed authorization servers only verify tokens; the team must still build user sign-up, sign-in and password reset itself",
+          "explanation": "False. Managed servers provide ready-to-use sign-up, sign-in and reset."
+        },
+        {
+          "key": "b",
+          "text": "OAuth2 is a popular authorization framework that lets applications obtain limited access to user accounts",
+          "explanation": "True. OAuth2 gives limited access to user accounts."
+        },
+        {
+          "key": "c",
+          "text": "Keycloak is listed as a managed authorization server that can be self-hosted, alongside AWS Cognito, Auth0 and Okta",
+          "explanation": "True. Keycloak is listed and can be self-hosted."
+        },
+        {
+          "key": "d",
+          "text": "When a token lacks the needed scope, the resource server returns 200 OK with empty data, to hide which APIs exist",
+          "explanation": "False. The resource server returns error responses (401/403)."
+        },
+        {
+          "key": "e",
+          "text": "The authorization server defines the permissions (scope) in the tokens it issues, and the resource server checks the scope before serving protected APIs",
+          "explanation": "True. The authorization server defines scope; the resource server checks it."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The authorization server authenticates the user, generates tokens and defines permissions (scope). The resource server validates the token, checks scope, secures endpoints based on token claims, and returns error responses (401/403). Managed authorization servers provide ready-to-use sign-up and sign-in, password management and reset, and support standards such as OAuth 2.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team reviews its rules for writing test cases against the lecture's testing summary. Select all the **INCORRECT** rules.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep the testing code compact and readable",
+          "explanation": "False. This is correct: it is in the summary."
+        },
+        {
+          "key": "b",
+          "text": "Design test cases to find faults",
+          "explanation": "False. This is correct: it is in the summary."
+        },
+        {
+          "key": "c",
+          "text": "Use code coverage to find the places where testing is inadequate, rather than treating coverage as the adequacy criterion",
+          "explanation": "False. This is correct: it is in the summary."
+        },
+        {
+          "key": "d",
+          "text": "Copy the production logic into the test to compute the expected value, so that the test and the code always agree",
+          "explanation": "True. This is incorrect: do not duplicate the logic between tests and code."
+        },
+        {
+          "key": "e",
+          "text": "Avoid `if` statements in tests, and avoid several Arrange-Act-Assert sections in one unit test",
+          "explanation": "False. This is correct: it is in the summary."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The summary says: do not duplicate the logic between tests and code; a copied formula would pass even when it is wrong. The other rules all come from the lecture: keep test code compact and readable, design test cases to find faults, use coverage to find inadequate testing (not as an adequacy criterion), and avoid `if` statements and multiple AAA sections in a unit test.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    }
+  ]
+}

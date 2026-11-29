@@ -1,0 +1,700 @@
+{
+  "version": 1,
+  "title": "banana11",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "A planetarium's ticketing team says it works iteratively. Its first iteration lasts six weeks. In it, the team builds a generic plug-in engine meant to support every show type, membership scheme and gift-shop feature it can imagine for the next three years. Nothing runs for visitors until the engine is finished. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It fits iterative work: building the full engine up front removes the uncertainty that later iterations would face",
+          "explanation": "Wrong. Building for three years up front is the opposite of building only what is needed now."
+        },
+        {
+          "key": "b",
+          "text": "It is still iterative, as long as plan, code, build, test and release all happen inside the six weeks",
+          "explanation": "Wrong. Running the phases inside one iteration is not enough; each iteration must give an executable release."
+        },
+        {
+          "key": "c",
+          "text": "It counts as waterfall only if the team also writes a full requirements document before the engine",
+          "explanation": "Wrong. The point is the missing executable release, not a requirements document."
+        },
+        {
+          "key": "d",
+          "text": "It misses the point: each iteration should give an executable release, built only for what is needed now",
+          "explanation": "Correct. Each iteration gives an executable release, built for what is needed now."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Iterative and incremental processes break the work down by subsets of requirements. Each iteration produces an executable release, an additional increment of the system, and you \"build as much as you need right now\". A three-year engine with nothing runnable is the opposite.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An observatory's stargazing-booking team is shifting security left. Which pairings of activity and DevOps pipeline phase match the lecture's \"DevSecOps: Shift Left\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Running dynamic application security tests for authentication, authorization and SQL injection → Code",
+          "explanation": "False. Dynamic security testing is in the Test phase."
+        },
+        {
+          "key": "b",
+          "text": "Making sure configuration values such as API keys, access tokens and firewall access are set properly → Release",
+          "explanation": "True. Release checks configuration such as API keys and tokens."
+        },
+        {
+          "key": "c",
+          "text": "Deciding where, how and when security testing will be done → Operate",
+          "explanation": "False. Deciding where, how and when to test is the Plan phase."
+        },
+        {
+          "key": "d",
+          "text": "Running software component analysis, static analysis and unit tests → Build",
+          "explanation": "True. SCA, static analysis and unit tests are in Build."
+        },
+        {
+          "key": "e",
+          "text": "Runtime verification, or simulating real-world events such as crashed servers → Deploy",
+          "explanation": "True. Runtime verification and simulated events are in Deploy."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "On the slide, dynamic application security testing (auth, SQL injection) is the **Test** phase, and deciding where, how and when to test is **Plan**. Operate is about monitoring and observing live applications for attacks.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about AI-DLC (AI-Driven Life Cycle).",
+      "options": [
+        {
+          "key": "a",
+          "text": "In AI-DLC, pair programming maps to Mob Elaboration, where the team steers the AI through design and code",
+          "explanation": "True. This is incorrect: pair programming maps to Mob Construction."
+        },
+        {
+          "key": "b",
+          "text": "A bolt, AI-DLC's cycle of hours or days, takes the place of a 2–4 week sprint",
+          "explanation": "False. This is correct: a bolt replaces the sprint."
+        },
+        {
+          "key": "c",
+          "text": "Because post-conditions are machine-checked, human judgement is no longer needed in an AI-DLC stage",
+          "explanation": "True. This is incorrect: judgement has moved into writing sound post-conditions."
+        },
+        {
+          "key": "d",
+          "text": "The Construction phase covers architecture, code and tests (the how)",
+          "explanation": "False. This is correct: Construction covers the how."
+        },
+        {
+          "key": "e",
+          "text": "AI-DLC is an established industry standard that has replaced Scrum in software teams",
+          "explanation": "True. This is incorrect: AI-DLC is a vendor methodology, not a standard."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Pair programming maps to **Mob Construction**; Mob Elaboration replaces the requirements workshop. Judgement has not disappeared: \"it has moved into writing sound post-conditions\", and humans still validate where checks cannot be automated. The lecture calls AI-DLC \"a vendor methodology, months old and still changing — one direction, not a standard\".",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A ski resort's lift-pass app has a development team that runs two-week sprints. A separate operations department deploys each release by hand once a month, from a ticket. The business now wants new deployments to production every few minutes. Which changes follow the lecture's ideas on DevOps?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Rename the operations department \"the DevOps team\" and keep handing it each finished release to run",
+          "explanation": "False. Renaming the ops team is an anti-pattern that keeps the silos."
+        },
+        {
+          "key": "b",
+          "text": "Integrate operation tasks into the dev process, so one team can design, test and deploy a feature by itself",
+          "explanation": "True. DevOps integrates operation tasks into the dev process."
+        },
+        {
+          "key": "c",
+          "text": "Keep testing and deployment as separate activities after the code-build, but schedule them every week instead of every month",
+          "explanation": "False. Isolated testing and deployment after code-build is a Dev vs. Ops problem."
+        },
+        {
+          "key": "d",
+          "text": "Extend continuous integration to continuous delivery, with a pipeline that builds, tests and deploys automatically",
+          "explanation": "True. CI extends to CD, with automatic deployment."
+        },
+        {
+          "key": "e",
+          "text": "Create a \"DevOps Engineer\" role for one person who carries each release from the developers to the operators",
+          "explanation": "False. A \"DevOps Engineer\" role is an anti-pattern."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "DevOps integrates operation tasks into the dev process, and CI extends to CD; each DevOps team works as a single unit. Calling an ops team \"the DevOps team\" or naming a \"DevOps Engineer\" are the lecture's anti-patterns that reinforce the silos. Isolated testing and deployment after code-build is one of the Dev vs. Ops problems.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A botanical garden's guided-tour app has gone live. Which pairings of task and operations stage (Deploy, Operate, Monitor) match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Making the app accessible to users by running it on production servers → Deploy",
+          "explanation": "True. Deploy makes the app accessible to users."
+        },
+        {
+          "key": "b",
+          "text": "Regular system cleaning and data backup → Monitor",
+          "explanation": "False. Cleaning and backup are Operate."
+        },
+        {
+          "key": "c",
+          "text": "Server and network configuration → Deploy",
+          "explanation": "False. Server and network configuration is Operate."
+        },
+        {
+          "key": "d",
+          "text": "Collecting and analysing the latency and throughput of the tour-booking process → Monitor",
+          "explanation": "True. Monitor collects and analyses latency and throughput."
+        },
+        {
+          "key": "e",
+          "text": "Handling requests and feedback from users → Operate",
+          "explanation": "True. Handling user requests is Operate."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "Deploy makes the app accessible to users. Operate covers server and network configuration, regular system cleaning, data backup, fixing known vulnerabilities, handling software changes and user requests. Monitor collects and analyses data, for example business-process latency and throughput.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "A wedding-planning platform starts a new Scrum project. According to the lecture, when do the kickoff meeting and the sprint planning meetings take place?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A kickoff meeting before each sprint, and one planning meeting at the start of the project",
+          "explanation": "Wrong. The kickoff is once; planning is before each sprint."
+        },
+        {
+          "key": "b",
+          "text": "One meeting at the start of the project covers both, and every later sprint simply reuses that same plan",
+          "explanation": "Wrong. A planning meeting takes place before each sprint."
+        },
+        {
+          "key": "c",
+          "text": "A kickoff meeting once, at the start of the project, and a planning meeting before each sprint",
+          "explanation": "Correct. Kickoff once, then a planning meeting before each sprint."
+        },
+        {
+          "key": "d",
+          "text": "A kickoff meeting at the end of each sprint, to decide what the next sprint review will cover",
+          "explanation": "Wrong. The kickoff is at the start of the project."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"Each project begins with a kickoff meeting. During the project, a meeting takes place before each sprint.\" The Scrum cycle is Planning, Execution, Review, Rinse & Repeat.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture's summary shows an \"Agile Development\" comic: you want to go to Mars, probably; you start building a rocket; you then want to go to Uranus; you go to the Moon. Which Agile Manifesto value does it illustrate best?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Individuals and interactions over processes and tools",
+          "explanation": "Wrong. The comic is about a changing goal, not people and tools."
+        },
+        {
+          "key": "b",
+          "text": "Working software over comprehensive documentation",
+          "explanation": "Wrong. The comic is not about documentation."
+        },
+        {
+          "key": "c",
+          "text": "Customer collaboration over contract negotiation",
+          "explanation": "Wrong. The comic is not about contracts."
+        },
+        {
+          "key": "d",
+          "text": "Responding to change over following a plan",
+          "explanation": "Correct. The goal changes during the project and the result adapts."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In the comic, the goal changes during the project and the result adapts. The waterfall comic beside it follows one fixed plan to Mars.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A courier app has this method:\n\n```java\nint deliveryFee(int weightKg, boolean express) {\n    int fee = 5;\n    if (weightKg > 10) fee += 3;\n    if (express) fee *= 2;\n    return fee;\n}\n```\n\nWhich statements are correct, based on the lecture's coverage criteria?",
+      "options": [
+        {
+          "key": "a",
+          "text": "One test, `deliveryFee(12, true)`, gives 100% statement coverage",
+          "explanation": "True. With both conditions true, every statement runs."
+        },
+        {
+          "key": "b",
+          "text": "One test, `deliveryFee(12, true)`, also gives 100% branch coverage",
+          "explanation": "False. The false branch of each `if` is never taken."
+        },
+        {
+          "key": "c",
+          "text": "Two tests, `deliveryFee(12, true)` and `deliveryFee(4, false)`, give 100% branch coverage",
+          "explanation": "True. Two tests take each branch both ways."
+        },
+        {
+          "key": "d",
+          "text": "Two tests, `deliveryFee(12, true)` and `deliveryFee(4, false)`, give 100% path coverage",
+          "explanation": "False. Two `if`s give four paths; two tests cover only two."
+        },
+        {
+          "key": "e",
+          "text": "Covering every path needs four tests: weight above and not above 10, each with `express` true and false",
+          "explanation": "True. Path coverage needs all four paths."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "With both conditions true, every statement runs, but the false branch of each `if` is never taken. Two tests take each branch both ways. The two `if`s give four paths, so path coverage needs four tests: path coverage is stronger than branch coverage, which is stronger than statement coverage.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A scuba school's sign-up form accepts the number of logged dives from 15 to 60 for its advanced course. Following the lecture's boundary value analysis, which values should be tested as boundary values?",
+      "options": [
+        {
+          "key": "a",
+          "text": "14, 15, 60, 61",
+          "explanation": "Correct. Values at and around each boundary."
+        },
+        {
+          "key": "b",
+          "text": "15, 37, 60",
+          "explanation": "Wrong. 37 is a middle value, and the values just outside are missing."
+        },
+        {
+          "key": "c",
+          "text": "16, 59",
+          "explanation": "Wrong. The values at and just outside the boundaries are missing."
+        },
+        {
+          "key": "d",
+          "text": "0, 15, 60, 100",
+          "explanation": "Wrong. 0 and 100 are far from the boundaries."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Boundary values are extreme cases at or around the boundaries of partitions, where off-by-one mistakes (`<` instead of `<=`) hide. The lecture's example for a valid range of 20 to 80 is 19, 20, 80, 81.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An archery range's `LaneServiceImpl.reserveLane(lane)` first calls `lanes.isTaken(lane.getCode())`, which returns a `boolean`, and saves the lane only if it is free. A developer writes this test:\n\n```java\n@ExtendWith(MockitoExtension.class)\nclass LaneServiceTest {\n    @Mock\n    private LaneRepository lanes;\n    @InjectMocks\n    private LaneServiceImpl laneService;\n\n    @Test\n    void reserveLane_ShouldSaveLane_WhenLaneIsFree() {\n        Lane lane = new Lane(\"L-04\");\n        when(lanes.save(any(Lane.class))).thenReturn(lane);\n\n        Lane saved = laneService.reserveLane(lane);\n\n        assertNotNull(saved);\n    }\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`@InjectMocks` creates a mock of `LaneServiceImpl`, so the real reservation code never runs",
+          "explanation": "False. `@InjectMocks` creates a real instance and injects the mocks."
+        },
+        {
+          "key": "b",
+          "text": "`isTaken` is not stubbed, so the mock returns its default value, `false`",
+          "explanation": "True. Unstubbed methods return default values, here `false`."
+        },
+        {
+          "key": "c",
+          "text": "`@ExtendWith(MockitoExtension.class)` starts the full Spring application context with a real database",
+          "explanation": "False. It only loads the JUnit extension for Mockito."
+        },
+        {
+          "key": "d",
+          "text": "Since the mock is used, the test should also verify the interaction, e.g. `verify(lanes).save(lane)`",
+          "explanation": "True. If a mock is used, verify the interactions."
+        },
+        {
+          "key": "e",
+          "text": "`assertNotNull(saved)` already shows that `save` was called exactly once, so no verification is needed",
+          "explanation": "False. `verify` is needed to check how many times `save` was called."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "`@InjectMocks` creates a real instance of the class and injects the mocks into it. Methods that are not stubbed return default values (zeros, false, null). \"If a mock has been used, should verify that the interactions happened\", and `verify` can also check how many times. `@ExtendWith(MockitoExtension.class)` only loads the JUnit extension that enables Mockito.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "An ice-cream truck's loyalty app has the specification \"every 10th scoop is free\". A test written from the specification fails, because the code gives the free scoop on the 9th. The developer says: \"The test proves the code is wrong, so I'll change the code now.\" What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The developer is right: a test derived from the specification can fail only when the program itself is wrong",
+          "explanation": "Wrong. Either the spec or the program could be wrong."
+        },
+        {
+          "key": "b",
+          "text": "The failing test shows that the test is badly written, so it should be rewritten to match the code",
+          "explanation": "Wrong. The test may be right; check whether the spec or the program is wrong."
+        },
+        {
+          "key": "c",
+          "text": "Testing shows an inconsistency: the specification or the program could be wrong, so check which",
+          "explanation": "Correct. Testing shows an inconsistency: either could be wrong."
+        },
+        {
+          "key": "d",
+          "text": "The tester should have fixed the code before reporting, because fixing bugs is part of testing",
+          "explanation": "Wrong. Testing only discovers bugs; fixing is debugging."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "One reason to test is to clarify the specification: \"Testing shows inconsistency: either specs or program could be wrong.\" Testing is only the discovery of bugs; fixing them is debugging.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A ski lodge's LLM feature reads a notice (for example, a road closure) and recommends an action in {NOTIFY, IGNORE, ESCALATE} as JSON, citing its source. Which pairings of observed failure and the evaluation property it breaks match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The recommendation is right, but so vague that staff cannot act on it → Constraint compliance",
+          "explanation": "False. A vague but correct recommendation is a quality failure."
+        },
+        {
+          "key": "b",
+          "text": "The output says \"all guests\" are affected, though only guests with car-park bookings are → Correctness",
+          "explanation": "True. Correctness: are the facts right?"
+        },
+        {
+          "key": "c",
+          "text": "Asked about a road closure, the output summarises the lodge's opening hours instead → Relevance",
+          "explanation": "True. Relevance: does it answer the question asked?"
+        },
+        {
+          "key": "d",
+          "text": "The reply is not valid JSON → Constraint compliance",
+          "explanation": "True. Valid JSON is a constraint."
+        },
+        {
+          "key": "e",
+          "text": "The same notice, run three times, gives NOTIFY twice and IGNORE once → Consistency",
+          "explanation": "True. Consistency is across repeated runs."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Correctness: are the facts right? Relevance: does it answer the question asked? Quality: is it useful, complete and clear enough to act on? So (a) is a quality failure. Consistency: does it meet the requirements across repeated runs? Constraint compliance: valid JSON, allowed action values, source cited.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A food truck's waitlist has these tests:\n\n```java\nclass WaitlistTest {\n    private static Waitlist waitlist;\n\n    @BeforeAll\n    static void setUp() {\n        waitlist = new Waitlist();\n        waitlist.add(\"Tan\");\n        waitlist.add(\"Lim\");\n    }\n\n    @Test\n    void serveNext_ShouldRemoveFirstGuest_WhenNotEmpty() {\n        waitlist.serveNext();\n        assertEquals(1, waitlist.size());\n    }\n\n    @Test\n    void size_ShouldBeTwo_WhenNoGuestServed() {\n        assertEquals(2, waitlist.size());\n    }\n}\n```\n\nThe second test passes or fails depending on the order in which the tests run. What does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add `Thread.sleep(500)` at the start of the second test, so that the first test has time to finish its work",
+          "explanation": "Wrong. Never sleep and hope; fix the cause."
+        },
+        {
+          "key": "b",
+          "text": "Use `@BeforeEach` instead of `@BeforeAll`, so that every test starts with a fresh waitlist",
+          "explanation": "Correct. `@BeforeEach` gives each test a fresh setup."
+        },
+        {
+          "key": "c",
+          "text": "Merge the two tests into one test with two Act and two Assert sections",
+          "explanation": "Wrong. Avoid multiple Arrange, Act, Assert sections."
+        },
+        {
+          "key": "d",
+          "text": "Rerun the suite until both tests pass, then mark the build as green",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "`@BeforeAll` runs once, so the first test changes the shared setup for the next. `@BeforeEach` runs before every test, \"to ensure that each test does not change the setup for the next one\". Shared state and test order cause flaky tests: fix the cause, never sleep and hope. The AAA pattern says to avoid multiple Arrange, Act, Assert sections.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A trishaw-tour company has this unit test:\n\n```java\n@ExtendWith(MockitoExtension.class)\nclass FareCalculatorTest {\n    @Mock\n    private FareCalculator calculator;\n\n    @Test\n    void fare_ShouldAddNightSurcharge_WhenAfterMidnight() {\n        when(calculator.fare(10.0, true)).thenReturn(13.0);\n        assertEquals(13.0, calculator.fare(10.0, true));\n    }\n}\n```\n\nWhat is the main problem with this test, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The mock should be created once in a `@BeforeAll` method, not with `@Mock`",
+          "explanation": "Wrong. Creating the mock once is not the problem; mocking the class under test is."
+        },
+        {
+          "key": "b",
+          "text": "The test name does not say which method is tested or what the expected behaviour is",
+          "explanation": "Wrong. The name already states the method, scenario and expected behaviour."
+        },
+        {
+          "key": "c",
+          "text": "The class under test is itself mocked, so the test checks only the stub, never the production code",
+          "explanation": "Correct. Do not mock everything; you need to test production code."
+        },
+        {
+          "key": "d",
+          "text": "The test is flaky, because Mockito returns a different random value each time a stubbed method is called",
+          "explanation": "Wrong. A stub returns exactly what it is told to."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture's summary: \"Do not mock everything – as we need to test production code!\" Mocks stand in for other components (database, network, file systems), not for the unit under test. The name already follows the method_Expected_Scenario convention, and a stub returns exactly what it is told to.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "On a dog-walking app, Wei writes code that works out a walker's payout for solo walks. A week later, she needs nearly the same code for group walks, winces, and copies it. Now she needs it a third time, for puppy-training walks. According to Don Roberts' rule of three, what should she do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Copy it once more, and refactor later, but only if a bug turns up in one of the three copies of the code",
+          "explanation": "Wrong. The third time you do something similar, you refactor."
+        },
+        {
+          "key": "b",
+          "text": "Refactor now: pull the shared payout logic into one place instead of copying it again",
+          "explanation": "Correct. The rule of three says refactor at the third time."
+        },
+        {
+          "key": "c",
+          "text": "Throw the code away and redo it, since she should have refactored at the second copy",
+          "explanation": "Wrong. The rule allows duplicating once before refactoring."
+        },
+        {
+          "key": "d",
+          "text": "Wait for the next code review, since the rule says refactoring happens only during reviews",
+          "explanation": "Wrong. Code review is only one of several times to refactor."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"The first time you do something, you just do it. The second time ... you wince at the duplication, but you do the duplicate thing anyway. The third time you do something similar, you refactor.\" Code review is one of several times to refactor, along with adding features and fixing bugs.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about refactoring.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Refactoring keeps the external behaviour, such as the functional requirements, while improving the internal structure",
+          "explanation": "False. This is correct: refactoring keeps external behaviour."
+        },
+        {
+          "key": "b",
+          "text": "A major design change, such as replacing the whole architecture, can be done through a long series of refactorings",
+          "explanation": "True. This is incorrect: major design changes cannot be done via refactoring."
+        },
+        {
+          "key": "c",
+          "text": "Good tests are essential in refactoring, to verify that the external behaviour has not changed",
+          "explanation": "False. This is correct: tests verify behaviour is unchanged."
+        },
+        {
+          "key": "d",
+          "text": "While wearing the refactoring hat, you add new tests for the feature you are about to build",
+          "explanation": "True. This is incorrect: refactoring does not add new tests."
+        },
+        {
+          "key": "e",
+          "text": "When fixing a bug in code you cannot follow, you can refactor it first, to understand it",
+          "explanation": "False. This is correct: you can refactor to understand code before fixing a bug."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "\"Major design changes cannot be done via refactoring. Throw away and redo!\" In the two hats, refactoring \"does not add new tests, but may change some\"; adding new tests belongs to the adding-function hat. Swap often, but wear only one hat at a time.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A vineyard's harvest app has this class:\n\n```java\npublic class HarvestSettings {\n    public static int maxPickersPerRow = 6;\n\n    private int countTotalCrates;\n    private int rowsPickedCount;\n\n    public Optional<Double> findYield(String row) { ... }\n    public Double estimateYield(String row) { ... }\n}\n```\n\nWhich code smells from the lecture does it show?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A global variable: `maxPickersPerRow` can be read or changed by any part of the program",
+          "explanation": "True. A mutable public static field is a global variable."
+        },
+        {
+          "key": "b",
+          "text": "Feature envy: the methods use more data from another class than from their own",
+          "explanation": "False. The methods do not use another class's data."
+        },
+        {
+          "key": "c",
+          "text": "Inconsistent naming: the two counter fields follow different naming patterns",
+          "explanation": "True. `countTotalCrates` and `rowsPickedCount` follow different patterns."
+        },
+        {
+          "key": "d",
+          "text": "Refused bequest: the class inherits methods that it does not support",
+          "explanation": "False. There is no inheritance."
+        },
+        {
+          "key": "e",
+          "text": "Inconsistent method signatures: one method returns `Optional<Double>`, the other a plain `Double`",
+          "explanation": "True. The two methods return values in different styles."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The lecture's fixes: make the global a constant (`public static final int MAX_PICKERS_PER_ROW`), rename the fields to one pattern (e.g. `totalCrateCount`, `pickedRowCount`), and give both methods the same return style (`Optional<Double>`). There is no inheritance and no use of another class's data.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A developer at an escape-room booking start-up works alone with an AI coding assistant. Which statements match the lecture's \"AI as a Pairing Partner\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Solo + AI gives the team the same shared ownership and knowledge spread as human pairing",
+          "explanation": "False. Human pairing still gives shared ownership and knowledge spread."
+        },
+        {
+          "key": "b",
+          "text": "When the AI drives and she navigates, the work is fast, but she must review every line",
+          "explanation": "True. When the AI drives, review every line."
+        },
+        {
+          "key": "c",
+          "text": "For the critical refund module that the whole team will maintain, solo + AI is the better choice, since it removes the typing bottleneck",
+          "explanation": "False. The AI lacks project and team context."
+        },
+        {
+          "key": "d",
+          "text": "When the AI navigates, it can suggest approaches and spot bugs, but it lacks her project and team context",
+          "explanation": "True. Human pairing wins for critical, shared-ownership work."
+        },
+        {
+          "key": "e",
+          "text": "Solo + AI works well for exploration, such as trying out an unfamiliar library",
+          "explanation": "True. Solo + AI is great for exploration."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "AI can play navigator or driver but is not a substitute for a human pair. Human pairing still gives shared team ownership and knowledge spread, accountability, and onboarding. \"Solo + AI is great for exploration; human pairing still wins for critical, complex, or shared-ownership work.\" AI removes the typing bottleneck, not the need for a second human mind.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "A cake shop's app has these methods:\n\n```java\ndouble priceCupcakeBox(double baseCost) {\n    double gst = 0.09;\n    double withTax = baseCost + baseCost * gst;\n    return withTax + 2.00;\n}\n\ndouble priceWeddingCake(double baseCost, int tiers) {\n    double gst = 0.09;\n    double withTax = baseCost + baseCost * gst;\n    return withTax * tiers + 15.00;\n}\n```\n\nWhich main smell and refactoring does the lecture point to?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Duplicated code: extract the shared tax calculation into its own method (DRY)",
+          "explanation": "Correct. The same lines appear twice; extract them (DRY)."
+        },
+        {
+          "key": "b",
+          "text": "Feature envy: move both methods into the class whose data they use most",
+          "explanation": "Wrong. The methods use only their own parameters."
+        },
+        {
+          "key": "c",
+          "text": "Refused bequest: make `priceWeddingCake` a method of a subclass of the cupcake class",
+          "explanation": "Wrong. There is no inheritance."
+        },
+        {
+          "key": "d",
+          "text": "Fat interface: split the two methods into two smaller interfaces",
+          "explanation": "Wrong. There is no interface."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Like the lecture's cylinder and hemisphere volume methods, the same lines appear in two places, so a fix or a new rate must be edited twice. The refactoring is to extract the duplicated code into another method: Don't Repeat Yourself. The methods use only their own parameters, there is no inheritance and no interface.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Asha and Ben ping-pong pair on a story for an origami class's sign-up price. Their session goes:\n\n1. Asha writes a failing test, `price_ShouldBe20_WhenOneAdult`.\n2. Ben writes the full pricing module for adults, children, seniors and group discounts, then runs the test. It passes.\n3. They skip refactoring, because the test is green.\n4. Ben writes the next failing test.\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Step 1 is a proper \"ping\": one partner writes a failing test",
+          "explanation": "True. Ping: one partner writes a failing test."
+        },
+        {
+          "key": "b",
+          "text": "In step 2, Ben should have written only the minimum code needed to pass Asha's test",
+          "explanation": "True. Pong: only the minimum code to pass."
+        },
+        {
+          "key": "c",
+          "text": "Skipping step 3 is fine, because ping-pong pairing follows a red-green cycle with no refactor step",
+          "explanation": "False. The cycle is Red-Green-Refactor; they refactor together."
+        },
+        {
+          "key": "d",
+          "text": "Step 4 follows the lecture, where the partner who wrote the code always writes the next test",
+          "explanation": "False. After refactoring together, A continues with the next ping."
+        },
+        {
+          "key": "e",
+          "text": "Ping-pong pairing suits vague, open-ended tasks best, because it has little to do with TDD",
+          "explanation": "False. Ping-pong has a strong TDD element and suits a clearly defined task."
+        }
+      ],
+      "answer": [
+        "a",
+        "b"
+      ],
+      "explanation": "Ping: A writes a failing test. Pong: B writes code to pass it, and in the Roman numeral example only the minimum code. They refactor together, then A continues with the next ping. The cycle is Red-Green-Refactor. Ping-pong has a strong element of TDD and applies to a clearly defined task.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    }
+  ]
+}
