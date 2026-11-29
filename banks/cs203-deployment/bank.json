@@ -511,40 +511,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0015",
-      "type": "single",
-      "stem": "In a Dockerfile, which instruction sets the base image that the build starts from?",
-      "options": [
-        {
-          "key": "a",
-          "text": "RUN",
-          "explanation": "Wrong. `RUN` executes a build command."
-        },
-        {
-          "key": "b",
-          "text": "FROM",
-          "explanation": "Correct. `FROM` picks the base image, as in `FROM eclipse-temurin:21-jdk`."
-        },
-        {
-          "key": "c",
-          "text": "COPY",
-          "explanation": "Wrong. `COPY` copies files in."
-        },
-        {
-          "key": "d",
-          "text": "ENTRYPOINT",
-          "explanation": "Wrong. `ENTRYPOINT` sets the command run when a container starts."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "`FROM eclipse-temurin:21-jdk` picks the base image. The per-instruction meanings of `RUN`, `COPY` and `ENTRYPOINT` are an own answer, not confirmed by the slides.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0016",
       "type": "multi",
       "stem": "Which statements about the Docker workflow are correct?",
@@ -760,40 +726,6 @@
         "c"
       ],
       "explanation": "Two stages separate build from runtime; 3 or more stages add further separations such as a test stage.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0022",
-      "type": "single",
-      "stem": "The build stage runs `./mvnw clean package -DskipTests`. Why does it skip tests, according to the slide?",
-      "options": [
-        {
-          "key": "a",
-          "text": "For speed of the image build",
-          "explanation": "Correct. The slide says it builds the app \"skipping tests for speed\"."
-        },
-        {
-          "key": "b",
-          "text": "Tests cannot run inside a container",
-          "explanation": "Wrong. Tests can run in a container; the sample workflow runs them in a separate \"Build and test\" step."
-        },
-        {
-          "key": "c",
-          "text": "Because Maven is not available in the JDK image",
-          "explanation": "Wrong. The build stage runs `./mvnw`, the Maven wrapper, so Maven is available."
-        },
-        {
-          "key": "d",
-          "text": "Because tests would be copied into the runtime image",
-          "explanation": "Wrong. Only the JAR is copied into the runtime image, so tests would not be copied there."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "The slide says it builds the app \"skipping tests for speed\". In the sample CI/CD workflow, tests run in a separate \"Build and test\" step.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -1244,41 +1176,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0035",
-      "type": "multi",
-      "stem": "Which statements about the sample compose file are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The database password is hard-coded in the compose file",
-          "explanation": "False. The `${...}` placeholders keep secrets out of the file."
-        },
-        {
-          "key": "b",
-          "text": "Both services join `app-network`, so they can communicate",
-          "explanation": "True. Containers on the same network can communicate."
-        },
-        {
-          "key": "c",
-          "text": "The `spring-app` service is built from the PostgreSQL image",
-          "explanation": "False. `spring-app` uses the `spring-app:latest` image; `postgres` uses `postgres:16-alpine`."
-        },
-        {
-          "key": "d",
-          "text": "Credentials such as `${POSTGRES_PASSWORD}` are read from environment variables",
-          "explanation": "True. The `${...}` placeholders read the values from environment variables."
-        }
-      ],
-      "answer": [
-        "b",
-        "d"
-      ],
-      "explanation": "The sample file joins both services to `app-network` and reads credentials from environment variables.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0036",
       "type": "single",
       "stem": "In the sample compose file, which line checks whether PostgreSQL is ready to accept connections?",
@@ -1457,40 +1354,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0041",
-      "type": "single",
-      "stem": "Which environment contains real customer data with strict security and access controls?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Production",
-          "explanation": "Correct. Production is the live environment for end users, with real customer data."
-        },
-        {
-          "key": "b",
-          "text": "Staging",
-          "explanation": "Wrong. Staging is pre-production for internal users."
-        },
-        {
-          "key": "c",
-          "text": "Testing",
-          "explanation": "Wrong. Testing uses test data and mock services."
-        },
-        {
-          "key": "d",
-          "text": "Local development",
-          "explanation": "Wrong. Local development is part of testing, with test data."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Production is the live environment for end users.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0042",
       "type": "single",
       "stem": "Which definition matches continuous integration?",
@@ -1602,74 +1465,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0045",
-      "type": "single",
-      "stem": "In a team's pipeline, every commit is built and tested, then deployed automatically to staging. The product owner clicks \"Approve\" to release to production. Which practice is this?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Continuous integration only",
-          "explanation": "Wrong. The pipeline also deploys to staging, which goes beyond CI."
-        },
-        {
-          "key": "b",
-          "text": "Continuous deployment",
-          "explanation": "Wrong. Continuous deployment has no manual approval step."
-        },
-        {
-          "key": "c",
-          "text": "Manual deployment with no CI",
-          "explanation": "Wrong. Every commit is built and tested, so CI is in place."
-        },
-        {
-          "key": "d",
-          "text": "Continuous delivery",
-          "explanation": "Correct. Automatic deploy to staging plus a manual production release is continuous delivery."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "Automatic deploy to staging plus a manual production release is continuous delivery.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0046",
-      "type": "single",
-      "stem": "In another team's pipeline, every commit that passes all automated tests goes to production with no human step. Which practice is this?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Continuous deployment",
-          "explanation": "Correct. No human intervention; only failed tests stop a deployment."
-        },
-        {
-          "key": "b",
-          "text": "Continuous delivery",
-          "explanation": "Wrong. Continuous delivery keeps a manual step for production."
-        },
-        {
-          "key": "c",
-          "text": "Continuous integration only",
-          "explanation": "Wrong. CI alone does not deploy to production."
-        },
-        {
-          "key": "d",
-          "text": "Release planning",
-          "explanation": "Wrong. Release planning is not an automation practice."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "No human intervention; only failed tests stop a deployment.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0047",
       "type": "multi",
       "stem": "Which statements about Static Application Security Testing (SAST) are correct?",
@@ -1741,47 +1536,6 @@
         "c"
       ],
       "explanation": "DAST uses inputs and outputs of the running software.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0049",
-      "type": "multi",
-      "stem": "Which of the following tools are listed in the lecture as SAST tools?",
-      "options": [
-        {
-          "key": "a",
-          "text": "ZAP",
-          "explanation": "False. ZAP is in the list for the dynamic/later-stage practices."
-        },
-        {
-          "key": "b",
-          "text": "SpotBugs",
-          "explanation": "True. SpotBugs is listed as a SAST tool."
-        },
-        {
-          "key": "c",
-          "text": "Burp Suite",
-          "explanation": "False. Burp Suite is in the list for the dynamic/later-stage practices."
-        },
-        {
-          "key": "d",
-          "text": "PMD",
-          "explanation": "True. PMD is listed as a SAST tool."
-        },
-        {
-          "key": "e",
-          "text": "Snyk Code",
-          "explanation": "True. Snyk Code is listed as a SAST tool."
-        }
-      ],
-      "answer": [
-        "b",
-        "d",
-        "e"
-      ],
-      "explanation": "SpotBugs, PMD and Snyk Code are the SAST tools on the slide.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -1925,150 +1679,6 @@
         "e"
       ],
       "explanation": "The question asks for the incorrect statements. (b) and (d) are correct statements.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0054",
-      "type": "single",
-      "stem": "In the lecture's sample GitHub Actions workflow, what triggers the pipeline?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A push to the `main` branch",
-          "explanation": "Correct. `on: push: branches: [ main ]`."
-        },
-        {
-          "key": "b",
-          "text": "A pull request opened against any branch",
-          "explanation": "Wrong. The trigger is a push to `main`, not a pull request."
-        },
-        {
-          "key": "c",
-          "text": "A daily schedule at midnight",
-          "explanation": "Wrong. The workflow has no schedule trigger."
-        },
-        {
-          "key": "d",
-          "text": "A manual click in the Azure portal",
-          "explanation": "Wrong. The workflow deploys to Azure; it is not started from the Azure portal."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "`on: push: branches: [ main ]`.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0055",
-      "type": "single",
-      "stem": "Which is the correct order of steps in the sample CI/CD workflow?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Build and test, checkout, Snyk scan, deploy to Azure, push image",
-          "explanation": "Wrong. Code must be checked out before it can be built."
-        },
-        {
-          "key": "b",
-          "text": "Checkout, push image, build and test, Snyk scan, deploy to Azure",
-          "explanation": "Wrong. The image is pushed only after build and test."
-        },
-        {
-          "key": "c",
-          "text": "Checkout, Snyk scan, set up JDK 21, build and test, log in to Docker Hub, build and push image, log in to Azure, deploy",
-          "explanation": "Correct. Code is checked out and scanned first; the image is built and pushed before Azure deploys it."
-        },
-        {
-          "key": "d",
-          "text": "Log in to Azure, deploy, checkout, build and test, push image",
-          "explanation": "Wrong. Deploying cannot come before the code is built and the image pushed."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Code is checked out and scanned first; the image is built and pushed before Azure deploys it.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0056",
-      "type": "multi",
-      "stem": "In the sample CI/CD workflow, which values are read from secrets stored in GitHub?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`SNYK_TOKEN`",
-          "explanation": "True. `SNYK_TOKEN` uses the `${{ secrets.NAME }}` syntax."
-        },
-        {
-          "key": "b",
-          "text": "`java-version: '21'`",
-          "explanation": "False. The Java version is plain config."
-        },
-        {
-          "key": "c",
-          "text": "`DOCKER_USERNAME` and `DOCKER_PASSWORD`",
-          "explanation": "True. `DOCKER_USERNAME` and `DOCKER_PASSWORD` use the `${{ secrets.NAME }}` syntax."
-        },
-        {
-          "key": "d",
-          "text": "`branches: [ main ]`",
-          "explanation": "False. The branch is plain config."
-        },
-        {
-          "key": "e",
-          "text": "`AZURE_CREDENTIALS`",
-          "explanation": "True. `AZURE_CREDENTIALS` uses the `${{ secrets.NAME }}` syntax."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "They use the `${{ secrets.NAME }}` syntax. The Java version and branch are plain config.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0057",
-      "type": "multi",
-      "stem": "Which statements about the sample CI/CD workflow are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It builds and pushes the Docker image to Docker Hub with the `latest` tag",
-          "explanation": "True. The workflow builds the image and pushes it with the `latest` tag."
-        },
-        {
-          "key": "b",
-          "text": "It deploys the Docker image to Azure Container Apps",
-          "explanation": "True. The final step deploys the image to Azure Container Apps."
-        },
-        {
-          "key": "c",
-          "text": "It deploys a JAR file directly to a Tomcat server",
-          "explanation": "False. The image is deployed, not a JAR."
-        },
-        {
-          "key": "d",
-          "text": "It skips the build-and-test step to save time",
-          "explanation": "False. The \"Build and test\" step runs `./mvnw clean test package`."
-        }
-      ],
-      "answer": [
-        "a",
-        "b"
-      ],
-      "explanation": "The workflow pushes the image to Docker Hub and deploys that image to Azure Container Apps.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -2219,40 +1829,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0062",
-      "type": "single",
-      "stem": "A developer pastes the workflow file, including the real `AZURE_CREDENTIALS` value, into an AI chat to debug a failing deploy. Which guardrail does this break?",
-      "options": [
-        {
-          "key": "a",
-          "text": "AI PR reviews are a first pass, not a sign-off",
-          "explanation": "Wrong. No AI PR review is involved here."
-        },
-        {
-          "key": "b",
-          "text": "Keep secrets out of prompts",
-          "explanation": "Correct. Secrets belong in the secret store, not in AI prompts."
-        },
-        {
-          "key": "c",
-          "text": "Never auto-merge to production without a human gate",
-          "explanation": "Wrong. Nothing is merged here."
-        },
-        {
-          "key": "d",
-          "text": "Environment parity",
-          "explanation": "Wrong. Environment parity is about similar environments, not secrets."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "Secrets belong in the secret store, not in AI prompts.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0063",
       "type": "single",
       "stem": "A team configures an AI bot to auto-merge its own pull requests into `main`, which deploys straight to production if the build succeeds, with no human approval. What is the main problem according to the lecture?",
@@ -2317,81 +1893,6 @@
         "c"
       ],
       "explanation": "The question asks for the incorrect statements. (b) and (d) are correct statements.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0065",
-      "type": "single",
-      "stem": "Before a VM or container can run, what must be built first?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A WAR file",
-          "explanation": "Wrong. A WAR is a Java archive, not what a VM or container runs from."
-        },
-        {
-          "key": "b",
-          "text": "A compose file",
-          "explanation": "Wrong. A compose file describes services that run from images."
-        },
-        {
-          "key": "c",
-          "text": "A registry",
-          "explanation": "Wrong. A registry stores images; it is not built per VM or container."
-        },
-        {
-          "key": "d",
-          "text": "Its image",
-          "explanation": "Correct. VMs and containers run from their images."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "\"To run VMs/containers, we need to build their images first.\"",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0066",
-      "type": "multi",
-      "stem": "Which statements about the lecture's single-stage Dockerfile are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The same image is used both to build the app and to run it",
-          "explanation": "True. One `eclipse-temurin:21-jdk` image both builds and runs the app."
-        },
-        {
-          "key": "b",
-          "text": "`COPY . .` copies the project's source code into the image before `RUN ./mvnw clean package` builds it",
-          "explanation": "True. The source code is copied in before the build command."
-        },
-        {
-          "key": "c",
-          "text": "Only the built JAR ends up in the final image; Maven and the source files are left behind",
-          "explanation": "False. Leaving Maven and the source behind is what the multi-stage build adds."
-        },
-        {
-          "key": "d",
-          "text": "The final image is based on a lighter JRE-only image, which keeps it small",
-          "explanation": "False. Using a JRE-only runtime image is what the multi-stage build adds."
-        },
-        {
-          "key": "e",
-          "text": "`ENTRYPOINT` can run `target/app.jar`, because the build output stays in the same image",
-          "explanation": "True. The build output stays in the image, so `target/app.jar` is still there when the container starts."
-        }
-      ],
-      "answer": [
-        "a",
-        "b",
-        "e"
-      ],
-      "explanation": "A single-stage build keeps all build tools, compilers and dependencies in the final image. Leaving Maven and the source behind, and using a JRE-only runtime image, are what the multi-stage build adds.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
