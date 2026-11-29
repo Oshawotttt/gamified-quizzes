@@ -3648,40 +3648,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0102",
-      "type": "single",
-      "stem": "In a Dockerfile, which instruction sets the base image that the build starts from?",
-      "options": [
-        {
-          "key": "a",
-          "text": "RUN",
-          "explanation": "Wrong. `RUN` executes a build command."
-        },
-        {
-          "key": "b",
-          "text": "FROM",
-          "explanation": "Correct. `FROM` picks the base image, as in `FROM eclipse-temurin:21-jdk`."
-        },
-        {
-          "key": "c",
-          "text": "COPY",
-          "explanation": "Wrong. `COPY` copies files in."
-        },
-        {
-          "key": "d",
-          "text": "ENTRYPOINT",
-          "explanation": "Wrong. `ENTRYPOINT` sets the command run when a container starts."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "`FROM eclipse-temurin:21-jdk` picks the base image. The per-instruction meanings of `RUN`, `COPY` and `ENTRYPOINT` are an own answer, not confirmed by the slides.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0103",
       "type": "multi",
       "stem": "Which statements about the Docker workflow are correct?",
@@ -3897,40 +3863,6 @@
         "c"
       ],
       "explanation": "Two stages separate build from runtime; 3 or more stages add further separations such as a test stage.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0109",
-      "type": "single",
-      "stem": "The build stage runs `./mvnw clean package -DskipTests`. Why does it skip tests, according to the slide?",
-      "options": [
-        {
-          "key": "a",
-          "text": "For speed of the image build",
-          "explanation": "Correct. The slide says it builds the app \"skipping tests for speed\"."
-        },
-        {
-          "key": "b",
-          "text": "Tests cannot run inside a container",
-          "explanation": "Wrong. Tests can run in a container; the sample workflow runs them in a separate \"Build and test\" step."
-        },
-        {
-          "key": "c",
-          "text": "Because Maven is not available in the JDK image",
-          "explanation": "Wrong. The build stage runs `./mvnw`, the Maven wrapper, so Maven is available."
-        },
-        {
-          "key": "d",
-          "text": "Because tests would be copied into the runtime image",
-          "explanation": "Wrong. Only the JAR is copied into the runtime image, so tests would not be copied there."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "The slide says it builds the app \"skipping tests for speed\". In the sample CI/CD workflow, tests run in a separate \"Build and test\" step.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -4381,41 +4313,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0122",
-      "type": "multi",
-      "stem": "Which statements about the sample compose file are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The database password is hard-coded in the compose file",
-          "explanation": "False. The `${...}` placeholders keep secrets out of the file."
-        },
-        {
-          "key": "b",
-          "text": "Both services join `app-network`, so they can communicate",
-          "explanation": "True. Containers on the same network can communicate."
-        },
-        {
-          "key": "c",
-          "text": "The `spring-app` service is built from the PostgreSQL image",
-          "explanation": "False. `spring-app` uses the `spring-app:latest` image; `postgres` uses `postgres:16-alpine`."
-        },
-        {
-          "key": "d",
-          "text": "Credentials such as `${POSTGRES_PASSWORD}` are read from environment variables",
-          "explanation": "True. The `${...}` placeholders read the values from environment variables."
-        }
-      ],
-      "answer": [
-        "b",
-        "d"
-      ],
-      "explanation": "The sample file joins both services to `app-network` and reads credentials from environment variables.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0123",
       "type": "single",
       "stem": "In the sample compose file, which line checks whether PostgreSQL is ready to accept connections?",
@@ -4594,40 +4491,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0128",
-      "type": "single",
-      "stem": "Which environment contains real customer data with strict security and access controls?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Production",
-          "explanation": "Correct. Production is the live environment for end users, with real customer data."
-        },
-        {
-          "key": "b",
-          "text": "Staging",
-          "explanation": "Wrong. Staging is pre-production for internal users."
-        },
-        {
-          "key": "c",
-          "text": "Testing",
-          "explanation": "Wrong. Testing uses test data and mock services."
-        },
-        {
-          "key": "d",
-          "text": "Local development",
-          "explanation": "Wrong. Local development is part of testing, with test data."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Production is the live environment for end users.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0129",
       "type": "single",
       "stem": "Which definition matches continuous integration?",
@@ -4739,74 +4602,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0132",
-      "type": "single",
-      "stem": "In a team's pipeline, every commit is built and tested, then deployed automatically to staging. The product owner clicks \"Approve\" to release to production. Which practice is this?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Continuous integration only",
-          "explanation": "Wrong. The pipeline also deploys to staging, which goes beyond CI."
-        },
-        {
-          "key": "b",
-          "text": "Continuous deployment",
-          "explanation": "Wrong. Continuous deployment has no manual approval step."
-        },
-        {
-          "key": "c",
-          "text": "Manual deployment with no CI",
-          "explanation": "Wrong. Every commit is built and tested, so CI is in place."
-        },
-        {
-          "key": "d",
-          "text": "Continuous delivery",
-          "explanation": "Correct. Automatic deploy to staging plus a manual production release is continuous delivery."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "Automatic deploy to staging plus a manual production release is continuous delivery.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0133",
-      "type": "single",
-      "stem": "In another team's pipeline, every commit that passes all automated tests goes to production with no human step. Which practice is this?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Continuous deployment",
-          "explanation": "Correct. No human intervention; only failed tests stop a deployment."
-        },
-        {
-          "key": "b",
-          "text": "Continuous delivery",
-          "explanation": "Wrong. Continuous delivery keeps a manual step for production."
-        },
-        {
-          "key": "c",
-          "text": "Continuous integration only",
-          "explanation": "Wrong. CI alone does not deploy to production."
-        },
-        {
-          "key": "d",
-          "text": "Release planning",
-          "explanation": "Wrong. Release planning is not an automation practice."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "No human intervention; only failed tests stop a deployment.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0134",
       "type": "multi",
       "stem": "Which statements about Static Application Security Testing (SAST) are correct?",
@@ -4878,47 +4673,6 @@
         "c"
       ],
       "explanation": "DAST uses inputs and outputs of the running software.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0136",
-      "type": "multi",
-      "stem": "Which of the following tools are listed in the lecture as SAST tools?",
-      "options": [
-        {
-          "key": "a",
-          "text": "ZAP",
-          "explanation": "False. ZAP is in the list for the dynamic/later-stage practices."
-        },
-        {
-          "key": "b",
-          "text": "SpotBugs",
-          "explanation": "True. SpotBugs is listed as a SAST tool."
-        },
-        {
-          "key": "c",
-          "text": "Burp Suite",
-          "explanation": "False. Burp Suite is in the list for the dynamic/later-stage practices."
-        },
-        {
-          "key": "d",
-          "text": "PMD",
-          "explanation": "True. PMD is listed as a SAST tool."
-        },
-        {
-          "key": "e",
-          "text": "Snyk Code",
-          "explanation": "True. Snyk Code is listed as a SAST tool."
-        }
-      ],
-      "answer": [
-        "b",
-        "d",
-        "e"
-      ],
-      "explanation": "SpotBugs, PMD and Snyk Code are the SAST tools on the slide.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -5062,150 +4816,6 @@
         "e"
       ],
       "explanation": "The question asks for the incorrect statements. (b) and (d) are correct statements.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0141",
-      "type": "single",
-      "stem": "In the lecture's sample GitHub Actions workflow, what triggers the pipeline?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A push to the `main` branch",
-          "explanation": "Correct. `on: push: branches: [ main ]`."
-        },
-        {
-          "key": "b",
-          "text": "A pull request opened against any branch",
-          "explanation": "Wrong. The trigger is a push to `main`, not a pull request."
-        },
-        {
-          "key": "c",
-          "text": "A daily schedule at midnight",
-          "explanation": "Wrong. The workflow has no schedule trigger."
-        },
-        {
-          "key": "d",
-          "text": "A manual click in the Azure portal",
-          "explanation": "Wrong. The workflow deploys to Azure; it is not started from the Azure portal."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "`on: push: branches: [ main ]`.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0142",
-      "type": "single",
-      "stem": "Which is the correct order of steps in the sample CI/CD workflow?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Build and test, checkout, Snyk scan, deploy to Azure, push image",
-          "explanation": "Wrong. Code must be checked out before it can be built."
-        },
-        {
-          "key": "b",
-          "text": "Checkout, push image, build and test, Snyk scan, deploy to Azure",
-          "explanation": "Wrong. The image is pushed only after build and test."
-        },
-        {
-          "key": "c",
-          "text": "Checkout, Snyk scan, set up JDK 21, build and test, log in to Docker Hub, build and push image, log in to Azure, deploy",
-          "explanation": "Correct. Code is checked out and scanned first; the image is built and pushed before Azure deploys it."
-        },
-        {
-          "key": "d",
-          "text": "Log in to Azure, deploy, checkout, build and test, push image",
-          "explanation": "Wrong. Deploying cannot come before the code is built and the image pushed."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Code is checked out and scanned first; the image is built and pushed before Azure deploys it.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0143",
-      "type": "multi",
-      "stem": "In the sample CI/CD workflow, which values are read from secrets stored in GitHub?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`SNYK_TOKEN`",
-          "explanation": "True. `SNYK_TOKEN` uses the `${{ secrets.NAME }}` syntax."
-        },
-        {
-          "key": "b",
-          "text": "`java-version: '21'`",
-          "explanation": "False. The Java version is plain config."
-        },
-        {
-          "key": "c",
-          "text": "`DOCKER_USERNAME` and `DOCKER_PASSWORD`",
-          "explanation": "True. `DOCKER_USERNAME` and `DOCKER_PASSWORD` use the `${{ secrets.NAME }}` syntax."
-        },
-        {
-          "key": "d",
-          "text": "`branches: [ main ]`",
-          "explanation": "False. The branch is plain config."
-        },
-        {
-          "key": "e",
-          "text": "`AZURE_CREDENTIALS`",
-          "explanation": "True. `AZURE_CREDENTIALS` uses the `${{ secrets.NAME }}` syntax."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "They use the `${{ secrets.NAME }}` syntax. The Java version and branch are plain config.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0144",
-      "type": "multi",
-      "stem": "Which statements about the sample CI/CD workflow are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It builds and pushes the Docker image to Docker Hub with the `latest` tag",
-          "explanation": "True. The workflow builds the image and pushes it with the `latest` tag."
-        },
-        {
-          "key": "b",
-          "text": "It deploys the Docker image to Azure Container Apps",
-          "explanation": "True. The final step deploys the image to Azure Container Apps."
-        },
-        {
-          "key": "c",
-          "text": "It deploys a JAR file directly to a Tomcat server",
-          "explanation": "False. The image is deployed, not a JAR."
-        },
-        {
-          "key": "d",
-          "text": "It skips the build-and-test step to save time",
-          "explanation": "False. The \"Build and test\" step runs `./mvnw clean test package`."
-        }
-      ],
-      "answer": [
-        "a",
-        "b"
-      ],
-      "explanation": "The workflow pushes the image to Docker Hub and deploys that image to Azure Container Apps.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -5356,40 +4966,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0149",
-      "type": "single",
-      "stem": "A developer pastes the workflow file, including the real `AZURE_CREDENTIALS` value, into an AI chat to debug a failing deploy. Which guardrail does this break?",
-      "options": [
-        {
-          "key": "a",
-          "text": "AI PR reviews are a first pass, not a sign-off",
-          "explanation": "Wrong. No AI PR review is involved here."
-        },
-        {
-          "key": "b",
-          "text": "Keep secrets out of prompts",
-          "explanation": "Correct. Secrets belong in the secret store, not in AI prompts."
-        },
-        {
-          "key": "c",
-          "text": "Never auto-merge to production without a human gate",
-          "explanation": "Wrong. Nothing is merged here."
-        },
-        {
-          "key": "d",
-          "text": "Environment parity",
-          "explanation": "Wrong. Environment parity is about similar environments, not secrets."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "Secrets belong in the secret store, not in AI prompts.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0150",
       "type": "single",
       "stem": "A team configures an AI bot to auto-merge its own pull requests into `main`, which deploys straight to production if the build succeeds, with no human approval. What is the main problem according to the lecture?",
@@ -5454,81 +5030,6 @@
         "c"
       ],
       "explanation": "The question asks for the incorrect statements. (b) and (d) are correct statements.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0152",
-      "type": "single",
-      "stem": "Before a VM or container can run, what must be built first?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A WAR file",
-          "explanation": "Wrong. A WAR is a Java archive, not what a VM or container runs from."
-        },
-        {
-          "key": "b",
-          "text": "A compose file",
-          "explanation": "Wrong. A compose file describes services that run from images."
-        },
-        {
-          "key": "c",
-          "text": "A registry",
-          "explanation": "Wrong. A registry stores images; it is not built per VM or container."
-        },
-        {
-          "key": "d",
-          "text": "Its image",
-          "explanation": "Correct. VMs and containers run from their images."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "\"To run VMs/containers, we need to build their images first.\"",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "Ch12 Automation and Deployment Practice",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0153",
-      "type": "multi",
-      "stem": "Which statements about the lecture's single-stage Dockerfile are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The same image is used both to build the app and to run it",
-          "explanation": "True. One `eclipse-temurin:21-jdk` image both builds and runs the app."
-        },
-        {
-          "key": "b",
-          "text": "`COPY . .` copies the project's source code into the image before `RUN ./mvnw clean package` builds it",
-          "explanation": "True. The source code is copied in before the build command."
-        },
-        {
-          "key": "c",
-          "text": "Only the built JAR ends up in the final image; Maven and the source files are left behind",
-          "explanation": "False. Leaving Maven and the source behind is what the multi-stage build adds."
-        },
-        {
-          "key": "d",
-          "text": "The final image is based on a lighter JRE-only image, which keeps it small",
-          "explanation": "False. Using a JRE-only runtime image is what the multi-stage build adds."
-        },
-        {
-          "key": "e",
-          "text": "`ENTRYPOINT` can run `target/app.jar`, because the build output stays in the same image",
-          "explanation": "True. The build output stays in the image, so `target/app.jar` is still there when the container starts."
-        }
-      ],
-      "answer": [
-        "a",
-        "b",
-        "e"
-      ],
-      "explanation": "A single-stage build keeps all build tools, compilers and dependencies in the final image. Leaving Maven and the source behind, and using a JRE-only runtime image, are what the multi-stage build adds.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "Ch12 Automation and Deployment Practice",
       "addedAt": "2026-11-29"
@@ -6704,47 +6205,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0185",
-      "type": "multi",
-      "stem": "A developer \"fixes\" this member lookup in a gym portal:\n\n```java\nString query = \"SELECT * FROM members WHERE handle = '\" + handle + \"'\";\nif (handle.contains(\";\") || handle.toUpperCase().contains(\"DROP\")) {\n    throw new IllegalArgumentException(\"Bad input\");\n}\nResultSet rs = conn.createStatement().executeQuery(query);\n```\n\nWhich statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Using a `PreparedStatement` with `handle = ?` and `setString(1, handle)` keeps the user input away from the SQL command",
-          "explanation": "True. A parameterized query is fixed and already parsed, whatever the input."
-        },
-        {
-          "key": "b",
-          "text": "The `contains` checks turn the query into a fixed statement that is already parsed, so the input can no longer change it",
-          "explanation": "False. The query still mixes code and data; input such as `x' OR '1'='1` passes the checks and alters it."
-        },
-        {
-          "key": "c",
-          "text": "The checks are negative validation (blacklisting): they reject input that contains known dangerous values",
-          "explanation": "True. Rejecting known dangerous values is negative validation (blacklisting)."
-        },
-        {
-          "key": "d",
-          "text": "The lecture says SQL injection is hard to prevent, which is why it sits at the top of the OWASP risks",
-          "explanation": "False. The lecture calls SQL injection relatively easy to prevent, yet still OWASP #1."
-        },
-        {
-          "key": "e",
-          "text": "Blacklisting is a weak defence here, because the number of possible bad inputs is extremely large",
-          "explanation": "True. There are too many possible bad inputs to list them all."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "The query still mixes code and data, so an input such as `x' OR '1'='1` passes both checks and alters the query. The fix is a parameterized query (PreparedStatement), which is fixed and already parsed regardless of the input. The lecture calls SQL injection \"relatively easy to prevent\", yet still OWASP #1.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "banana3",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0186",
       "type": "single",
       "stem": "A fleet app defines this interface:\n\n```java\ninterface Vehicle {\n    void drive();\n    void refuel();\n    void chargeBattery();\n}\n\nclass PetrolVan implements Vehicle {\n    public void drive() { ... }\n    public void refuel() { ... }\n    public void chargeBattery() { /* not applicable to a petrol van */ }\n}\n\nclass ElectricScooter implements Vehicle {\n    public void drive() { ... }\n    public void refuel() { throw new UnsupportedOperationException(); }\n    public void chargeBattery() { ... }\n}\n```\n\nWhich smell and refactoring match the lecture?",
@@ -7343,40 +6803,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0202",
-      "type": "single",
-      "stem": "Which statement about refactoring is INCORRECT?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Refactoring makes small changes that keep the external behaviour and improve the internal structure",
-          "explanation": "Wrong. This is the refactoring concept from the lecture."
-        },
-        {
-          "key": "b",
-          "text": "A major design change, such as a new architecture, is best done as a long series of small refactorings",
-          "explanation": "Correct. \"Major design changes cannot be done via refactoring. Throw away and redo!\""
-        },
-        {
-          "key": "c",
-          "text": "Good tests are essential, because they verify that the external behaviour has not changed",
-          "explanation": "Wrong. Tests verify that external behaviour has not changed."
-        },
-        {
-          "key": "d",
-          "text": "While wearing the refactoring hat you add no new features, although you may change some tests",
-          "explanation": "Wrong. This comes from the two hats slide."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "The lecture: \"Major design changes cannot be done via refactoring. Throw away and redo!\" The other three statements come from the refactoring concept and two hats slides.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "banana3",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0203",
       "type": "multi",
       "stem": "A developer uses an AI coding assistant on a payments service. Which actions follow the lecture?",
@@ -7455,47 +6881,6 @@
       "explanation": "Ping-pong has a strong TDD element and applies to a clearly defined task. In expert-novice driver-navigator pairing, the expert should navigate. Rotation reasons include logistics, taking a break and avoiding knowledge silos.",
       "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
       "quiz": "banana3",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0205",
-      "type": "multi",
-      "stem": "Which statements about software development processes are INCORRECT?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Waterfall's main weakness is that its phases are illogical and badly organised",
-          "explanation": "True. This is incorrect: the lecture calls waterfall logical and organised; its weakness is the human side."
-        },
-        {
-          "key": "b",
-          "text": "There is no standard template, checklist or procedure for doing agile",
-          "explanation": "False. This is correct: the lecture says there is no standard template or procedure for agile."
-        },
-        {
-          "key": "c",
-          "text": "Kanban and XP are alternatives to agile, not agile methods themselves",
-          "explanation": "True. This is incorrect: Kanban and XP are agile methods under the agile umbrella."
-        },
-        {
-          "key": "d",
-          "text": "Scrum focuses more on project management, while XP focuses more on software engineering practices",
-          "explanation": "False. This is correct: Scrum is project management, XP is engineering practices."
-        },
-        {
-          "key": "e",
-          "text": "In the State of Agile report, XP on its own is the most widely used agile method",
-          "explanation": "True. This is incorrect: Scrum leads with 66%; XP alone is 1%."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "The lecture lists waterfall's strengths as logical, organised and following a plan; its weakness is the human side. Scrum, XP and Kanban are more prescriptive agile methods under the agile umbrella. In the State of Agile pie chart Scrum leads with 66%; XP alone is 1%.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana4",
       "addedAt": "2026-11-29"
     },
     {
@@ -7684,46 +7069,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0211",
-      "type": "multi",
-      "stem": "Which statements about DevSecOps match the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A separate security team signs off each deliverable once the DevOps team is done",
-          "explanation": "False. An end-of-line sign-off is the \"gateway role\" the lecture says is not in line with DevOps."
-        },
-        {
-          "key": "b",
-          "text": "Everyone in the SDLC is responsible for security",
-          "explanation": "True. Everyone in the SDLC is responsible for security."
-        },
-        {
-          "key": "c",
-          "text": "Static code analysis tools such as PMD and SpotBugs belong to the Release phase",
-          "explanation": "False. PMD and SpotBugs are Code-phase tools."
-        },
-        {
-          "key": "d",
-          "text": "In the Plan phase, the team decides where, how and when security testing will be done",
-          "explanation": "True. Plan decides where, how and when security testing is done."
-        },
-        {
-          "key": "e",
-          "text": "DevSecOps keeps security checks manual, so that a person reviews each one instead of a tool",
-          "explanation": "False. DevSecOps automates core security."
-        }
-      ],
-      "answer": [
-        "b",
-        "d"
-      ],
-      "explanation": "DevSecOps automates core security by embedding it early, and everyone in the SDLC is responsible for it. A security team that only signs off at the end is the \"gateway role\" the lecture says is not in line with DevOps. PMD and SpotBugs are Code-phase tools; Release checks configuration such as API keys and access tokens.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana4",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0212",
       "type": "single",
       "stem": "A museum membership app issues a JWT whose payload is `{\"sub\": \"m-2291\", \"role\": \"MEMBER\", \"exp\": 1767225600}`. A member base64url-decodes the payload, changes the role to `\"CURATOR\"`, re-encodes it, keeps the original header and signature, and sends the new token. What happens?",
@@ -7863,46 +7208,6 @@
       ],
       "explanation": "CI automates build and test in response to code change. CD is a pipeline that builds, tests and deploys apps, services and their infrastructure automatically. The lecture also notes that manual code deployment leads to human errors in production.",
       "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana4",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0216",
-      "type": "multi",
-      "stem": "Which statements about authentication and authorization match the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Once a user is authenticated, the server may assume the user can perform any action",
-          "explanation": "False. Authentication does not say what users may do; the server must check permissions."
-        },
-        {
-          "key": "b",
-          "text": "Attribute-based authorization grants permissions only through fixed roles such as user and admin",
-          "explanation": "False. Attribute-based authorization uses profile properties, not just roles."
-        },
-        {
-          "key": "c",
-          "text": "Authentication answers \"Who are you?\" and is typically done with a username and password check",
-          "explanation": "True. Authentication answers \"Who are you?\"."
-        },
-        {
-          "key": "d",
-          "text": "Broken authorization is #1 on the OWASP Top 10, ranked ahead of injection attacks such as SQL injection",
-          "explanation": "False. SQL injection is #1 and authorization #2."
-        },
-        {
-          "key": "e",
-          "text": "The standard HTTP header named `Authorization` is for transporting credentials, not for deciding permissions",
-          "explanation": "True. The `Authorization` header carries credentials."
-        }
-      ],
-      "answer": [
-        "c",
-        "e"
-      ],
-      "explanation": "Authentication doesn't say what users are allowed to do; the server must check permissions explicitly. Attribute-based authorization uses properties of the user's profile (e.g. position, time on job), not just roles. SQL injection is #1 on OWASP and authorization #2.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
       "quiz": "banana4",
       "addedAt": "2026-11-29"
     },
@@ -9019,40 +8324,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0246",
-      "type": "single",
-      "stem": "The spec says: \"Orders of $50.00 or more get free delivery.\" The code is:\n\n```java\npublic boolean freeDelivery(double total) {\n    return total > 50.00;\n}\n```\n\nWhich single test input reveals the fault?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`25.00`",
-          "explanation": "Wrong. Spec and code both give `false`, so it cannot reveal the fault."
-        },
-        {
-          "key": "b",
-          "text": "`49.99`",
-          "explanation": "Wrong. Spec and code both give `false`, so it cannot reveal the fault."
-        },
-        {
-          "key": "c",
-          "text": "`50.00`",
-          "explanation": "Correct. The spec expects `true` at the boundary, but `>` returns `false`."
-        },
-        {
-          "key": "d",
-          "text": "`120.00`",
-          "explanation": "Wrong. Spec and code both give `true`, so it cannot reveal the fault."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Bugs often occur at boundary values because of off-by-one mistakes such as writing `<` instead of `<=` (here `>` instead of `>=`). At 50.00 the spec expects `true` but the code returns `false`. The other inputs give the same result from both the spec and the code, so they cannot reveal the fault.",
-      "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana6",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0247",
       "type": "multi",
       "stem": "A teammate writes this \"multi-stage\" Dockerfile for a gym membership app:\n\n```dockerfile\nFROM eclipse-temurin:21-jdk AS build\nWORKDIR /src\nCOPY . .\nRUN ./mvnw clean package -DskipTests\n\nFROM eclipse-temurin:21-jdk\nWORKDIR /src\nCOPY --from=build /src /src\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"target/gym.jar\"]\n```\n\nWhich statements are correct?",
@@ -9767,40 +9038,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0266",
-      "type": "single",
-      "stem": "According to the IBM System Science Institute chart in the lecture, a defect found during implementation costs $1,300 to fix. Using the same relative costs, about how much would the same defect cost to fix if it were found only in production?",
-      "options": [
-        {
-          "key": "a",
-          "text": "About $3,000",
-          "explanation": "Wrong. $3,000 is the testing cost (15 units)."
-        },
-        {
-          "key": "b",
-          "text": "About $13,000",
-          "explanation": "Wrong. This is 65 units, not the production cost of 100 units."
-        },
-        {
-          "key": "c",
-          "text": "About $130,000",
-          "explanation": "Wrong. This is 650 units, far more than the chart's 100."
-        },
-        {
-          "key": "d",
-          "text": "About $20,000",
-          "explanation": "Correct. $1,300 / 6.5 = $200 per unit, and 100 x $200 = $20,000."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "The chart gives relative costs: design 1, implementation 6.5, testing 15, production 100. $1,300 / 6.5 = $200 per unit, so production costs about 100 x $200 = $20,000. $3,000 is the testing cost.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "banana7",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0267",
       "type": "multi",
       "stem": "A film database has these entities:\n\n```java\n@Entity\npublic class Film {\n    @Id @GeneratedValue private Integer id;\n    private String title;\n    @ManyToMany\n    @JoinTable(name = \"film_cast\",\n        joinColumns = @JoinColumn(name = \"film_id\"),\n        inverseJoinColumns = @JoinColumn(name = \"actor_id\"))\n    private Set<Actor> cast = new HashSet<>();\n}\n\n@Entity\npublic class Actor {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @ManyToMany(mappedBy = \"cast\")\n    private Set<Film> films = new HashSet<>();\n}\n```\n\nWhich statements are correct?",
@@ -9842,40 +9079,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0268",
-      "type": "single",
-      "stem": "A team practises continuous delivery: every commit is built and tested, deployed to staging automatically, and a release manager deploys to production by hand. The team wants to move to continuous deployment. What has to change?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A second manual approval is added in staging, so two people sign off before each production release",
-          "explanation": "Wrong. Adding approvals is more manual work, not continuous deployment."
-        },
-        {
-          "key": "b",
-          "text": "The manual production step goes, so every change that passes the automated tests reaches production",
-          "explanation": "Correct. With no human intervention, only failed tests stop a change."
-        },
-        {
-          "key": "c",
-          "text": "The automated tests on each commit are dropped, since customer feedback from production replaces them",
-          "explanation": "Wrong. The tests stay, as they become the only gate."
-        },
-        {
-          "key": "d",
-          "text": "Developers deploy from their own machines straight to production, skipping the CI build and staging",
-          "explanation": "Wrong. Changes still go through the CI build."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "Continuous delivery auto-deploys to staging with a manual production deployment. Continuous deployment extends it: no human intervention, and only failed tests stop a change reaching production. The tests stay, as they are now the only gate.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "banana7",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0269",
       "type": "single",
       "stem": "A cinema booking service has this method:\n\n```java\n@Transactional\npublic void reserveSeats(List<Seat> seats) {\n    for (Seat seat : seats) {\n        seatRepository.save(seat);\n    }\n}\n```\n\nA customer reserves four seats. The third `save` breaks a unique constraint, because another customer already holds that seat, and the exception leaves the method. What is in the database afterwards?",
@@ -9905,48 +9108,6 @@
         "d"
       ],
       "explanation": "`@Transactional` runs the method in one transaction. Atomicity: all or nothing, so either all operations succeed or none do. The exception rolls back the first two saves too; durability only applies to committed changes.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "banana7",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0270",
-      "type": "multi",
-      "stem": "An event ticketing app has the repository below. No class in the project implements this interface.\n\n```java\n@Repository\npublic interface TicketRepository extends CrudRepository<Ticket, Long> {\n    List<Ticket> findByEventNameAndPriceBetween(String eventName, double min, double max);\n}\n```\n\nWhich statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Spring Data JPA creates the implementation at runtime from the interface, and it is ready to use when the app starts",
-          "explanation": "True. Spring Data JPA creates the implementation at runtime."
-        },
-        {
-          "key": "b",
-          "text": "`Long` is the type of the `Ticket` entity's ID property",
-          "explanation": "True. `CrudRepository<Type, Id>` takes the ID type."
-        },
-        {
-          "key": "c",
-          "text": "`findByEventNameAndPriceBetween` has its query derived from the method name",
-          "explanation": "True. Query derivation builds the query from the method name."
-        },
-        {
-          "key": "d",
-          "text": "The app fails to start until a `JdbcTicketRepository` class that uses `JdbcTemplate` is written",
-          "explanation": "False. `@Query` covers complex cases and native SQL."
-        },
-        {
-          "key": "e",
-          "text": "A query too complex for the naming convention can be given with `@Query`, which can also run native SQL",
-          "explanation": "True. No JdbcTemplate class is needed."
-        }
-      ],
-      "answer": [
-        "a",
-        "b",
-        "c",
-        "e"
-      ],
-      "explanation": "Spring Data JPA creates repository implementations automatically at runtime from the interface; `CrudRepository<Type, Id>` takes the entity type and its ID type. Query derivation builds the query from the method name, and `@Query` (also native SQL) covers cases the naming convention cannot. No JdbcTemplate class is needed (d).",
       "source": "from course: indexed-mds/quiz2/05-Persistence.md",
       "quiz": "banana7",
       "addedAt": "2026-11-29"
@@ -10524,40 +9685,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0286",
-      "type": "single",
-      "stem": "A kite festival's ticketing team uses the lecture's sample GitHub Actions workflow without changes. A teammate renames `Dockerfile.spring` to `Dockerfile` in the repository but does not edit the workflow. On the next push to `main`, which step is the first to be directly affected?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Build and push Docker image",
-          "explanation": "Correct. This step names `file: Dockerfile.spring`."
-        },
-        {
-          "key": "b",
-          "text": "Security scan with Snyk",
-          "explanation": "Wrong. The Snyk scan does not use the Dockerfile."
-        },
-        {
-          "key": "c",
-          "text": "Build and test",
-          "explanation": "Wrong. Build and test runs Maven and does not use the Dockerfile."
-        },
-        {
-          "key": "d",
-          "text": "Deploy to Azure Container Apps",
-          "explanation": "Wrong. Deploy comes after build and push, which breaks first."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "In the sample workflow, the \"Build and push Docker image\" step names `file: Dockerfile.spring`, the file with the instructions to build the image. Checkout, the Snyk scan, JDK setup, build and test, and the Docker Hub login do not use that file, so the build-and-push step is the first to break.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "banana8",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0287",
       "type": "single",
       "stem": "A bakery's staff share one till PC. The till app uses Basic HTTP authentication. The manager wants a staff member's access to end at the end of each shift, and to be able to cut off a staff member's access at once, without relying on someone closing the browser. Which statement matches the lecture?",
@@ -10670,40 +9797,6 @@
       ],
       "explanation": "The lecture's `UserDetailsService` loads user details from a DB with Spring Data JPA (`findByUsername`) and throws `UsernameNotFoundException` when none is found. `SimpleGrantedAuthority` represents authorities or roles. Spring Security auto-detects and wires `UserDetailsService` and `PasswordEncoder` beans into HTTP Basic. Nothing keeps members in a session instead of querying (a wrong).",
       "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "banana8",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0290",
-      "type": "single",
-      "stem": "A plant nursery's team uses the lecture's sample GitHub Actions workflow without changes. A developer pushes three commits to the branch `feature/seed-catalog`. No build runs and no Snyk scan happens. Why?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`SNYK_TOKEN` is stored as a secret, and secrets can only be read by workflows on feature branches",
-          "explanation": "Wrong. Nothing limits secrets to feature branches; the trigger is the problem."
-        },
-        {
-          "key": "b",
-          "text": "The workflow is triggered only by pushes to the `main` branch",
-          "explanation": "Correct. The trigger is `on: push: branches: [ main ]`."
-        },
-        {
-          "key": "c",
-          "text": "`runs-on: ubuntu-latest` limits the workflow to commits pushed from Linux machines",
-          "explanation": "Wrong. `runs-on` picks the runner machine, not where commits come from."
-        },
-        {
-          "key": "d",
-          "text": "The workflow runs only when the Docker Hub secrets in GitHub are changed",
-          "explanation": "Wrong. The workflow is triggered by pushes to `main`."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "The sample workflow starts with `on: push: branches: [ main ]`, so it triggers only on pushes to the main branch. Pushes to a feature branch start nothing.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "banana8",
       "addedAt": "2026-11-29"
     },
@@ -11701,45 +10794,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0317",
-      "type": "multi",
-      "stem": "Which statements about the risks of AI-assisted development and AI features are **incorrect**, according to the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A study found that newer Copilot versions cut vulnerable code suggestions from 36.54% to 27.25%, yet the model still suggests insecure code",
-          "explanation": "False. This is correct: it is on the \"Risks\" slide."
-        },
-        {
-          "key": "b",
-          "text": "GitClear's analysis of 150 million changed lines found a rise in churn code and a decrease in code reuse as AI-assisted development spread",
-          "explanation": "False. This is correct: it is on the \"Risks\" slide."
-        },
-        {
-          "key": "c",
-          "text": "As of 2026, frontier models no longer emit vulnerabilities, so AI-generated code no longer needs a security review",
-          "explanation": "True. This is incorrect: models emit fewer vulnerabilities, but the risk persists; always review."
-        },
-        {
-          "key": "d",
-          "text": "Because code is read about 10 times more than it is written, writing bad code faster creates pain for later readers",
-          "explanation": "False. This is correct: it is on the \"Risks\" slide."
-        },
-        {
-          "key": "e",
-          "text": "Prompts in natural language are more flexible than programming languages but ambiguous, and LLMs may fail silently",
-          "explanation": "False. This is correct: it is on the \"Integrate AI Capabilities\" slide."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "The lecture says frontier models in 2026 emit *fewer* vulnerabilities than the 2024 versions studied, \"but the risk persists — always review AI-generated code for security.\" Options a, b, d and e are stated on the \"Risks\" and \"Integrate AI Capabilities\" slides.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "banana9",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0318",
       "type": "single",
       "stem": "A university's LLM feature answers students' questions about exam rules. Its evaluation pass rate was 85% two weeks ago and is 70% today. In between, a teammate edited the prompt and the provider may have updated the model, but the team kept only the pass rates. Now it cannot tell whether the drop is a real regression or just noise. Which practice from the lecture would have prevented this?",
@@ -11896,47 +10950,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0322",
-      "type": "multi",
-      "stem": "A hiking app has these entities:\n\n```java\n@Entity\npublic class Trail {\n    @Id @GeneratedValue\n    @Column(name = \"trail_code\")\n    private Integer id;\n    private String name;\n    @OneToMany(mappedBy = \"trail\", cascade = CascadeType.ALL)\n    private List<Checkpoint> checkpoints;\n}\n\n@Entity\npublic class Checkpoint {\n    @Id @GeneratedValue private Long id;\n    private String label;\n    @ManyToOne\n    @JoinColumn(name = \"trail_ref\")\n    private Trail trail;\n}\n```\n\nWhich statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The foreign key column `trail_ref` is in the Checkpoint table",
-          "explanation": "True. The foreign key sits in the \"many\" side's table, named by `@JoinColumn`."
-        },
-        {
-          "key": "b",
-          "text": "The foreign key for this relationship sits in the Trail table, because Trail holds the list of checkpoints",
-          "explanation": "False. The foreign key sits in the Checkpoint table, the \"many\" side."
-        },
-        {
-          "key": "c",
-          "text": "The primary key column of the Trail table is named `trail_code`, not `id`",
-          "explanation": "True. `@Column(name = ...)` renames the column."
-        },
-        {
-          "key": "d",
-          "text": "`mappedBy = \"trail\"` gives the name of the database table that the checkpoints are stored in",
-          "explanation": "False. `mappedBy` names the field in Checkpoint, not a table."
-        },
-        {
-          "key": "e",
-          "text": "Deleting a trail also deletes all of its checkpoints",
-          "explanation": "True. `CascadeType.ALL` removes the children with the parent."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "As in the lecture's Book/Review example, the foreign key sits in the \"many\" side's table, named by `@JoinColumn`. `mappedBy` says the foreign key is on the other side and names the *field* (`trail`) in Checkpoint that maps the relationship, not a table. `@Column(name = ...)` renames the column. With `CascadeType.ALL`, removing the parent removes the associated children too.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "banana10",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0323",
       "type": "single",
       "stem": "A QA engineer moves from a battery factory to a team that builds an income-tax calculator. At the factory, she tested a random 1% of each production lot and inferred the defect rate of the whole lot. She proposes the same for the calculator: test a random 1% of possible incomes. What does the lecture say?",
@@ -12045,74 +11058,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0326",
-      "type": "single",
-      "stem": "A bubble-tea chain's app runs a `@Transactional` method that deducts a customer's points and records a free drink. The transaction commits. One second later, the database server loses power. When it restarts, the deduction and the free-drink record are both still there. Which ACID property does this show?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Atomicity",
-          "explanation": "Wrong. Atomicity is all or nothing."
-        },
-        {
-          "key": "b",
-          "text": "Isolation",
-          "explanation": "Wrong. Isolation hides changes from others before commit."
-        },
-        {
-          "key": "c",
-          "text": "Consistency",
-          "explanation": "Wrong. Consistency is about passing constraint checks."
-        },
-        {
-          "key": "d",
-          "text": "Durability",
-          "explanation": "Correct. Committed changes are persisted and survive a power outage."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "Durability: committed changes get persisted, so they survive a power outage. Atomicity is all or nothing, consistency is about passing constraint checks, and isolation means a transaction's changes are not visible to others before commit.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "banana10",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0327",
-      "type": "single",
-      "stem": "A school's locker system has a method `reserveLocker(studentId, lockerNo)`. A test checks that reserving a locker that is already taken throws `LockerTakenException`. Which test name best follows the lecture's naming convention?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`void reserveLocker_Test2_FromTicket482()`",
-          "explanation": "Wrong. It gives no scenario or expected behaviour."
-        },
-        {
-          "key": "b",
-          "text": "`void reserveLocker_ShouldThrowLockerTakenException_WhenLockerAlreadyTaken()`",
-          "explanation": "Correct. It names the method, the scenario and the expected behaviour."
-        },
-        {
-          "key": "c",
-          "text": "`void testLockerServiceClassWithMockedRepositoryAndAssertions()`",
-          "explanation": "Wrong. It does not name the method, scenario or expected behaviour."
-        },
-        {
-          "key": "d",
-          "text": "`void whenSomethingHappens_ThenTheTestPassesWithoutErrors()`",
-          "explanation": "Wrong. It is vague and does not name the method."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "A test's name should explicitly express its intent. The typical convention has three parts: the name of the method being tested, the scenario under which it is tested, and the expected behaviour, as in the lecture's `addBook_ShouldSaveAndReturnBook_WhenValid`. Only b names all three.",
-      "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana10",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0328",
       "type": "multi",
       "stem": "Which pairings of description and persistence approach match the lecture?",
@@ -12184,45 +11129,6 @@
       ],
       "explanation": "Besides \"blessing\" bugs, the lecture lists two other traps of AI-written tests: assertion-free tests that only chase coverage, and brittle tests over-fit to the implementation. These tests broke on a refactoring that kept the behaviour, because they check how the code works, not what it should do. Flakiness means passing and failing on the *same* code; here the code changed.",
       "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana10",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0330",
-      "type": "multi",
-      "stem": "Select all the INCORRECT statements about non-relational (NoSQL) databases.",
-      "options": [
-        {
-          "key": "a",
-          "text": "They use flexible data models that don't rely on tables with fixed rows and columns",
-          "explanation": "False. This is correct: it is on the slide."
-        },
-        {
-          "key": "b",
-          "text": "Many of them sacrifice full ACID compliance for improved performance and scalability",
-          "explanation": "False. This is correct: it is on the slide."
-        },
-        {
-          "key": "c",
-          "text": "Redis is the lecture's example of a document store",
-          "explanation": "True. This is incorrect: Redis is a key-value store; MongoDB is the document store."
-        },
-        {
-          "key": "d",
-          "text": "They suit big data, real-time web applications, and rapidly changing, complex data structures",
-          "explanation": "False. This is correct: it is on the slide."
-        },
-        {
-          "key": "e",
-          "text": "Wide-column stores, such as Cassandra, are one of the common models",
-          "explanation": "False. This is correct: it is on the slide."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "The lecture gives Redis as a key-value store; its document store example is MongoDB. The other statements are all on the \"Non-Relational Databases\" slide, together with graph databases such as Neo4j.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
       "quiz": "banana10",
       "addedAt": "2026-11-29"
     },
@@ -12827,81 +11733,6 @@
       ],
       "explanation": "\"Each project begins with a kickoff meeting. During the project, a meeting takes place before each sprint.\" The Scrum cycle is Planning, Execution, Review, Rinse & Repeat.",
       "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana11",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0347",
-      "type": "single",
-      "stem": "The lecture's summary shows an \"Agile Development\" comic: you want to go to Mars, probably; you start building a rocket; you then want to go to Uranus; you go to the Moon. Which Agile Manifesto value does it illustrate best?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Individuals and interactions over processes and tools",
-          "explanation": "Wrong. The comic is about a changing goal, not people and tools."
-        },
-        {
-          "key": "b",
-          "text": "Working software over comprehensive documentation",
-          "explanation": "Wrong. The comic is not about documentation."
-        },
-        {
-          "key": "c",
-          "text": "Customer collaboration over contract negotiation",
-          "explanation": "Wrong. The comic is not about contracts."
-        },
-        {
-          "key": "d",
-          "text": "Responding to change over following a plan",
-          "explanation": "Correct. The goal changes during the project and the result adapts."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "In the comic, the goal changes during the project and the result adapts. The waterfall comic beside it follows one fixed plan to Mars.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana11",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0348",
-      "type": "multi",
-      "stem": "A courier app has this method:\n\n```java\nint deliveryFee(int weightKg, boolean express) {\n    int fee = 5;\n    if (weightKg > 10) fee += 3;\n    if (express) fee *= 2;\n    return fee;\n}\n```\n\nWhich statements are correct, based on the lecture's coverage criteria?",
-      "options": [
-        {
-          "key": "a",
-          "text": "One test, `deliveryFee(12, true)`, gives 100% statement coverage",
-          "explanation": "True. With both conditions true, every statement runs."
-        },
-        {
-          "key": "b",
-          "text": "One test, `deliveryFee(12, true)`, also gives 100% branch coverage",
-          "explanation": "False. The false branch of each `if` is never taken."
-        },
-        {
-          "key": "c",
-          "text": "Two tests, `deliveryFee(12, true)` and `deliveryFee(4, false)`, give 100% branch coverage",
-          "explanation": "True. Two tests take each branch both ways."
-        },
-        {
-          "key": "d",
-          "text": "Two tests, `deliveryFee(12, true)` and `deliveryFee(4, false)`, give 100% path coverage",
-          "explanation": "False. Two `if`s give four paths; two tests cover only two."
-        },
-        {
-          "key": "e",
-          "text": "Covering every path needs four tests: weight above and not above 10, each with `express` true and false",
-          "explanation": "True. Path coverage needs all four paths."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "With both conditions true, every statement runs, but the false branch of each `if` is never taken. Two tests take each branch both ways. The two `if`s give four paths, so path coverage needs four tests: path coverage is stronger than branch coverage, which is stronger than statement coverage.",
-      "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
       "quiz": "banana11",
       "addedAt": "2026-11-29"
     },
@@ -13577,47 +12408,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0367",
-      "type": "multi",
-      "stem": "Which statements match how the lecture introduces loop engineering?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Loop engineering replaces prompt, context and harness engineering, so those layers are no longer needed",
-          "explanation": "False. The layers stack; they don't replace."
-        },
-        {
-          "key": "b",
-          "text": "It is the latest step in a year of \"XX engineering\": prompt, then context, then harness, then loop",
-          "explanation": "True. Prompt, then context, then harness, then loop."
-        },
-        {
-          "key": "c",
-          "text": "The name came first, and teams then built the practice to match it",
-          "explanation": "False. The practice came first, the name second."
-        },
-        {
-          "key": "d",
-          "text": "The idea is to stop prompting the agent line by line, and to design the system that prompts it for you",
-          "explanation": "True. Design the system that prompts the agent for you."
-        },
-        {
-          "key": "e",
-          "text": "It was named in June 2026, credited to Osmani, Steinberger and Cherny",
-          "explanation": "True. Named in June 2026 by Osmani, Steinberger, Cherny."
-        }
-      ],
-      "answer": [
-        "b",
-        "d",
-        "e"
-      ],
-      "explanation": "\"A year of 'XX engineering': prompt → context → harness → loop.\" Loop engineering: \"stop prompting the agent line by line — design the system that prompts it for you\". It was \"named in June 2026 (Osmani, Steinberger, Cherny); the practice came first, the name second\". The four layers \"stack, they don't replace\".",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "banana12",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0368",
       "type": "multi",
       "stem": "A paddleboard rental team writes BDD scenarios in Gherkin for the story \"As a renter, I want to unlock a board locker with the app, so that I don't have to queue at the counter.\" Select all the INCORRECT statements, according to the lecture.",
@@ -13654,48 +12444,6 @@
       ],
       "explanation": "The question asks for the INCORRECT statements. Gherkin is \"simple, easy to read/write for all\". The form is \"Given some initial context, When an event occurs, Then ensure some outcomes\", so the event is the When line, not the Then line. Statements b, c and d match the slide; d mirrors the lecture's ATM \"account is overdrawn\" scenario.",
       "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana12",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0369",
-      "type": "multi",
-      "stem": "A co-working space's app has this entity and repository. No class in the project implements `DeskBookingRepository`.\n\n```java\n@Entity\npublic class DeskBooking {\n    @Id @GeneratedValue private Long id;\n    private String floor;\n    private LocalDate bookedOn;\n    // ...\n}\n\n@Repository\npublic interface DeskBookingRepository extends CrudRepository<DeskBooking, Long> {\n    List<DeskBooking> findByFloorAndBookedOnBetween(String floor, LocalDate from, LocalDate to);\n}\n```\n\nWhich statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Spring Data JPA creates the implementation automatically at runtime, and it is ready to use when the app starts",
-          "explanation": "True. Spring Data JPA creates the implementation at runtime."
-        },
-        {
-          "key": "b",
-          "text": "The project must still contain a class that implements `findByFloorAndBookedOnBetween` with an SQL string, since only CRUD methods are generated",
-          "explanation": "False. Query derivation builds the query from the method name."
-        },
-        {
-          "key": "c",
-          "text": "`Between` means the `bookedOn` value must fall between the two given dates",
-          "explanation": "True. `Between` means the value falls between the given values."
-        },
-        {
-          "key": "d",
-          "text": "`By` marks the start of the properties to match, here `floor` and `bookedOn`",
-          "explanation": "True. `By` starts the properties to match."
-        },
-        {
-          "key": "e",
-          "text": "If a query gets too complex for the naming convention, it can be given with `@Query`, which can also run native SQL",
-          "explanation": "True. `@Query` can also run native SQL."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "d",
-        "e"
-      ],
-      "explanation": "Spring Data JPA's key feature is to \"create repository implementations automatically, at runtime, from a repository interface\"; \"the implemented repository is ready to be used when the app starts\". Query derivation builds the query from the method name, extending the repository beyond CRUD: `By` starts the properties to match, `And` joins them, and `Between` means the value must fall between the given values. When the naming convention does not work, use `@Query`, which can also execute native SQL.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
       "quiz": "banana12",
       "addedAt": "2026-11-29"
     },
@@ -13772,46 +12520,6 @@
       ],
       "explanation": "\"Variation is not failure: two differently worded answers can both pass. Failure is a required property not met.\" A missing source is a missed constraint, so run 5 fails, and the pass rate is 4 of 6. Step 5 of designing an evaluation: \"Report pass rate per input, failure types, and variation between runs.\" The lecture's own 5-run table ends with \"Five runs illustrate the idea. Estimating reliability needs far more.\"",
       "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana12",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0372",
-      "type": "multi",
-      "stem": "An esports league's app has these entities:\n\n```java\n@Entity\npublic class Tournament {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @OneToMany(mappedBy = \"tournament\", cascade = CascadeType.ALL)\n    private List<Match> matches;\n}\n\n@Entity\npublic class Match {\n    @Id @GeneratedValue private Long id;\n    private String result;\n    @ManyToOne\n    @JoinColumn(name = \"tournament_id\")\n    private Tournament tournament;\n}\n```\n\nWhich statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The foreign key column `tournament_id` is in the `Tournament` table",
-          "explanation": "False. The foreign key is in the Match table."
-        },
-        {
-          "key": "b",
-          "text": "Removing a tournament also removes all of its matches, because of the cascade",
-          "explanation": "True. Cascading removes the matches with the tournament."
-        },
-        {
-          "key": "c",
-          "text": "Removing one match from a tournament's `matches` list deletes that match, because the cascade covers it",
-          "explanation": "False. JPA assumes aggregation by default for list removal."
-        },
-        {
-          "key": "d",
-          "text": "Adding `orphanRemoval = true` to `matches` would turn the association into an aggregation",
-          "explanation": "False. `orphanRemoval = true` makes it a composition."
-        },
-        {
-          "key": "e",
-          "text": "`@OneToMany` on `Tournament` and `@ManyToOne` on `Match` describe the same relationship from its two sides",
-          "explanation": "True. They are two sides of the same coin."
-        }
-      ],
-      "answer": [
-        "b",
-        "e"
-      ],
-      "explanation": "Many-to-one and one-to-many are \"two sides of the same coin\". In the lecture's Book/Review example, if a book is removed, all associated reviews are removed as well (cascading), and the foreign key `book_id` is in the Review table, so here `tournament_id` is in the Match table. For removing a child from the list, \"JPA assumes aggregation by default\"; adding `orphanRemoval = true` makes the association a composition.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
       "quiz": "banana12",
       "addedAt": "2026-11-29"
     },
@@ -14569,47 +13277,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0393",
-      "type": "multi",
-      "stem": "Which statements match the lecture's slides on SQL injection?",
-      "options": [
-        {
-          "key": "a",
-          "text": "SQL injection comes from mixing code and data: user data added directly to the program body can alter the program",
-          "explanation": "True. Mixing code and data causes SQL injection."
-        },
-        {
-          "key": "b",
-          "text": "A parameterized query works by deleting dangerous characters, such as `;`, from the input before it is joined to the SQL",
-          "explanation": "False. Parameterized queries keep input away from the SQL; they do not strip characters."
-        },
-        {
-          "key": "c",
-          "text": "The attackers who broke into MySQL.com posted a dump of usernames and plaintext passwords",
-          "explanation": "False. The hackers posted password hashes, not plaintext."
-        },
-        {
-          "key": "d",
-          "text": "A `PreparedStatement` is a fixed statement that is already parsed, so it does not change regardless of the input",
-          "explanation": "True. A `PreparedStatement` is fixed and already parsed."
-        },
-        {
-          "key": "e",
-          "text": "Although relatively easy to prevent, SQL injection is listed as #1 of the OWASP security risks",
-          "explanation": "True. SQL injection is relatively easy to prevent, yet still OWASP #1."
-        }
-      ],
-      "answer": [
-        "a",
-        "d",
-        "e"
-      ],
-      "explanation": "Parameterized queries keep the user input away from the SQL commands; they do not strip characters. The MySQL.com hackers posted usernames and password hashes, not plaintext passwords.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "banana13",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0394",
       "type": "multi",
       "stem": "An orchid nursery has a method `wateringPlan(String species, int humidity)`. Which of these activities are whitebox (glassbox) testing?",
@@ -14929,47 +13596,6 @@
       ],
       "explanation": "A conflict happens \"if the same part of the same file was changed differently in the two branches\" (a, d). Changes to different files, or to different parts of one file, merge without a conflict. In c, `master` has not moved, so the merge is a fast-forward: Git just moves the `master` pointer forward.",
       "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md",
-      "quiz": "banana14",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0402",
-      "type": "multi",
-      "stem": "An ice-cream van company adds security work to each phase of its DevOps pipeline. Which pairings of tool and phase match the lecture's DevSecOps \"Shift Left\" slide?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Snyk, for software component analysis → Test",
-          "explanation": "False. Snyk is a Build tool."
-        },
-        {
-          "key": "b",
-          "text": "IriusRisk, alongside Jira and Slack, for security analysis and planning → Plan",
-          "explanation": "True. IriusRisk is a Plan tool."
-        },
-        {
-          "key": "c",
-          "text": "Copilot, alongside Gerrit and SpotBugs, for static code analysis and code reviews → Code",
-          "explanation": "True. Copilot is listed under Code."
-        },
-        {
-          "key": "d",
-          "text": "Chef, to watch live applications for attacks → Operate",
-          "explanation": "False. Chef is a Release tool, for configuration values."
-        },
-        {
-          "key": "e",
-          "text": "Osquery, for runtime verification → Deploy",
-          "explanation": "True. Osquery is a Deploy tool."
-        }
-      ],
-      "answer": [
-        "b",
-        "c",
-        "e"
-      ],
-      "explanation": "The slide lists Plan: Jira, Slack, IriusRisk; Code: Gerrit, PMD, SpotBugs, Copilot; Deploy: Osquery, Chaos Monkey. Snyk is a Build tool (with OWASP Dependency-Check and SonarQube). Chef is a Release tool (with Ansible and Docker), for configuration values. Operate uses Imperva RASP and Alert Logic.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
       "quiz": "banana14",
       "addedAt": "2026-11-29"
     },
@@ -15345,47 +13971,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0413",
-      "type": "multi",
-      "stem": "Which statements about DevOps and DevSecOps match the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Security, including access control and defence against attacks, was traditionally considered a job of the Ops team",
-          "explanation": "True. Security was traditionally the Ops team's job."
-        },
-        {
-          "key": "b",
-          "text": "Because security is multi-disciplinary, the lecture recommends giving each DevOps team its own dedicated security engineer",
-          "explanation": "False. There are not enough security engineers for each team."
-        },
-        {
-          "key": "c",
-          "text": "In the lecture's diagram by Matthew Skelton, agile covers plan, design, build and test, and DevOps extends it into deploy and operate",
-          "explanation": "True. DevOps extends agile into deploy and operate."
-        },
-        {
-          "key": "d",
-          "text": "Once security is shifted left, security work ends at Release, since the earlier phases have already caught the flaws",
-          "explanation": "False. Deploy and Operate still have security checks."
-        },
-        {
-          "key": "e",
-          "text": "DevSecOps automates core security by embedding security practices and considerations early in the SDLC",
-          "explanation": "True. DevSecOps embeds security early."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "e"
-      ],
-      "explanation": "\"Key Operational Concerns\" says security was \"traditionally considered a job of the Ops team\". The Skelton diagram shows the DevOps oval extending agile into deploy and operate. There are \"not enough security engineers to assign to each DevOps team\", so the team must build security into its own process. Shift left still has Deploy and Operate checks, such as watching live apps for attacks.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana14",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0414",
       "type": "multi",
       "stem": "A product owner is deciding when to add details to user stories. Which pairings of practice and consequence match the lecture?",
@@ -15465,46 +14050,6 @@
       ],
       "explanation": "The lifecycle diagram shows: add the file (Untracked → Staged), edit the file (Unmodified → Modified), stage the file (Modified → Staged), remove the file (Unmodified → Untracked) and commit (Staged → Unmodified). `git commit -a` auto-includes only tracked files, so a new file still needs `git add` first.",
       "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md",
-      "quiz": "banana14",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0416",
-      "type": "multi",
-      "stem": "Which statements match the lecture's \"Agile Flavors\" slide, with its umbrella of agile methods and the State of Agile chart?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Agile is one specific method, and Scrum and XP are two names for that same method",
-          "explanation": "False. Agile is an umbrella term with many methods."
-        },
-        {
-          "key": "b",
-          "text": "Scrumban sits among the scaled frameworks for large organisations, together with SAFe and LeSS",
-          "explanation": "False. Scrumban is under the agile umbrella; SAFe and LeSS are scaled frameworks."
-        },
-        {
-          "key": "c",
-          "text": "Agile is an umbrella term: Crystal, FDD and DSDM appear under it alongside Scrum, XP and Kanban",
-          "explanation": "True. Crystal, FDD and DSDM are under the umbrella."
-        },
-        {
-          "key": "d",
-          "text": "In the chart, a Scrum/XP hybrid is the most common choice, ahead of plain Scrum",
-          "explanation": "False. The Scrum/XP hybrid is 6%, behind Scrum."
-        },
-        {
-          "key": "e",
-          "text": "In the chart, Scrum is by far the most used, at about two-thirds of respondents",
-          "explanation": "True. Scrum is at 66%."
-        }
-      ],
-      "answer": [
-        "c",
-        "e"
-      ],
-      "explanation": "The umbrella lists XP, DSDM, Scrum, LSD, Crystal, FDD, Kanban, AUP and Scrumban as agile methods. The scaled frameworks below it are SAFe, LeSS, Nexus, DAD and others. The State of Agile chart shows Scrum at 66%, ScrumBan at 9% and the Scrum/XP hybrid at 6%.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
       "quiz": "banana14",
       "addedAt": "2026-11-29"
     },
@@ -16039,40 +14584,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0431",
-      "type": "single",
-      "stem": "The lecture shows a \"How Projects Really Work\" cartoon. The customer explains a tree swing one way; the project leader, analyst and programmer each understand and build something different; and what the customer really needed was a simple tyre swing. What does the cartoon illustrate?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Waterfall projects fail mainly because the Build phase takes longer than the planned timeline allows",
-          "explanation": "Wrong. The cartoon is about miscommunication, not build time."
-        },
-        {
-          "key": "b",
-          "text": "Requirements miscommunication: each role delivers something other than what the customer needed",
-          "explanation": "Correct. Each role delivers something other than what was needed."
-        },
-        {
-          "key": "c",
-          "text": "Operations teams should install the software before it is tested, so that problems are found sooner",
-          "explanation": "Wrong. The cartoon is not about install order."
-        },
-        {
-          "key": "d",
-          "text": "Documentation is the most important deliverable, because it is the one thing every role reads",
-          "explanation": "Wrong. It shows the documentation as nothing at all."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "The cartoon follows one swing through every role (customer, project leader, analyst, programmer, testers, consultant, documentation, operations, billing, support, marketing) and ends with what the customer really needed. It shows requirements miscommunication; it even shows the project documentation as nothing at all (d).",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "banana15",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0432",
       "type": "single",
       "stem": "A sushi chain runs a computer-vision service that watches live camera video of its conveyor belts. It must flag a wrongly made plate within a second of the plate appearing. Which storage concern from the lecture's \"Storage Concerns for AI based Services\" slide does this mainly raise?",
@@ -16297,40 +14808,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0438",
-      "type": "single",
-      "stem": "A wine shop's stock tool uses plain JDBC with MySQL. Which order of steps matches the lecture's \"Steps for working with JDBC\"?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Install/locate the DB → connect to the DB → get the JDBC driver on the classpath → import the JDBC library → issue SQL commands → close the connection",
-          "explanation": "Wrong. The driver and library come before connecting."
-        },
-        {
-          "key": "b",
-          "text": "Install/locate the DB → import the JDBC library → issue SQL commands → connect to the DB → close the connection → get the JDBC driver on the classpath",
-          "explanation": "Wrong. SQL needs an open connection."
-        },
-        {
-          "key": "c",
-          "text": "Install/locate the DB → import the JDBC library → get the JDBC driver on the classpath → connect to the DB → issue SQL commands → close the connection",
-          "explanation": "Correct. This is the slide's order."
-        },
-        {
-          "key": "d",
-          "text": "Install/locate the DB → connect to the DB → issue SQL commands → get the JDBC driver on the classpath → import the JDBC library → close the connection",
-          "explanation": "Wrong. The driver is needed before connecting."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "The slide lists: install/locate the DB, import the JDBC library, get the JDBC driver on the classpath, connect to the DB with JDBC, issue SQL commands, close the connection. The driver must be available before connecting, and SQL can only be issued over an open connection.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "banana15",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0439",
       "type": "single",
       "stem": "A perfume shop fixes its product lookup like this:\n\n```java\nString input = \"7; DROP TABLE perfumes;\";\nString query = \"SELECT * FROM perfumes WHERE id = ?\";\nPreparedStatement ps = conn.prepareStatement(query);\nps.setString(1, input);\nResultSet results = ps.executeQuery();\n```\n\nWhat happens to the text in `input`?",
@@ -16444,40 +14921,6 @@
       ],
       "explanation": "A cryptographic hash turns any input into a fixed-length digest (the lecture's figure). Hashing is one-way, so there is no key to reverse it: the server stores the hash and compares hashes at login. Lookup tables of precomputed hashes are the attack that salting is meant to stop.",
       "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "banana16",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0442",
-      "type": "single",
-      "stem": "The lecture shows the pipeline behind Stripe's \"Minions\", which merge more than 1,300 machine-written pull requests per week. Which order matches it, from start to end?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Human trigger → LLM agent gathers its own context → LLM agent writes code → LLM agent decides whether to run the linter → hard-coded git commit → human review",
-          "explanation": "Wrong. The orchestrator assembles context, and the agent cannot skip the linter."
-        },
-        {
-          "key": "b",
-          "text": "Scheduled timer → deterministic orchestrator assembles context → LLM agent writes code → hard-coded linter gate → LLM agent commits → merge without human review",
-          "explanation": "Wrong. A human triggers it, and every PR is human-reviewed."
-        },
-        {
-          "key": "c",
-          "text": "Human trigger → deterministic orchestrator assembles context → LLM agent writes code → hard-coded linter gate → LLM agent fixes the lint → hard-coded git commit → human review",
-          "explanation": "Correct. This is Stripe's pipeline."
-        },
-        {
-          "key": "d",
-          "text": "Human trigger → deterministic orchestrator assembles context → LLM agent writes code → human review → hard-coded linter gate → LLM agent commits",
-          "explanation": "Wrong. Human review comes last, after the hard-coded commit."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Stripe's pipeline: human trigger (@bot in Slack) → deterministic orchestrator assembles context (not the LLM) → LLM agent writes code → hard-coded linter gate the agent cannot skip → LLM agent fixes the lint → hard-coded git commit → human review. Reliability comes from the constraints, and every PR is still human-reviewed.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
       "quiz": "banana16",
       "addedAt": "2026-11-29"
     },
@@ -16745,40 +15188,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0450",
-      "type": "single",
-      "stem": "A sauna's booking app has these controllers:\n\n```java\n@RestController\npublic class SessionBookingController {\n    // ...\n    @ResponseStatus(HttpStatus.NOT_FOUND)\n    @ExceptionHandler(SlotNotFoundException.class)\n    public void handleSlotNotFound() {\n        // friendly message\n    }\n}\n\n@RestController\npublic class SeasonPassController {\n    // also throws SlotNotFoundException; no handler here\n}\n```\n\nThe team wants every controller in the app to answer `SlotNotFoundException` with the same friendly 404. What does the lecture suggest?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Nothing: an `@ExceptionHandler` method in any one controller already handles that exception for every controller in the app",
-          "explanation": "Wrong. A handler in one controller covers only that controller."
-        },
-        {
-          "key": "b",
-          "text": "Let each controller return the full stack trace with HTTP 500, so that clients can see exactly which class failed",
-          "explanation": "Wrong. Don't reveal system structure in errors."
-        },
-        {
-          "key": "c",
-          "text": "Move the handler method into a class annotated with `@ControllerAdvice`, which handles exceptions for the whole app, not just one controller",
-          "explanation": "Correct. `@ControllerAdvice` handles exceptions app-wide."
-        },
-        {
-          "key": "d",
-          "text": "Annotate `SlotNotFoundException` with `@Valid`, so that Spring turns it into a 404 response in every controller",
-          "explanation": "Wrong. `@Valid` is for input validation."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Exception-handling methods are annotated with `@ExceptionHandler`. A class annotated with `@ControllerAdvice` handles exceptions for the entire app, not just for one controller. The aims are friendly error messages and not revealing too much about the system structure, so returning stack traces is the wrong way round.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "banana16",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0451",
       "type": "multi",
       "stem": "In a thrift store's repository, `master` is at commit C1. A developer creates `price-tags` from C1 and commits C2 on it. No new commits are made on `master`. She runs `git checkout master` and `git merge price-tags`. Later, branch `donations` is created from C2 and gets commit C3, while `master` gets commit C4. On `master`, she runs `git merge donations`. Which statements are correct?",
@@ -16972,47 +15381,6 @@
       ],
       "explanation": "\"Stay the engineer\": a loop is a faithful multiplier. Bring understanding and it amplifies understanding; bring laziness and it amplifies laziness. The same loop, built by two people, yields opposite outcomes, separated by one or two checkpoints.",
       "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "banana16",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0456",
-      "type": "multi",
-      "stem": "A robotics club's parts catalogue API has this Spring Security setup:\n\n```java\n@Bean\npublic SecurityFilterChain filterChain(HttpSecurity http) throws Exception {\n    http\n        .authorizeHttpRequests((authz) -> authz\n            .requestMatchers(HttpMethod.GET, \"/parts\", \"/parts/**\").permitAll()\n            .requestMatchers(HttpMethod.POST, \"/parts\").authenticated())\n        .httpBasic(Customizer.withDefaults())\n        .sessionManagement(configurer ->\n            configurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS));\n    return http.build();\n}\n\n@Bean\npublic BCryptPasswordEncoder encoder() {\n    return new BCryptPasswordEncoder();\n}\n```\n\nWhich statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "An anonymous `GET /parts/42/photos` is let through without a login",
-          "explanation": "True. `**` matches zero or more segments and GET is `permitAll()`."
-        },
-        {
-          "key": "b",
-          "text": "A `POST /parts` with no `Authorization` header is answered with 403 Forbidden",
-          "explanation": "False. Not logged in gives 401, not 403."
-        },
-        {
-          "key": "c",
-          "text": "Spring Security never creates an `HttpSession`, so each `POST /parts` must carry the Basic credentials again",
-          "explanation": "True. `STATELESS` means credentials on every request."
-        },
-        {
-          "key": "d",
-          "text": "Spring Security detects the `BCryptPasswordEncoder` bean and configures HTTP Basic authentication to use it",
-          "explanation": "True. Spring Security wires the `PasswordEncoder` into Basic."
-        },
-        {
-          "key": "e",
-          "text": "Because the encoder is BCrypt, the Basic credentials can be sent safely over plain HTTP",
-          "explanation": "False. Basic credentials are only Base64-encoded; HTTPS is still needed."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ],
-      "explanation": "`**` matches zero or more path segments, so `GET /parts/42/photos` falls under `permitAll()`. `STATELESS` tells Spring Security never to create an `HttpSession`, so each request carries its credentials. Spring Security detects and wires the `PasswordEncoder` bean into HTTP Basic. A user who has not logged in gets 401, not 403. Basic credentials are only Base64-encoded, so HTTPS is still needed.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
       "quiz": "banana16",
       "addedAt": "2026-11-29"
     },
@@ -17262,40 +15630,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0463",
-      "type": "single",
-      "stem": "An aquarium's membership app follows the lecture's environment promotion diagram. Before a new refund feature goes live, the aquarium's finance officers (internal staff, not the public) want to try it on a setup that closely mirrors production. Which environment fits?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The testing environment, which is used by developers and holds real customer data",
-          "explanation": "Wrong. Testing is for developers and holds test data."
-        },
-        {
-          "key": "b",
-          "text": "The production environment, which internal users get before the public does",
-          "explanation": "Wrong. Production serves the end users."
-        },
-        {
-          "key": "c",
-          "text": "The testing environment, because it is the only one that can be set up locally",
-          "explanation": "Wrong. Staging, not testing, is used by internal users."
-        },
-        {
-          "key": "d",
-          "text": "The staging environment, the pre-production environment used by internal users",
-          "explanation": "Correct. Staging is pre-production for internal users."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "In the lecture's promotion diagram, the testing environment is used by developers, staging by internal users, and production by end users. Staging is the pre-production environment that closely mirrors production, with limited access. The testing environment holds test data and mock services, not real customer data, and production serves the actual end users.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "banana17",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0464",
       "type": "multi",
       "stem": "A science centre's exhibit catalogue has this entity and repository. No class in the project implements `ExhibitRepository`.\n\n```java\n@Entity\npublic class Exhibit {\n    @Id @GeneratedValue\n    private Long id;\n    private String gallery;\n    private String curator;\n    ...\n}\n\n@Repository\npublic interface ExhibitRepository extends CrudRepository<Exhibit, Long> {\n    List<Exhibit> findByGallery(String gallery);\n}\n```\n\nA service has an `ExhibitRepository exhibits` injected. Without adding any code, which calls can the service make, based on the lecture?",
@@ -17376,47 +15710,6 @@
       ],
       "explanation": "Boundary values are extreme or unique cases at or around partition boundaries. The lecture's examples include zero-length inputs, max-length inputs and null references. For 1 to 50 tracks, the empty queue, `null`, 50 and 51 are all boundary cases. 25 tracks sits in the middle of the valid partition, so it is not a boundary value.",
       "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana17",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0466",
-      "type": "multi",
-      "stem": "A bus-tracking app's pipeline has the stages from the lecture's diagram: Local Dev/Test → Commit to Git → Build/Run Tests → Deploy to Staging → Deploy to Production. Today the team practises continuous integration only. It now moves to continuous delivery. Which statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The pipeline replaces Local Dev/Test, so developers no longer test on their own machines",
-          "explanation": "False. The pipeline starts after Local Dev/Test."
-        },
-        {
-          "key": "b",
-          "text": "Build/Run Tests already ran automatically on every committed change under continuous integration",
-          "explanation": "True. CI already builds and tests every change."
-        },
-        {
-          "key": "c",
-          "text": "Deploy to Staging now happens automatically for new changes",
-          "explanation": "True. Delivery auto-deploys to staging."
-        },
-        {
-          "key": "d",
-          "text": "Deploy to Production now happens automatically whenever the tests pass, with no human step",
-          "explanation": "False. Automatic production deployment is continuous deployment."
-        },
-        {
-          "key": "e",
-          "text": "Deploy to Production stays a manual step",
-          "explanation": "True. Production stays manual in delivery."
-        }
-      ],
-      "answer": [
-        "b",
-        "c",
-        "e"
-      ],
-      "explanation": "Continuous integration already builds and tests every committed change automatically. Continuous delivery extends it: new changes are auto-deployed to staging, but deployment to production stays manual. Automatic production deployment with no human step is continuous deployment. The pipeline starts after Local Dev/Test and does not replace it.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "banana17",
       "addedAt": "2026-11-29"
     },
@@ -17534,40 +15827,6 @@
       ],
       "explanation": "The Compose Specification is a platform-agnostic standard for defining container-based applications (services, networks, volumes, configs and secrets), and other tools besides Docker Compose can implement it. The Docker Compose tool defines and runs multi-container apps from a single config file and provides the commands to start, stop and rebuild services (`docker compose up/down`). Compose runs containers, which share the host OS kernel. It does not run guest OSes on a hypervisor.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "banana17",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0470",
-      "type": "single",
-      "stem": "A charity's donation app imports donations in batches. It has two versions of the import method:\n\n```java\n// Version A\npublic void importDonations(List<Donation> donations) {\n    for (Donation d : donations) {\n        donationRepository.save(d);\n    }\n}\n\n// Version B\n@Transactional\npublic void importDonations(List<Donation> donations) {\n    for (Donation d : donations) {\n        donationRepository.save(d);\n    }\n}\n```\n\nThe charity needs this rule: if any donation in a batch fails to save, none of that batch is kept. Which statement matches the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Both versions meet the rule, because each `save` call in the loop already makes the whole batch atomic",
-          "explanation": "Wrong. Each `save` alone does not make the batch atomic."
-        },
-        {
-          "key": "b",
-          "text": "Version B, because `@Transactional` runs the method in a transaction: all saves succeed or none do",
-          "explanation": "Correct. `@Transactional` makes the batch all or nothing."
-        },
-        {
-          "key": "c",
-          "text": "Version A, because without `@Transactional` Spring rolls back all earlier saves when one fails",
-          "explanation": "Wrong. Without `@Transactional` there is no transaction to roll back."
-        },
-        {
-          "key": "d",
-          "text": "Version B, but it only gives durability; all-or-nothing needs a separate annotation",
-          "explanation": "Wrong. `@Transactional` covers ACID as a whole."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "Atomicity means all or nothing: either all operations succeed, or none. In Spring Boot you put `@Transactional` on the method that should run in a transaction, so only Version B treats the whole batch as one transaction. Version A has no such annotation, so the method as a whole is not one transaction. `@Transactional` covers ACID as a whole, and no separate annotation is needed for atomicity.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
       "quiz": "banana17",
       "addedAt": "2026-11-29"
     },
@@ -17717,115 +15976,6 @@
         "e"
       ],
       "explanation": "In TDD you write tests even before code: first the specification, then tests that exercise the spec, then the code until it passes all tests (cycle: add a test, run tests and see them fail, implement, run tests and see them pass, refactor). Her tests came after the code, so the lecture's warning applies: you cannot be sure the tests can catch errors. Writing tests first also helps find spec problems (incorrect, incomplete, ambiguous, missing corner cases) before time is wasted on code. Refactoring is part of the cycle.",
-      "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "banana17",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0475",
-      "type": "multi",
-      "stem": "Which statements about the lecture's sample GitHub Actions CI/CD workflow are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It sets up JDK 21 with the `temurin` distribution, the same Java version as the `eclipse-temurin:21` images in the lecture's Dockerfiles",
-          "explanation": "True. It sets up JDK 21 with `temurin`."
-        },
-        {
-          "key": "b",
-          "text": "The Azure deploy step builds a new image from the source code on Azure",
-          "explanation": "False. The deploy step uses the image already on Docker Hub."
-        },
-        {
-          "key": "c",
-          "text": "The Snyk security scan runs right after checkout, before the JDK is set up and the code is built",
-          "explanation": "True. Snyk runs right after checkout."
-        },
-        {
-          "key": "d",
-          "text": "The Azure deploy step names the container app, its resource group and the Docker Hub image to deploy",
-          "explanation": "True. The deploy step names the app, resource group and image."
-        },
-        {
-          "key": "e",
-          "text": "Each push gets its own image tag taken from the commit, so no two deploys use the same tag",
-          "explanation": "False. The image is always tagged `latest`."
-        }
-      ],
-      "answer": [
-        "a",
-        "c",
-        "d"
-      ],
-      "explanation": "The workflow sets up JDK 21 (`distribution: 'temurin'`), the same Java version as the lecture's `eclipse-temurin:21-jdk/jre` base images. Its step order is checkout, Snyk scan, JDK setup, build and test, Docker Hub login, build and push, Azure login, deploy. The deploy step gives `containerAppName`, `resourceGroup` and `imageToDeploy` and deploys the image already pushed to Docker Hub, so nothing is rebuilt on Azure. The image is always tagged `latest`.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "banana17",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0476",
-      "type": "single",
-      "stem": "A stadium's seating app has these entities:\n\n```java\n@Entity\npublic class Stadium {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @OneToMany(mappedBy = \"arena\", cascade = CascadeType.ALL)\n    private List<Seat> seats;\n}\n\n@Entity\npublic class Seat {\n    @Id @GeneratedValue private Long id;\n    private String label;\n    @ManyToOne\n    @JoinColumn(name = \"stadium_ref\")\n    private Stadium arena;\n}\n```\n\nWhat does `\"arena\"` in `mappedBy = \"arena\"` refer to?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The name of the foreign key column that the Seat table uses to point to its stadium",
-          "explanation": "Wrong. The foreign key column is `stadium_ref`."
-        },
-        {
-          "key": "b",
-          "text": "The name of the table in which the seats are stored",
-          "explanation": "Wrong. `mappedBy` names a field, not a table."
-        },
-        {
-          "key": "c",
-          "text": "A join table named `arena` that holds the links between stadiums and seats",
-          "explanation": "Wrong. A one-to-many with `mappedBy` needs no join table."
-        },
-        {
-          "key": "d",
-          "text": "The `arena` field in `Seat`, used by the JPA provider to map seats to their stadium",
-          "explanation": "Correct. `mappedBy` names the `arena` field in `Seat`."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "The lecture explains that the JPA provider uses the field named in `mappedBy` (the `user` field in `UserProfile`) to map one entity to the other. `mappedBy` also shows that the foreign key is on the other side. Here that field is `Seat.arena`, and the foreign key column is `stadium_ref` (set by `@JoinColumn`) in the Seat table. A one-to-many with `mappedBy` needs no join table.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "banana17",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0477",
-      "type": "single",
-      "stem": "A newsletter service has this method and unit test:\n\n```java\npublic class SubscriptionServiceImpl implements SubscriptionService {\n    private final MemberRepository members;\n    public SubscriptionServiceImpl(MemberRepository members) { this.members = members; }\n\n    public Member subscribe(Member m) {\n        String email = m.getEmail().toLowerCase();\n        if (!members.findByEmail(email).isEmpty()) {\n            throw new DuplicateMemberException(email);\n        }\n        return members.save(m);\n    }\n}\n```\n\n```java\n@ExtendWith(MockitoExtension.class)\nclass SubscriptionServiceTest {\n    @Mock private MemberRepository members;\n    @InjectMocks private SubscriptionServiceImpl service;\n\n    @Test\n    void subscribe_ShouldSaveMember_WhenEmailIsNew() {\n        Member m = new Member(\"Ana@Mail.com\");\n        when(members.findByEmail(any(String.class))).thenReturn(Collections.emptyList());\n        when(members.save(any(Member.class))).thenReturn(m);\n\n        Member saved = service.subscribe(m);\n\n        assertNotNull(saved);\n        verify(members).findByEmail(m.getEmail());\n        verify(members).save(m);\n    }\n}\n```\n\nWhat happens when the test runs?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It fails at `verify(members).findByEmail(m.getEmail())`, since the mock got `\"ana@mail.com\"`",
-          "explanation": "Correct. The service lowercases the email before the call."
-        },
-        {
-          "key": "b",
-          "text": "It passes, because `any(String.class)` in the stub also makes `verify` accept any argument value",
-          "explanation": "Wrong. `any(...)` in the stub does not change what `verify` checks."
-        },
-        {
-          "key": "c",
-          "text": "It fails at `assertNotNull(saved)`, because a mock's `save` always returns null",
-          "explanation": "Wrong. `save` is stubbed to return `m`."
-        },
-        {
-          "key": "d",
-          "text": "It fails at the first `when(...)` line, because Mockito cannot stub a method that takes a `String`",
-          "explanation": "Wrong. Mockito can stub methods that take a `String`."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Verifying means \"Mockito, make sure this method was called with these arguments\". The service calls `findByEmail(\"ana@mail.com\")` after `toLowerCase()`, but the test verifies a call with `\"Ana@Mail.com\"`, so that `verify` fails. The `any(...)` matcher in the stub does not change what `verify` checks. `save` is stubbed to return `m`, so `assertNotNull` passes. Without that stub, the mock would return a default value such as null.",
       "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
       "quiz": "banana17",
       "addedAt": "2026-11-29"
@@ -18600,46 +16750,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0498",
-      "type": "multi",
-      "stem": "Select all the INCORRECT statements about the lecture's examples of one developer, and then two developers, working on `Algorithm.java`.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Pushing version 2D to the cloud first automatically merges in the unsynced changes from 2L",
-          "explanation": "True. This is incorrect: nothing merges automatically."
-        },
-        {
-          "key": "b",
-          "text": "Tools like diff help compare versions, so good changes can be retained",
-          "explanation": "False. This is correct: diff helps keep good changes."
-        },
-        {
-          "key": "c",
-          "text": "If 2L on the laptop is not synced and 2D is later pulled to the laptop, the changes in 2L might be overwritten",
-          "explanation": "False. This is correct: pulling 2D may overwrite 2L."
-        },
-        {
-          "key": "d",
-          "text": "With branches, each developer's unfinished work is pulled in by the others right away",
-          "explanation": "True. This is incorrect: others do not want unfinished changes."
-        },
-        {
-          "key": "e",
-          "text": "Log files record who made each change, when, and what it was",
-          "explanation": "False. This is correct: logs record who, when and what."
-        }
-      ],
-      "answer": [
-        "a",
-        "d"
-      ],
-      "explanation": "The question asks for the INCORRECT statements. Pulling 2D to the laptop may overwrite 2L, so there is a need to merge changes into a new version based on 2L and 2D; nothing merges automatically. With multiple branches, a developer works on their own branch because others do not want to pull in the changes if they are not done yet.",
-      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md",
-      "quiz": "banana18",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0499",
       "type": "single",
       "stem": "A team sorts its estimated story cards on a wall into columns by point value: 1, 2, 3, 5 and 8. A new story has just been estimated at 5 points. Following the lecture's story triangulation, what should the team do?",
@@ -19393,46 +17503,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0519",
-      "type": "multi",
-      "stem": "Select all the **INCORRECT** statements about the lecture's in-class sprint planning and execution session.",
-      "options": [
-        {
-          "key": "a",
-          "text": "Instructors write the sprint plan for each team, so that every team starts from the same task board",
-          "explanation": "True. This is incorrect: each team does its own planning."
-        },
-        {
-          "key": "b",
-          "text": "Each team does backlog refinement, sprint planning and part of the sprint execution in class, then continues the execution after class",
-          "explanation": "False. This is correct: it is on the slide."
-        },
-        {
-          "key": "c",
-          "text": "The outcome of the in-class sprint execution is a slide presentation of the planned features, shown the next week",
-          "explanation": "True. This is incorrect: the outcome is a shippable increment."
-        },
-        {
-          "key": "d",
-          "text": "Instructors brief the class, then observe each team and give consultation and inputs at each phase",
-          "explanation": "False. This is correct: it is on the slide."
-        },
-        {
-          "key": "e",
-          "text": "Teams document what happens in class and include the relevant items in their mid-term submission",
-          "explanation": "False. This is correct: it is on the slide."
-        }
-      ],
-      "answer": [
-        "a",
-        "c"
-      ],
-      "explanation": "Each team does its own refinement and planning; instructors brief, observe and give consultation and inputs. The outcome of sprint execution is \"a potentially shippable product increment, to be demonstrated next week\", not slides.",
-      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md",
-      "quiz": "banana19",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0520",
       "type": "single",
       "stem": "A team follows a detailed waterfall plan exactly. Every phase is signed off on time, yet the released system does not meet the business need. Which problem from the lecture does this illustrate?",
@@ -19542,40 +17612,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0523",
-      "type": "single",
-      "stem": "Which statement about Extreme Programming (XP) is correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It is the most used agile method in the State of Agile report",
-          "explanation": "Wrong. The State of Agile chart shows XP at 1%; Scrum is the most used at 66%."
-        },
-        {
-          "key": "b",
-          "text": "It takes known, good practices to extreme levels and needs a high level of discipline",
-          "explanation": "Correct. XP takes good practices such as TDD, pairing, refactoring and CI to extreme levels."
-        },
-        {
-          "key": "c",
-          "text": "It replaces continuous integration with one integration at the end of each release",
-          "explanation": "Wrong. CI is one of the practices XP takes to the extreme."
-        },
-        {
-          "key": "d",
-          "text": "It focuses mainly on project management, while Scrum focuses on engineering practices",
-          "explanation": "Wrong. This is reversed: Scrum is the project-management flavour and XP is practice-heavy."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "XP is programmer-centric and practice-heavy (TDD, pairing, refactoring, CI). Scrum is the project-management flavour. The State of Agile chart shows Scrum at 66% and XP at 1%.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0524",
       "type": "single",
       "stem": "An on-call engineer restores a crashed payment service within minutes. The following week, the team runs a root cause analysis so that the crash does not happen again. How does the lecture classify these two activities?",
@@ -19639,47 +17675,6 @@
         "d"
       ],
       "explanation": "Dev and Ops worked in isolation with separate timelines; as Dev sped up, Ops became the bottleneck. Manual deployment still led to human errors in production.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0526",
-      "type": "multi",
-      "stem": "On the DevSecOps \"shift left\" slide, which pairings of SDLC phase and tool are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Build: OWASP Dependency-Check and SonarQube for component and static analysis",
-          "explanation": "True. OWASP Dependency-Check and SonarQube are the Build-phase tools."
-        },
-        {
-          "key": "b",
-          "text": "Release: Gerrit and PMD for code reviews and static code analysis",
-          "explanation": "False. Gerrit and PMD belong to Code, not Release."
-        },
-        {
-          "key": "c",
-          "text": "Plan: Imperva RASP to monitor live applications for attacks",
-          "explanation": "False. Imperva RASP belongs to Operate, not Plan."
-        },
-        {
-          "key": "d",
-          "text": "Test: OWASP ZAP for dynamic application security testing",
-          "explanation": "True. OWASP ZAP is the Test-phase tool for dynamic security testing."
-        },
-        {
-          "key": "e",
-          "text": "Deploy: Chaos Monkey to simulate real-world events such as crashed servers",
-          "explanation": "True. Chaos Monkey is the Deploy-phase tool."
-        }
-      ],
-      "answer": [
-        "a",
-        "d",
-        "e"
-      ],
-      "explanation": "Imperva RASP belongs to Operate (monitoring live apps). Gerrit and PMD belong to Code. Release is about proper configuration values such as API keys, with tools like Ansible, Chef and Docker.",
       "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
       "quiz": "potato_monkey1",
       "addedAt": "2026-11-29"
@@ -21359,74 +19354,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0573",
-      "type": "single",
-      "stem": "A transaction tries to insert a delivery row whose `driver_id` refers to a driver that does not exist, and the database rejects it. Which ACID property is being protected?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Durability",
-          "explanation": "Wrong. Durability is about committed data surviving, not constraint checks."
-        },
-        {
-          "key": "b",
-          "text": "Isolation",
-          "explanation": "Wrong. Isolation is about concurrent transactions, not constraint checks."
-        },
-        {
-          "key": "c",
-          "text": "Consistency",
-          "explanation": "Correct. Modified data must pass all constraint checks, including foreign keys."
-        },
-        {
-          "key": "d",
-          "text": "Atomicity",
-          "explanation": "Wrong. Atomicity is all-or-nothing, not constraint checks."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Consistency: a transaction leaves the system in a consistent state, so modified data must pass all constraint checks (unique, foreign key, etc.).",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0574",
-      "type": "single",
-      "stem": "With Spring Data query derivation, which group of prefixes does the lecture say a method name can start with to read data?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`query`, `search` and `list`",
-          "explanation": "Wrong. These are not the prefixes the lecture lists."
-        },
-        {
-          "key": "b",
-          "text": "`read`, `get` and `find`",
-          "explanation": "Correct. `read`, `get` and `find` are the allowed read prefixes."
-        },
-        {
-          "key": "c",
-          "text": "Only `find`; other prefixes need @Query",
-          "explanation": "Wrong. `read` and `get` are also allowed."
-        },
-        {
-          "key": "d",
-          "text": "`select`, `fetch` and `load`",
-          "explanation": "Wrong. These are not the prefixes the lecture lists."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "In `readOrdersByDeliveryZipAndPlacedAtBetween`, `read` means the method reads data (\"get\" and \"find\" also allowed), and `By` starts the properties to match.",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0575",
       "type": "single",
       "stem": "An app uses plain JDBC with MySQL and must move to Oracle. Based on the lecture's JDBC diagram, what changes in the JDBC setup?",
@@ -21992,40 +19919,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0591",
-      "type": "single",
-      "stem": "A page is loaded from `https://shop.example.com/cart`, and its JavaScript calls `https://shop.example.com/api/orders`. Are these the same origin?",
-      "options": [
-        {
-          "key": "a",
-          "text": "No, because the paths are different",
-          "explanation": "Wrong. The path is not part of the origin."
-        },
-        {
-          "key": "b",
-          "text": "Yes, because protocol, host and port are all the same",
-          "explanation": "Correct. The origin is the scheme/host/port tuple, and all three match."
-        },
-        {
-          "key": "c",
-          "text": "Yes, but only if CORS is enabled on the back end",
-          "explanation": "Wrong. CORS is needed only for cross-origin requests."
-        },
-        {
-          "key": "d",
-          "text": "No, because `/api` marks a different server",
-          "explanation": "Wrong. The path does not change the origin."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "An origin is the scheme/host/port tuple; the path is not part of it. CORS is needed only for cross-origin requests.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0592",
       "type": "multi",
       "stem": "An AI coding assistant generated the controller below. Which statements are correct?\n\n```java\n@RestController\npublic class ReportController {\n    private static final String API_KEY = \"abc123-secret\";\n\n    @DeleteMapping(\"/admin/reports/{id}\")\n    public void delete(@PathVariable String id) throws SQLException {\n        conn.createStatement()\n            .execute(\"DELETE FROM reports WHERE id = \" + id);\n    }\n}\n```",
@@ -22464,40 +20357,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0604",
-      "type": "single",
-      "stem": "A test passes when run alone but fails in the full suite, because an earlier test leaves data in a shared list. What does the lecture recommend?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Fix the cause by isolating the setup, e.g. with @BeforeEach",
-          "explanation": "Correct. Fix the cause: isolate the setup with @BeforeEach."
-        },
-        {
-          "key": "b",
-          "text": "Add a sleep before the test and rerun it until it passes",
-          "explanation": "Wrong. Never sleep and hope."
-        },
-        {
-          "key": "c",
-          "text": "Treat it as a model regression and re-run the evaluation",
-          "explanation": "Wrong. This is traditional flakiness from shared state, not a model regression."
-        },
-        {
-          "key": "d",
-          "text": "Delete the earlier test so that the order no longer matters",
-          "explanation": "Wrong. The fix is isolation, not deleting tests."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Shared state and test order cause traditional flakiness. Fix the cause: isolate with @BeforeEach, mock the dependency, never sleep and hope.",
-      "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0605",
       "type": "single",
       "stem": "A team does regular change-based reviews on pull requests. According to the lecture, when is a good time to review a pull request?",
@@ -22709,40 +20568,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0611",
-      "type": "single",
-      "stem": "A pair agrees to work in 25-minute blocks, each followed by a short break, so the session stays sustainable. Which technique from the lecture is this?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The Pomodoro technique",
-          "explanation": "Correct. Pomodoro uses fixed time chunks with short breaks."
-        },
-        {
-          "key": "b",
-          "text": "Ping-pong pairing",
-          "explanation": "Wrong. Ping-pong pairing is a different technique, not fixed time blocks with breaks."
-        },
-        {
-          "key": "c",
-          "text": "The 5-second rule",
-          "explanation": "Wrong. The 5-second rule is not about time blocks with breaks."
-        },
-        {
-          "key": "d",
-          "text": "Pair rotation between stories",
-          "explanation": "Wrong. Pair rotation changes partners, not time blocks."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Pomodoro breaks work into chunks of time (e.g. 25 minutes, then a short break). It helps with time management, since pairing for too long is exhausting.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0612",
       "type": "multi",
       "stem": "Which statements about the two hats of refactoring are correct?",
@@ -22920,40 +20745,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0617",
-      "type": "single",
-      "stem": "In the lecture's sample GitHub Actions workflow, the repository secret `SNYK_TOKEN` was deleted by mistake. Which step is the first to be directly affected?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Checkout code",
-          "explanation": "Wrong. Checkout does not use `SNYK_TOKEN`."
-        },
-        {
-          "key": "b",
-          "text": "Security scan with Snyk",
-          "explanation": "Correct. The Snyk step reads `SNYK_TOKEN` and runs right after checkout."
-        },
-        {
-          "key": "c",
-          "text": "Set up JDK 21",
-          "explanation": "Wrong. JDK setup does not use `SNYK_TOKEN`."
-        },
-        {
-          "key": "d",
-          "text": "Log in to Azure",
-          "explanation": "Wrong. The Azure login uses AZURE_CREDENTIALS."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "The Snyk step reads `SNYK_TOKEN` from GitHub secrets and runs right after checkout. Checkout and JDK setup do not use it; the Azure login uses AZURE_CREDENTIALS.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0618",
       "type": "single",
       "stem": "A team adds a DAST scan (e.g. ZAP) to its pipeline: commit, build and test, deploy to staging, deploy to production. Where is the earliest point the DAST scan can run?",
@@ -22983,40 +20774,6 @@
         "c"
       ],
       "explanation": "DAST is blackbox and uses the inputs and outputs of running software, so it comes later than SAST. Staging, not production, is where test data lives.",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "potato_monkey1",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0619",
-      "type": "single",
-      "stem": "According to the lecture, what is a running container in relation to a container image?",
-      "options": [
-        {
-          "key": "a",
-          "text": "An instance of the image",
-          "explanation": "Correct. `docker run` starts a container, an instance of the image."
-        },
-        {
-          "key": "b",
-          "text": "A registry that stores the image",
-          "explanation": "Wrong. A registry stores images; it is not a container."
-        },
-        {
-          "key": "c",
-          "text": "The Dockerfile used to build the image",
-          "explanation": "Wrong. The Dockerfile builds the image."
-        },
-        {
-          "key": "d",
-          "text": "A compressed archive of the image's source code",
-          "explanation": "Wrong. A container is a running instance, not a compressed archive."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "`docker build` makes an image from a Dockerfile; `docker run` starts a container, an instance of the image, and one image can start many containers.",
       "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "potato_monkey1",
       "addedAt": "2026-11-29"
@@ -24080,40 +21837,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0649",
-      "type": "single",
-      "stem": "What query string does the code below build?\n\n```java\nString spoiledData = \"1; DROP TABLE users;\";\nString query = \"SELECT * FROM users where id=\" + spoiledData;\n```",
-      "options": [
-        {
-          "key": "a",
-          "text": "`SELECT * FROM users where id=1; DROP TABLE users;`",
-          "explanation": "Correct. Concatenation adds the input as a second SQL command."
-        },
-        {
-          "key": "b",
-          "text": "`SELECT * FROM users where id='1; DROP TABLE users;'`",
-          "explanation": "Wrong. Concatenation adds no quotes around the input."
-        },
-        {
-          "key": "c",
-          "text": "`SELECT * FROM users where id=?`",
-          "explanation": "Wrong. `?` comes from a PreparedStatement, not concatenation."
-        },
-        {
-          "key": "d",
-          "text": "`SELECT * FROM users where id=1`",
-          "explanation": "Wrong. The whole input string is appended, not only `1`."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Concatenation mixes data into code, so the input becomes a second SQL command that drops the table. A PreparedStatement with `?` creates a fixed, already-parsed statement that does not change with the input.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey2",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0650",
       "type": "multi",
       "stem": "According to the lecture, why should an app not store users' passwords as plain text?",
@@ -24149,40 +21872,6 @@
         "d"
       ],
       "explanation": "Stored passwords are exposed to insider and outsider attacks, and a leak spreads to other services because users reuse credentials. Store a salted hash, or do not store passwords at all.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey2",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0651",
-      "type": "single",
-      "stem": "According to the lecture, what is #2 on the OWASP Top 10 list of web security risks?",
-      "options": [
-        {
-          "key": "a",
-          "text": "SQL injection",
-          "explanation": "Wrong. SQL injection is #1."
-        },
-        {
-          "key": "b",
-          "text": "Weak password hashing",
-          "explanation": "Wrong. Weak hashing is not #2 in the lecture."
-        },
-        {
-          "key": "c",
-          "text": "Base64 encoding of credentials",
-          "explanation": "Wrong. Base64 encoding is not #2 in the lecture."
-        },
-        {
-          "key": "d",
-          "text": "Authorization",
-          "explanation": "Correct. Authorization is #2."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "The lecture places SQL injection at #1 and authorization at #2. Authentication says who you are; authorization says what you are allowed to do.",
       "source": "from course: indexed-mds/quiz2/09-Security.md",
       "quiz": "potato_monkey2",
       "addedAt": "2026-11-29"
@@ -24251,45 +21940,6 @@
         "a"
       ],
       "explanation": "Flow: login with username/password at the authorization server, receive the JWT, call the API with the Bearer token, the resource server validates the token, then returns the protected data.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey2",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0654",
-      "type": "multi",
-      "stem": "A team compares Amazon Cognito with building its own authentication. Based on the lecture's comparison table, which statements are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Cognito needs manual scaling efforts as the user base grows",
-          "explanation": "False. Cognito scales to millions of users."
-        },
-        {
-          "key": "b",
-          "text": "A self-built solution includes MFA, SSO and social login out of the box",
-          "explanation": "False. A self-built solution must implement MFA, SSO and social login itself."
-        },
-        {
-          "key": "c",
-          "text": "A self-built solution gives full control over the UI and the authentication process",
-          "explanation": "True. Self-built gives full control over UI and process."
-        },
-        {
-          "key": "d",
-          "text": "Cognito takes longer to develop, since it is built from scratch",
-          "explanation": "False. Cognito is faster to implement with SDKs."
-        },
-        {
-          "key": "e",
-          "text": "A self-built solution is maintained by AWS",
-          "explanation": "False. Cognito is managed by AWS; a self-built solution is maintained by you."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "Cognito scales to millions of users, includes MFA, SSO and social login, is managed by AWS and is faster to implement with SDKs, but has limited UI customization. Self-built gives full control but must implement and maintain everything.",
       "source": "from course: indexed-mds/quiz2/09-Security.md",
       "quiz": "potato_monkey2",
       "addedAt": "2026-11-29"
@@ -24703,74 +22353,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0666",
-      "type": "single",
-      "stem": "Use the IBM chart from the lecture (relative cost to fix a defect: design 1, implementation 6.5, testing 15, production 100). A defect would cost $200 to fix at design. About how much would it cost if it were found in production?",
-      "options": [
-        {
-          "key": "a",
-          "text": "$20,000",
-          "explanation": "Correct. 200 × 100 = $20,000."
-        },
-        {
-          "key": "b",
-          "text": "$3,000",
-          "explanation": "Wrong. $3,000 is the testing cost (200 × 15)."
-        },
-        {
-          "key": "c",
-          "text": "$1,300",
-          "explanation": "Wrong. $1,300 is the implementation cost (200 × 6.5)."
-        },
-        {
-          "key": "d",
-          "text": "$100,000",
-          "explanation": "Wrong. Production is 100 times, not 500 times, the design cost."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Production is 100 times the design cost: 200 × 100 = $20,000. ($3,000 is the testing cost and $1,300 the implementation cost.)",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "potato_monkey2",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0667",
-      "type": "single",
-      "stem": "In the lecture's two-stage Dockerfile, a teammate changes the runtime stage's last line to `ENTRYPOINT [\"java\", \"-jar\", \"target/app.jar\"]`, copied from the single-stage file. What happens when a container starts from the new image?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It works, because the runtime stage keeps the build stage's `target` folder",
-          "explanation": "Wrong. The runtime stage copies only the JAR, not `target`."
-        },
-        {
-          "key": "b",
-          "text": "It fails to start: the runtime stage has `app.jar` but no `target` folder",
-          "explanation": "Correct. The JAR is at `/app/app.jar`, so `target/app.jar` does not exist."
-        },
-        {
-          "key": "c",
-          "text": "It works, because Docker searches every stage for the JAR",
-          "explanation": "Wrong. Docker does not search other stages at run time."
-        },
-        {
-          "key": "d",
-          "text": "The image fails to build, because ENTRYPOINT runs at build time",
-          "explanation": "Wrong. ENTRYPOINT runs when the container starts, so the image builds."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "`COPY --from=build /app/target/*.jar app.jar` copies only the JAR into `/app` as `app.jar`; the source and `target` folder stay in the build stage. ENTRYPOINT runs when the container starts, so the image builds but the app does not start. (The exact failure is own answer.)",
-      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md",
-      "quiz": "potato_monkey2",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0668",
       "type": "single",
       "stem": "In the lecture's software lifecycle, a business need arises. Which step decides whether a new app, service or system is actually required before the SDLC is entered?",
@@ -24985,40 +22567,6 @@
       ],
       "explanation": "\"The judgement hasn't disappeared — it has moved into writing sound post-conditions.\" Checks that cannot be automated, such as requirements and design critique, are still validated by humans.",
       "source": "from course: indexed-mds/quiz1/01-Software Processes.md",
-      "quiz": "potato_monkey3",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0674",
-      "type": "single",
-      "stem": "In a requirements meeting, the business side talks only about features and deadlines, and ignores whether the technical team understands them or can deliver on time. What does the lecture say about this?",
-      "options": [
-        {
-          "key": "a",
-          "text": "The business side should lead the discussion, since it represents the paying customer",
-          "explanation": "Wrong. If either side dominates, the project loses."
-        },
-        {
-          "key": "b",
-          "text": "If either side dominates the communication, the project loses",
-          "explanation": "Correct. Requirements are a communication problem between both sides."
-        },
-        {
-          "key": "c",
-          "text": "The technical team should decide the scope, since it knows the tools and frameworks",
-          "explanation": "Wrong. If either side dominates, the project loses."
-        },
-        {
-          "key": "d",
-          "text": "It is fine, as long as every requirement is written down in a signed document",
-          "explanation": "Wrong. A signed document does not fix one-sided communication."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "Software requirements are a communication problem between the business side and the technical team. The lecture advises spreading decisions across the project and getting information early and often.",
-      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md",
       "quiz": "potato_monkey3",
       "addedAt": "2026-11-29"
     },
@@ -25996,40 +23544,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0702",
-      "type": "single",
-      "stem": "One breach example in the lecture notes that a product manager's WordPress password was a four-digit number, and that some accounts used passwords like \"qa\". How were the accounts actually compromised?",
-      "options": [
-        {
-          "key": "a",
-          "text": "By brute-forcing the four-digit password from outside the website itself",
-          "explanation": "Wrong. Weak passwords were not the way in."
-        },
-        {
-          "key": "b",
-          "text": "By sending phishing emails to the owners of the accounts",
-          "explanation": "Wrong. The way in was the site's implementation."
-        },
-        {
-          "key": "c",
-          "text": "Through flaws in the site's implementation, not the weak passwords",
-          "explanation": "Correct. The site's implementation was the way in."
-        },
-        {
-          "key": "d",
-          "text": "By reading the Base64-encoded passwords from network traffic",
-          "explanation": "Wrong. Weak passwords were not the way in; the implementation was."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "The example (alongside the MySQL.com SQL injection breach) shows that weak passwords were not the way in: the site's implementation was. No website is ever truly secure.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey3",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0703",
       "type": "multi",
       "stem": "Managed authorization servers such as AWS Cognito, Auth0 and Okta provide ready-to-use security solutions. Which features does the lecture list?",
@@ -26298,80 +23812,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0710",
-      "type": "single",
-      "stem": "According to the lecture, who popularized the term \"code smell\"?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Martin Fowler",
-          "explanation": "Wrong. Fowler is quoted on repetition and coverage."
-        },
-        {
-          "key": "b",
-          "text": "Robert Martin",
-          "explanation": "Wrong. Robert Martin is quoted on reading code."
-        },
-        {
-          "key": "c",
-          "text": "Don Roberts",
-          "explanation": "Wrong. Don Roberts gave the rule of three."
-        },
-        {
-          "key": "d",
-          "text": "Kent Beck",
-          "explanation": "Correct. Kent Beck popularized the term."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "The Code Smells slide says the term was popularized by Kent Beck. Don Roberts gave the rule of three; Robert Martin is quoted on reading code; Fowler on repetition and coverage.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "potato_monkey3",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0711",
-      "type": "multi",
-      "stem": "Which code smells does the class below show?\n\n```java\nclass TicketStats {\n    private int countTotalRefunds;\n    private int cancelledOrdersCount;\n\n    public Optional<Ticket> findTicket(String id) { ... }\n    public Ticket loadTicket(String id) { ... }\n}\n```",
-      "options": [
-        {
-          "key": "a",
-          "text": "Refused bequest",
-          "explanation": "False. There is no inheritance here."
-        },
-        {
-          "key": "b",
-          "text": "Inconsistent naming",
-          "explanation": "True. The counters use two naming styles."
-        },
-        {
-          "key": "c",
-          "text": "Feature envy",
-          "explanation": "False. No method uses another class's data heavily."
-        },
-        {
-          "key": "d",
-          "text": "Fat interface",
-          "explanation": "False. There is no interface here."
-        },
-        {
-          "key": "e",
-          "text": "Inconsistent method signatures",
-          "explanation": "True. Similar lookups return different types."
-        }
-      ],
-      "answer": [
-        "b",
-        "e"
-      ],
-      "explanation": "The counters are named in two styles (`countTotalRefunds` vs `cancelledOrdersCount`), and two similar lookups return different types (`Optional<Ticket>` vs `Ticket`). Fix: e.g. `totalRefunds` and `cancelledOrderCount`, and return `Optional<Ticket>` from both.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "potato_monkey3",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0712",
       "type": "single",
       "stem": "What idea behind pair programming does the lecture give?",
@@ -26479,40 +23919,6 @@
       ],
       "explanation": "Pong writes the minimum code just to pass the previous test (`return 1;`). The Map-based converter only appears after several ping-pong rounds, as a refactoring.",
       "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "potato_monkey3",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0715",
-      "type": "single",
-      "stem": "The lecture's sample GitHub Actions workflow reads `DOCKER_PASSWORD` and `AZURE_CREDENTIALS` from GitHub secrets instead of writing them into the file. On the week 1 DevSecOps \"shift left\" slide, which phase's concern does this match?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Release: ensuring proper configuration values, e.g. API keys and access tokens",
-          "explanation": "Correct. Release ensures proper configuration values such as API keys and tokens."
-        },
-        {
-          "key": "b",
-          "text": "Plan: analysing where, how and when security testing will be done",
-          "explanation": "Wrong. Plan is about planning security testing."
-        },
-        {
-          "key": "c",
-          "text": "Test: dynamic security testing of authentication, authorization and SQL injection",
-          "explanation": "Wrong. Test covers dynamic security testing."
-        },
-        {
-          "key": "d",
-          "text": "Operate: monitoring and observing live applications for attacks",
-          "explanation": "Wrong. Operate covers monitoring live applications."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "The Release phase ensures proper configuration values such as API keys, access tokens and firewall access, with tools like Ansible, Chef and Docker. The workflow keeps these credentials in stored secrets.",
-      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, indexed-mds/finals/12-Automation and Deployment.md",
       "quiz": "potato_monkey3",
       "addedAt": "2026-11-29"
     },
@@ -27280,40 +24686,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0737",
-      "type": "single",
-      "stem": "A 2024 study assessed the security of the code that GitHub Copilot generates. What did it find?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Newer versions suggested fewer vulnerable snippets, but still suggested insecure code",
-          "explanation": "Correct. Vulnerable suggestions fell from 36.54% to 27.25%, but insecure code remained."
-        },
-        {
-          "key": "b",
-          "text": "Newer versions no longer suggested insecure code, so security review became optional",
-          "explanation": "Wrong. The model still suggests insecure code, so review is still needed."
-        },
-        {
-          "key": "c",
-          "text": "Newer versions suggested more vulnerable snippets than the older versions had",
-          "explanation": "Wrong. Vulnerable suggestions fell, not rose."
-        },
-        {
-          "key": "d",
-          "text": "Only the code suggested in languages other than Java contained vulnerabilities",
-          "explanation": "Wrong. The finding was not limited to some languages."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "Vulnerable suggestions fell from 36.54% to 27.25%, \"nonetheless, it remains evident that the model still suggests insecure code\". Frontier models in 2026 emit fewer vulnerabilities, but the risk persists, so AI code must always be reviewed for security.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "potato_monkey4",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0738",
       "type": "single",
       "stem": "In loop engineering, how does the engineer's position change, according to the lecture?",
@@ -27419,46 +24791,6 @@
       ],
       "explanation": "A good evaluator defaults to doubt (\"assume the code is broken until proven otherwise\"), verifies by acting (runs the tests, clicks the UI), not just by reading, and hands the final \"done?\" call to a fresh model. The fix is structural, not better wording.",
       "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "potato_monkey4",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0741",
-      "type": "multi",
-      "stem": "Which pairings of a NoSQL data model with the example database given in the lecture are correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Wide-column store: Cassandra",
-          "explanation": "True. Cassandra is the wide-column example."
-        },
-        {
-          "key": "b",
-          "text": "Graph database: Cassandra",
-          "explanation": "False. Cassandra is a wide-column store."
-        },
-        {
-          "key": "c",
-          "text": "Key-value store: Neo4j",
-          "explanation": "False. Neo4j is a graph database; Redis is the key-value example."
-        },
-        {
-          "key": "d",
-          "text": "Wide-column store: Neo4j",
-          "explanation": "False. Neo4j is a graph database."
-        },
-        {
-          "key": "e",
-          "text": "Graph database: Neo4j",
-          "explanation": "True. Neo4j is the graph database example."
-        }
-      ],
-      "answer": [
-        "a",
-        "e"
-      ],
-      "explanation": "The lecture's common models: document stores (MongoDB), key-value stores (Redis), wide-column stores (Cassandra) and graph databases (Neo4j).",
-      "source": "from course: indexed-mds/quiz2/05-Persistence.md",
       "quiz": "potato_monkey4",
       "addedAt": "2026-11-29"
     },
@@ -27748,82 +25080,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0750",
-      "type": "single",
-      "stem": "Following the lecture's syntax for the HTTP authorization header, which line correctly sends a JWT?",
-      "options": [
-        {
-          "key": "a",
-          "text": "`Bearer: Authorization eyJhbGciOiJIUzI1NiJ9...`",
-          "explanation": "Wrong. The header name comes first."
-        },
-        {
-          "key": "b",
-          "text": "`Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...`",
-          "explanation": "Correct. The syntax is `Authorization: <type> <credentials>`."
-        },
-        {
-          "key": "c",
-          "text": "`WWW-Authenticate: Bearer eyJhbGciOiJIUzI1NiJ9...`",
-          "explanation": "Wrong. `WWW-Authenticate` is sent by the server with a 401."
-        },
-        {
-          "key": "d",
-          "text": "`Authorization: eyJhbGciOiJIUzI1NiJ9... Bearer`",
-          "explanation": "Wrong. The type comes before the credentials."
-        }
-      ],
-      "answer": [
-        "b"
-      ],
-      "explanation": "The syntax is `Authorization: <type> <credentials>`, e.g. `Authorization: Basic XXXX` or `Authorization: Bearer XXXX`. `WWW-Authenticate` is the header the server sends back with a 401.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey4",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0751",
-      "type": "multi",
-      "stem": "Given the Spring Security configuration below, which statements are correct? Users are stored with roles such as STAFF and CUSTOMER.\n\n```java\nhttp\n  .authorizeHttpRequests((authz) -> authz\n    .requestMatchers(HttpMethod.GET, \"/menu\", \"/menu/**\").permitAll()\n    .requestMatchers(HttpMethod.POST, \"/menu\").authenticated()\n    .requestMatchers(HttpMethod.DELETE, \"/menu/*\").authenticated())\n  .httpBasic(Customizer.withDefaults());\n```",
-      "options": [
-        {
-          "key": "a",
-          "text": "A logged-in CUSTOMER who sends DELETE to `/menu/12` gets 403, since only STAFF may delete",
-          "explanation": "False. `authenticated()` accepts a logged-in user of any role."
-        },
-        {
-          "key": "b",
-          "text": "A client that is not logged in can send GET to `/menu/12/allergens`",
-          "explanation": "True. `**` matches zero or more segments, so the path is public."
-        },
-        {
-          "key": "c",
-          "text": "A logged-in CUSTOMER can send POST to `/menu`",
-          "explanation": "True. Any logged-in user may POST to `/menu`."
-        },
-        {
-          "key": "d",
-          "text": "A client that is not logged in gets 401 when it sends DELETE to `/menu/12`",
-          "explanation": "True. No credentials to a protected URL gives 401."
-        },
-        {
-          "key": "e",
-          "text": "`authenticated()` marks the URLs to protect; `permitAll()` marks the ones to ignore",
-          "explanation": "True. `authenticated()` protects URLs; `permitAll()` leaves them open."
-        }
-      ],
-      "answer": [
-        "b",
-        "c",
-        "d",
-        "e"
-      ],
-      "explanation": "`authenticated()` only needs a logged-in user of any role; roles are checked only with `hasRole` or `hasAnyRole`. `**` matches zero or more path segments, so `/menu/12/allergens` is public. A request with no credentials to a protected URL gets 401.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey4",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0752",
       "type": "single",
       "stem": "An AI feature recommends an action for each change notice. Its evaluation test passes on all five runs:\n\n```java\n@RepeatedTest(5)\nvoid recommend_ShouldNotify_WhenBusRouteChanges() {\n    Change c = refSet.get(\"bus-route-2026\");\n    Recommendation r = parseJson(advisor.recommend(c));\n    assertEquals(Action.NOTIFY, r.action());\n    assertTrue(docs.exists(r.source()));\n}\n```\n\nWhich risk does the lecture point out that these assertions still leave open?",
@@ -28028,40 +25284,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0758",
-      "type": "single",
-      "stem": "Martin Fowler: \"If you can get today's work done today, but you do it in such a way that you can't possibly get tomorrow's work done tomorrow, then you lose.\" Which benefit of code review does the lecture use this quote to support?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Insurance against the author's disappearance",
-          "explanation": "Wrong. This quote is about speed through code quality."
-        },
-        {
-          "key": "b",
-          "text": "Spreading knowledge to newcomers in the team",
-          "explanation": "Wrong. This quote is about speed through code quality."
-        },
-        {
-          "key": "c",
-          "text": "Forcing authors to articulate their decisions",
-          "explanation": "Wrong. This quote is about speed through code quality."
-        },
-        {
-          "key": "d",
-          "text": "Improving development speed via code quality",
-          "explanation": "Correct. The quote sits under \"Improve development speed\"."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "Under \"Improve development speed\", the slide asks what the goal of software development is: better code quality, which is easier to change and extend. Fowler's quote sits under that point.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "potato_monkey4",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0759",
       "type": "multi",
       "stem": "The lecture splits the goals of code review into \"improving the code\" and \"improving the coder\". Which of these are goals under \"improving the coder\"?",
@@ -28096,40 +25318,6 @@
         "c"
       ],
       "explanation": "Learning and teaching new techniques, design and coding standards is about the coder. Finding bugs, enhancing clarity, ensuring consistency, following best practices and matching the work requested all improve the code.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "potato_monkey4",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0760",
-      "type": "single",
-      "stem": "Which refactoring does the lecture recommend for the code below?\n\n```java\ndouble tankVolume(double radius, double height) {\n    double pi = 3.14159;\n    double baseArea = pi * Math.pow(radius, 2);\n    return baseArea * height;\n}\n\ndouble coneVolume(double radius, double height) {\n    double pi = 3.14159;\n    double baseArea = pi * Math.pow(radius, 2);\n    return baseArea * height / 3.0;\n}\n```",
-      "options": [
-        {
-          "key": "a",
-          "text": "Replace a conditional with polymorphism, with one Shape subclass per volume",
-          "explanation": "Wrong. There is no conditional to replace."
-        },
-        {
-          "key": "b",
-          "text": "Move both methods to the class whose data they use the most",
-          "explanation": "Wrong. The problem is duplicated code, not feature envy."
-        },
-        {
-          "key": "c",
-          "text": "Extract the repeated area code into one method, e.g. `circleArea()`",
-          "explanation": "Correct. Extract the duplicated code into another method (DRY)."
-        },
-        {
-          "key": "d",
-          "text": "Split the class's interface into smaller, client-specific interfaces",
-          "explanation": "Wrong. There is no interface here."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "This mirrors the lecture's cylinder/hemisphere example of duplicated code (violating SRP and OCP). The fix is to extract the duplicated code into another method (DRY), as in `calculateCircleArea`, which also uses `Math.PI` instead of a hand-typed constant.",
       "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
       "quiz": "potato_monkey4",
       "addedAt": "2026-11-29"
@@ -29045,74 +26233,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0786",
-      "type": "single",
-      "stem": "Which statement about REST matches the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "An architectural style for HTTP-based apps, proposed by R. Fielding in 2000",
-          "explanation": "Correct. REST is an architectural style for HTTP-based apps, from Fielding in 2000."
-        },
-        {
-          "key": "b",
-          "text": "A network protocol that replaces HTTP with a faster binary format for calling web services",
-          "explanation": "Wrong. REST is an architectural style, not a protocol."
-        },
-        {
-          "key": "c",
-          "text": "A Spring library that converts Java objects into JSON automatically inside each controller",
-          "explanation": "Wrong. JSON conversion is done by a library, not by REST."
-        },
-        {
-          "key": "d",
-          "text": "A W3C standard that requires every message to be an XML document with a fixed schema",
-          "explanation": "Wrong. REST is an architectural style using web standards, not an XML-only standard."
-        }
-      ],
-      "answer": [
-        "a"
-      ],
-      "explanation": "REST (Representational State Transfer) was \"proposed by R. Fielding in 2000\": \"a definition of an architectural style that includes a set of principles, properties, and constraints for HTTP-based applications\", using web standards such as HTTP, URL, JSON and HTML. JSON conversion is done by a library that Spring Boot pulls in, not by REST itself.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "potato_monkey5",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0787",
-      "type": "single",
-      "stem": "In the lecture's `BookController`, the method `addBook` is annotated with `@ResponseStatus(HttpStatus.CREATED)` and `@PostMapping(\"/books\")`. A client posts a valid book. What does `@ResponseStatus(HttpStatus.CREATED)` do?",
-      "options": [
-        {
-          "key": "a",
-          "text": "It makes Spring reject the request unless a book with that title already exists",
-          "explanation": "Wrong. The annotation sets the status; it does not reject requests."
-        },
-        {
-          "key": "b",
-          "text": "It makes Spring answer 200 OK with an empty body, since the book is saved in the background",
-          "explanation": "Wrong. POST that creates a resource returns 201, not 200."
-        },
-        {
-          "key": "c",
-          "text": "It marks the method as the handler for 404 errors thrown by all of the controllers",
-          "explanation": "Wrong. The annotation is not an error handler."
-        },
-        {
-          "key": "d",
-          "text": "It sets the response status to 201, the code for a created resource",
-          "explanation": "Correct. It sets the response status to 201 Created."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "The lecture's HTTP table pairs POST (create resource) with 201 (Resource created), and the sample response is `HTTP/1.1 201 Created`. `@ResponseStatus(HttpStatus.CREATED)` on the POST handler makes a successful call return that status.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "potato_monkey5",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0788",
       "type": "single",
       "stem": "According to the lecture, what does loop engineering automate that harness engineering leaves behind?",
@@ -29176,47 +26296,6 @@
         "a"
       ],
       "explanation": "\"Discovery sets the ceiling; verification is the move that can say 'no'.\" Discovery finds work worth doing (don't just hand the loop a list), so the loop can never do better than the work it finds.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "potato_monkey5",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0790",
-      "type": "multi",
-      "stem": "The lecture describes one engineer's morning: Addy Osmani's triage loop. Which steps are part of it?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Anything uncertain is merged anyway, so that the inbox stays empty",
-          "explanation": "False. Anything uncertain waits in an inbox for the human."
-        },
-        {
-          "key": "b",
-          "text": "A skill reads failing CI, open issues and recent commits",
-          "explanation": "True. A skill reads failing CI, issues and commits."
-        },
-        {
-          "key": "c",
-          "text": "The engineer prompts the agent line by line for each open issue",
-          "explanation": "False. Prompting line by line is what loop engineering stops doing."
-        },
-        {
-          "key": "d",
-          "text": "Fixes are drafted in isolated worktrees",
-          "explanation": "True. Fixes are drafted in isolated worktrees."
-        },
-        {
-          "key": "e",
-          "text": "A reviewer agent checks the work; PRs open automatically",
-          "explanation": "True. A reviewer agent checks the work and PRs open automatically."
-        }
-      ],
-      "answer": [
-        "b",
-        "d",
-        "e"
-      ],
-      "explanation": "In Osmani's triage loop, a skill reads failing CI, open issues and recent commits, then drafts fixes in isolated worktrees. A reviewer agent checks the work, PRs open automatically, and \"anything uncertain waits in an inbox\" for the human. Prompting line by line is exactly what loop engineering stops doing.",
       "source": "from course: indexed-mds/quiz1/04-Software Design.md",
       "quiz": "potato_monkey5",
       "addedAt": "2026-11-29"
@@ -29331,40 +26410,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0794",
-      "type": "single",
-      "stem": "In 2011, LulzSec broke into SonyPictures.com and accessed the details of a million users. According to the lecture's news excerpt, how did they get in?",
-      "options": [
-        {
-          "key": "a",
-          "text": "By guessing a product manager's four-digit WordPress password",
-          "explanation": "Wrong. The four-digit password belongs to a different example."
-        },
-        {
-          "key": "b",
-          "text": "By stealing a JWT signing key that had been committed to GitHub",
-          "explanation": "Wrong. The site was owned by SQL injection, not a stolen key."
-        },
-        {
-          "key": "c",
-          "text": "Through a very simple SQL injection",
-          "explanation": "Correct. The site was owned by a very simple SQL injection."
-        },
-        {
-          "key": "d",
-          "text": "Through a denial-of-service attack that took down the login page",
-          "explanation": "Wrong. The site was owned by SQL injection, not a DoS attack."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "LulzSec said the site \"was owned by a very simple SQL injection, one of the most primitive and common vulnerabilities\": \"From a single injection, we accessed EVERYTHING.\" The four-digit WordPress password belongs to a different example, where accounts were actually compromised through implementation flaws.",
-      "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey5",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0795",
       "type": "single",
       "stem": "The lecture's password management slide says you have two choices about users' passwords. What are they?",
@@ -29429,40 +26474,6 @@
       ],
       "explanation": "An authorization server authenticates the user (e.g. with username and password), generates tokens and defines permissions (scope); \"the login endpoint in the lab /auth/login can be considered a simplified version of such server\". OAuth2 itself is an authorization framework that lets apps obtain limited access to user accounts.",
       "source": "from course: indexed-mds/quiz2/09-Security.md",
-      "quiz": "potato_monkey5",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0797",
-      "type": "single",
-      "stem": "The lecture lists real software failures to show why testing matters. Which one is its 2024 example?",
-      "options": [
-        {
-          "key": "a",
-          "text": "A 14-hour outage of Facebook, Instagram and WhatsApp caused by a News Feed issue",
-          "explanation": "Wrong. The Facebook outage was in 2019."
-        },
-        {
-          "key": "b",
-          "text": "606 recorded software failures in one year, affecting 3.7 billion people",
-          "explanation": "Wrong. The 606 failures were in 2017."
-        },
-        {
-          "key": "c",
-          "text": "A SQL injection that exposed the details of a million SonyPictures.com users",
-          "explanation": "Wrong. The Sony SQL injection (2011) is from the security lecture."
-        },
-        {
-          "key": "d",
-          "text": "A faulty CrowdStrike update that crashed about 8.5 million Windows devices",
-          "explanation": "Correct. The 2024 CrowdStrike update crashed about 8.5 million Windows devices."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "2024: the CrowdStrike update crashed about 8.5 million Windows devices and cost Fortune 500 companies an estimated $5.4 billion. The 14-hour Facebook outage was in 2019 and the 606 failures in 2017. The Sony SQL injection (2011) is from the security lecture.",
-      "source": "from course: indexed-mds/quiz2/10-Software Testing.md",
       "quiz": "potato_monkey5",
       "addedAt": "2026-11-29"
     },
@@ -30139,40 +27150,6 @@
       "addedAt": "2026-11-29"
     },
     {
-      "id": "q0816",
-      "type": "single",
-      "stem": "A circus ticket-kiosk app has nine classes. Each one creates its own printer in its constructor with `this.printer = new ReceiptPrinter();`. The `ReceiptPrinter` constructor is now changed to `public ReceiptPrinter(PaperRoll roll)`. Based on the lecture's plain-Java `Car`/`Driver` example, which statement is correct?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Nothing breaks, because the nine classes depend on `ReceiptPrinter` only loosely through its constructor",
-          "explanation": "Wrong. Hard-coded creation is tight coupling, not loose."
-        },
-        {
-          "key": "b",
-          "text": "Only `ReceiptPrinter` must change, because each of the nine classes can look up a working printer by itself",
-          "explanation": "Wrong. Each class creates its own printer with `new`, so each must change."
-        },
-        {
-          "key": "c",
-          "text": "The code breaks and must be changed in many places, because each class hard-codes how its dependency is created",
-          "explanation": "Correct. Each class hard-codes how its dependency is created."
-        },
-        {
-          "key": "d",
-          "text": "Only the unit tests break; the nine classes still compile, because Java supplies a default `PaperRoll` argument",
-          "explanation": "Wrong. Java supplies no default constructor argument; the code breaks."
-        }
-      ],
-      "answer": [
-        "c"
-      ],
-      "explanation": "The lecture's `Car` creates `new Driver()` itself. When `Driver` changes (it now needs a `License`), \"the code will break\" and \"we need to change the code in many places\". This is tightly coupled code: a hard-coded reference to the dependency's implementation. Each of the nine classes calls the old constructor, so each must change.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "banana20",
-      "addedAt": "2026-11-29"
-    },
-    {
       "id": "q0817",
       "type": "multi",
       "stem": "A team wires all its objects by hand through constructors, as in the lecture's `Car(Driver injectedDriver)` example. It asks why it should adopt a DI framework such as Spring. Which statements match the lecture?",
@@ -30243,80 +27220,6 @@
         "b"
       ],
       "explanation": "Loop engineering: \"stop prompting the agent line by line — design the system that prompts it for you\". You move from inside the loop (the human clock) to outside it (the person who builds the loop). Better prompts are only the bottom layer; the layers \"stack, they don't replace\", so c is also wrong.",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "banana20",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0819",
-      "type": "multi",
-      "stem": "A team runs two coding-agent jobs. Job A checks a dev server on one developer's laptop every minute and reads files that exist only on that laptop. Job B scans new issues and open pull requests every night. Which statements match the lecture's \"Scheduling: Local vs. Cloud\" slide?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Job A fits a local `/loop`, which can see local files, as long as the laptop stays on",
-          "explanation": "True. Local `/loop` sees local files while the machine is on."
-        },
-        {
-          "key": "b",
-          "text": "Job A should move to a cloud schedule, since cloud schedules can run every minute",
-          "explanation": "False. Cloud schedules have about a 1-hour minimum."
-        },
-        {
-          "key": "c",
-          "text": "A local `/loop` keeps running after the laptop's lid is closed",
-          "explanation": "False. A local `/loop` stops when the lid is closed."
-        },
-        {
-          "key": "d",
-          "text": "A mature loop uses only one kind of scheduling, so the team should pick local or cloud for both jobs",
-          "explanation": "False. A mature loop uses both."
-        },
-        {
-          "key": "e",
-          "text": "Job B fits a cloud schedule, which runs with the machine off, with a minimum interval of about an hour",
-          "explanation": "True. Cloud runs with the machine off, about hourly."
-        }
-      ],
-      "answer": [
-        "a",
-        "e"
-      ],
-      "explanation": "Local (`/loop`): the machine must stay on, about a 1-minute interval, and it can see your local files, so it suits Job A (and stops when the lid is closed). Cloud schedules run with the machine off, but at about a 1-hour minimum, so they suit the nightly Job B and cannot run every minute. \"A mature loop uses both: local for tight inner checks, cloud for the overnight sweep\" (d is wrong).",
-      "source": "from course: indexed-mds/quiz1/04-Software Design.md",
-      "quiz": "banana20",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0820",
-      "type": "single",
-      "stem": "According to the lecture's \"Stay the Engineer\" slide, loops make code generation nearly free. What becomes the scarce resource?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Tokens, since every loop sooner or later runs into a hard budget cap",
-          "explanation": "Wrong. The lecture names judgment, not tokens."
-        },
-        {
-          "key": "b",
-          "text": "Typing speed, since a human still has to write most of the code",
-          "explanation": "Wrong. Generation is nearly free; typing is not the bottleneck."
-        },
-        {
-          "key": "c",
-          "text": "Compute, since each parallel agent needs its own isolated worktree",
-          "explanation": "Wrong. The lecture names judgment, not compute."
-        },
-        {
-          "key": "d",
-          "text": "Judgment",
-          "explanation": "Correct. Judgment becomes the scarce resource."
-        }
-      ],
-      "answer": [
-        "d"
-      ],
-      "explanation": "\"Loops make generation nearly free — so judgment becomes the scarce resource.\" A loop is a faithful multiplier: it amplifies the understanding (or the laziness) its builder brings.",
       "source": "from course: indexed-mds/quiz1/04-Software Design.md",
       "quiz": "banana20",
       "addedAt": "2026-11-29"
@@ -30426,88 +27329,6 @@
         "d"
       ],
       "explanation": "Smell \"reuse variables\": each variable should have one clear purpose; introduce new variables when needed (the slide's example reuses `dayOfMonth`). Smell \"magic numbers\": constants that appear with no explanation should be declared as named constants. Smells might not be bugs and are not technically incorrect; the method here returns the right result (a is wrong).",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "banana20",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0824",
-      "type": "multi",
-      "stem": "Select all the **INCORRECT** statements about code smells and technical debt, according to the lecture.",
-      "options": [
-        {
-          "key": "a",
-          "text": "A code smell is always a bug, so code that has a smell is technically incorrect",
-          "explanation": "True. This is incorrect: smells might not be bugs."
-        },
-        {
-          "key": "b",
-          "text": "The term \"code smell\" was popularized by Kent Beck",
-          "explanation": "False. This is correct: Kent Beck popularized the term."
-        },
-        {
-          "key": "c",
-          "text": "Judging smells is subjective: it depends on the language, the developers, the methodology and so on",
-          "explanation": "False. This is correct: judging smells is subjective."
-        },
-        {
-          "key": "d",
-          "text": "In the technical debt metaphor, the interest is the extra effort it takes to add new features",
-          "explanation": "False. This is correct: the extra effort is the interest."
-        },
-        {
-          "key": "e",
-          "text": "Code smells cannot be spotted quickly; they can only be found by automated tools",
-          "explanation": "True. This is incorrect: smells can be spotted quickly."
-        }
-      ],
-      "answer": [
-        "a",
-        "e"
-      ],
-      "explanation": "Code smells \"might not be bugs\" and are \"not technically incorrect\" (a is incorrect). They \"can be spotted quickly\", e.g. a long method or class (e is incorrect). The other statements are on the slides: the term was popularized by Kent Beck, judging smells is subjective, and the extra effort to add new features is the interest paid on technical debt.",
-      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
-      "quiz": "banana20",
-      "addedAt": "2026-11-29"
-    },
-    {
-      "id": "q0825",
-      "type": "multi",
-      "stem": "Which statements about pair programming match the lecture?",
-      "options": [
-        {
-          "key": "a",
-          "text": "Jean Bartik and Frances Bilas, programming the ENIAC computer in 1946, decided to work in pairs",
-          "explanation": "True. Bartik and Bilas paired on the ENIAC in 1946."
-        },
-        {
-          "key": "b",
-          "text": "Pairing helps keep the work in progress (WIP) low",
-          "explanation": "True. Pairing keeps WIP low."
-        },
-        {
-          "key": "c",
-          "text": "Pair programming became mainstream within a few years of the ENIAC",
-          "explanation": "False. It took more than 50 years to become mainstream."
-        },
-        {
-          "key": "d",
-          "text": "The idea behind it: if occasional code reviews are good, constant code reviews are better",
-          "explanation": "True. Constant code reviews are better."
-        },
-        {
-          "key": "e",
-          "text": "Code review happens on the go, so errors are caught along the way, not after the fact",
-          "explanation": "True. Errors are caught along the way."
-        }
-      ],
-      "answer": [
-        "a",
-        "b",
-        "d",
-        "e"
-      ],
-      "explanation": "Jean Bartik and Frances Bilas, programming the ENIAC in 1946, decided to work in pairs. Yet it \"took more than 50 years for the idea to become mainstream\" (c is wrong). The idea: \"occasional code reviews are good, so constant code reviews are better\". The benefits include code review on the go (errors caught along the way, not after the fact) and keeping the WIP low.",
       "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md",
       "quiz": "banana20",
       "addedAt": "2026-11-29"

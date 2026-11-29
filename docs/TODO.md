@@ -1,0 +1,1 @@
+- [ ] CLI to delete questions
