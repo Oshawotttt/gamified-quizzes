@@ -1,0 +1,705 @@
+{
+  "version": 1,
+  "title": "banana19",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A farm-stay booking app is planned with a story map, like the one on the lecture's \"Release Planning: Backbone and Skeleton\" slide. Across the top are the epics \"Find a farm stay\", \"Book a room\" and \"Join a farm activity\". Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The epics must first be put in strict priority order, since that order decides which epic is built first",
+          "explanation": "False. We usually do not need to prioritize backbone items."
+        },
+        {
+          "key": "b",
+          "text": "The epics across the top form the backbone: the essential capabilities the app needs to have",
+          "explanation": "True. The backbone is the essential capabilities."
+        },
+        {
+          "key": "c",
+          "text": "The stories attached under each epic are the ribs of the walking skeleton, and these stories need to be prioritized",
+          "explanation": "True. The ribs are stories under each epic and need prioritizing."
+        },
+        {
+          "key": "d",
+          "text": "The walking skeleton is one epic built completely, story by story, before work on the next epic starts",
+          "explanation": "False. The skeleton is end-to-end, not one finished epic."
+        },
+        {
+          "key": "e",
+          "text": "The top-level stories under the epics together describe an MVP with end-to-end functionality",
+          "explanation": "True. Top-level stories describe the MVP."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The backbone is the epics, \"essential capabilities your software needs to have\", and \"we usually do not need to prioritize backbone items\". The walking skeleton is the stories (ribs) attached to each piece of the backbone, which need prioritizing; the top-level stories describe the MVP with end-to-end functionality, not one finished epic.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A glacier-hike booking team has an average velocity of 40 story points. In the coming two-week sprint, two of its five developers are on holiday for one week. How should the PBIs for this sprint be selected, according to the lecture's sprint planning activities?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The product owner selects 40 points of PBIs, since the velocity is already known, and the developers accept them",
+          "explanation": "Wrong. Developers decide; the PO accepts the forecast."
+        },
+        {
+          "key": "b",
+          "text": "The Scrum Master shares the 40 points among the three developers who are not on holiday that week",
+          "explanation": "Wrong. Developers forecast together; the Scrum Master does not share out points."
+        },
+        {
+          "key": "c",
+          "text": "The team lowers the point estimates of the candidate PBIs, so that 40 points still fit into the shorter time",
+          "explanation": "Wrong. Story-point estimates are not changed to fit."
+        },
+        {
+          "key": "d",
+          "text": "Developers forecast what they can finish, weighing goal, velocity and holidays; the PO accepts it",
+          "explanation": "Correct. Developers balance goal, velocity and capacity."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In \"Select PBIs for the sprint\", developers forecast how many candidate PBIs they can complete, \"balancing the sprint goal, historical velocity, and capacity constraints (holidays, other project duties, etc.)\". Developers decide; the PO accepts the resulting forecast. Story-point estimates are not changed to fit.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the **INCORRECT** statements about computing infrastructure, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "With containers, each app runs on its own guest OS, which is why container images are measured in GB",
+          "explanation": "True. This is incorrect: containers share the host kernel and images are MB."
+        },
+        {
+          "key": "b",
+          "text": "A hypervisor abstracts and allocates a host machine's physical resources, so several guest OSes can run in isolation on the same hardware",
+          "explanation": "False. This is correct: it is on the slides."
+        },
+        {
+          "key": "c",
+          "text": "Cloud-based infrastructure makes budget planning, accounting and regulation easier than on-premises infrastructure does",
+          "explanation": "True. This is incorrect: easier budgeting and regulation is an on-premises advantage."
+        },
+        {
+          "key": "d",
+          "text": "Containers give better security isolation than VMs, because all the containers share the host OS kernel",
+          "explanation": "True. This is incorrect: VMs give much better isolation."
+        },
+        {
+          "key": "e",
+          "text": "On-premises infrastructure has a problem of under-utilization, and needs significant upfront cost and an in-house management team",
+          "explanation": "False. This is correct: it is on the slides."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "All containers share the host OS kernel, with no guest OS per app, and container images are MB while VM images are GB. Easier budget planning, accounting and regulation is an on-premises advantage. VMs give much better security isolation; the shared kernel gives containers more chances for interference and attacks. b and e are stated on the slides.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A quiz-night league app's team has estimated stories in points for many months. Looking back, its recent 3-point stories now take about as much work as its 5-point stories did at the start. Which practice from the lecture is meant to stop this kind of drift?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Story triangulation: check each new estimate against already-estimated stories of that size",
+          "explanation": "Correct. Triangulation stops the meaning of a point drifting."
+        },
+        {
+          "key": "b",
+          "text": "Story counting: rate every story on a 1, 2 or 3 point scale and track the number of stories finished",
+          "explanation": "Wrong. Story counting does not fix point drift."
+        },
+        {
+          "key": "c",
+          "text": "Converting story points into person-days at each sprint review, so that one point always means the same number of days",
+          "explanation": "Wrong. Agile uses relative units, not person-days."
+        },
+        {
+          "key": "d",
+          "text": "Asking the product owner to re-estimate the older stories, since the product owner knows the features best",
+          "explanation": "Wrong. The product owner should not estimate."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Story triangulation estimates a story by its relationship to other stories, \"to ensure that team are not gradually changing the meaning of story point during the estimation process\". Agile uses relative units, not person-days, and the customer/product owner should not estimate.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A community-fridge app team starts the execution of its sprint. Which activities does the lecture list for sprint execution?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Develop, test and integrate the features and user stories in the sprint backlog",
+          "explanation": "True. Implementation is listed."
+        },
+        {
+          "key": "b",
+          "text": "Break down more tasks, reassign work and adjust priorities when uncertainties or technical challenges come up",
+          "explanation": "True. Just-in-time task planning is listed."
+        },
+        {
+          "key": "c",
+          "text": "Re-estimate the story points of every selected PBI at the end of each day, so that the velocity stays up to date",
+          "explanation": "False. Re-estimating story points daily is not listed."
+        },
+        {
+          "key": "d",
+          "text": "Update the task board as work moves from \"To do\" to \"In progress\" to \"Done\"",
+          "explanation": "True. Progress tracking on the task board is listed."
+        },
+        {
+          "key": "e",
+          "text": "Communicate, manage impediments, and hold daily standups if needed",
+          "explanation": "True. Communication and standups are listed."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The \"Sprint Execution in Class\" slide lists implementation, just-in-time task planning and adjustment, progress tracking on the task board, and communication, managing impediments and daily standups. Re-estimating story points daily is not on it.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A tide-pool tour app is run with this compose file:\n\n```yaml\nservices:\n  web:\n    image: tidepool-web:2.1\n    networks:\n      - frontend\n  api:\n    image: tidepool-api:2.1\n    environment:\n      DB_PASSWORD: ${DB_PASSWORD}\n    networks:\n      - frontend\n      - backend\n  db:\n    image: postgres:16-alpine\n    environment:\n      POSTGRES_PASSWORD: ${DB_PASSWORD}\n    volumes:\n      - tour-data:/var/lib/postgresql/data\n    networks:\n      - backend\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`tour-data` is a network that lets `db` send its data to `api`",
+          "explanation": "False. `tour-data` is a volume."
+        },
+        {
+          "key": "b",
+          "text": "`api` is on both networks, so it can communicate with both `web` and `db`",
+          "explanation": "True. `api` shares a network with each."
+        },
+        {
+          "key": "c",
+          "text": "The file can only be run by Docker Compose, since its format is defined by Docker alone",
+          "explanation": "False. The spec is platform-agnostic."
+        },
+        {
+          "key": "d",
+          "text": "`web` and `db` share no network, so the file does not let these two containers communicate directly",
+          "explanation": "True. `web` and `db` share no network."
+        },
+        {
+          "key": "e",
+          "text": "Before running `docker compose up` on the cloud VM, the real password should be typed into the file in place of `${DB_PASSWORD}`",
+          "explanation": "False. Env variables and secrets are transferred, not written into the file."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "In the Compose Specification, networks are for container communication and volumes are persistent storage, so `tour-data` is a volume. `api` shares `frontend` with `web` and `backend` with `db`; `web` and `db` share none. The specification is platform-agnostic and other tools can implement it. Env variables and secrets are transferred to the server along with the compose file, not written into it.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the first requirements meetings for a bike-repair café's booking app, the café owners talk only about the features they want and the opening date. They never check whether the developers understand what is needed, or whether they can deliver by that date. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "This is the right balance, because the business side pays for the software and so should set both the scope and the date",
+          "explanation": "Wrong. Neither side should dominate."
+        },
+        {
+          "key": "b",
+          "text": "Only a dominant technical side is a risk; the developers should accept the features and the date as given",
+          "explanation": "Wrong. Either side dominating is a risk."
+        },
+        {
+          "key": "c",
+          "text": "The project loses if either side dominates; here the business side cares only about functionality and time",
+          "explanation": "Correct. The business side here cares only about functionality and time."
+        },
+        {
+          "key": "d",
+          "text": "The developers should answer with frameworks, tools and technical detail, so that the business side no longer dominates",
+          "explanation": "Wrong. Tech jargon is the technical side dominating instead."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"If either side dominates the communication, the project loses.\" A dominant business side is \"all about functionalities and time; little to no concern on whether tech team understand what needed, or able to deliver by deadlines\". Answering with tech jargon is the technical side dominating instead.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of sprint planning activity and typical participants match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Select PBIs for the sprint → the product owner decides; the developers accept the resulting list",
+          "explanation": "False. Developers decide; the PO accepts the forecast."
+        },
+        {
+          "key": "b",
+          "text": "Set or confirm the sprint goal → the product owner proposes; the entire team refines and agrees",
+          "explanation": "True. The PO proposes; the team refines and agrees."
+        },
+        {
+          "key": "c",
+          "text": "Present the ready backlog items → the Scrum Master leads; the product owner asks clarifying questions",
+          "explanation": "False. The PO leads; developers ask questions."
+        },
+        {
+          "key": "d",
+          "text": "Decompose PBIs into executable tasks → the developers collaborate; the Scrum Master facilitates",
+          "explanation": "True. Developers decompose; the SM facilitates."
+        },
+        {
+          "key": "e",
+          "text": "Quick estimation of a PBI missed in refinement → the developers, with the product owner clarifying scope",
+          "explanation": "True. Developers estimate; the PO clarifies scope."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The lecture's table: the PO proposes the sprint goal and the team refines and agrees; the PO leads the presentation of ready PBIs while developers ask clarifying questions; developers decide which PBIs to select and the PO accepts the forecast; developers decompose PBIs with the SM facilitating; developers do quick (re-)estimation with the PO clarifying scope.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "single",
+      "stem": "A tea-ceremony class app uses this Dockerfile:\n\n```dockerfile\n# ---- Build Stage ----\nFROM eclipse-temurin:21-jdk AS build\nWORKDIR /app\nRUN ./mvnw clean package -DskipTests\nCOPY . .\n\n# ---- Runtime Stage ----\nFROM eclipse-temurin:21-jre AS runtime\nWORKDIR /app\nCOPY --from=build /app/target/*.jar app.jar\nEXPOSE 8080\nENTRYPOINT [\"java\", \"-jar\", \"app.jar\"]\n```\n\nCompared with the lecture's two-stage Dockerfile, what is the problem?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The runtime stage must start from the JDK image as well, because a JRE-only image cannot run a JAR file",
+          "explanation": "Wrong. A JRE image can run a JAR."
+        },
+        {
+          "key": "b",
+          "text": "The build runs before `COPY . .`, so the source code is not in the build stage yet when Maven runs",
+          "explanation": "Correct. The source must be copied before the build."
+        },
+        {
+          "key": "c",
+          "text": "`-DskipTests` stops the final container from starting, because the JAR then contains no tested classes",
+          "explanation": "Wrong. Skipping tests for speed is as in the lecture."
+        },
+        {
+          "key": "d",
+          "text": "`COPY --from=build` copies the JDK, Maven and all the source files into the runtime image as well",
+          "explanation": "Wrong. Only the built JAR is copied."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "In the lecture's build stage, \"the source code is copied into the container before the build command\". Here the order is swapped. The JRE runtime stage, skipping tests for speed, and copying only the built JAR are all as in the lecture.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team's sprint burndown chart for a 10-day sprint shows these values:\n\n| Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|---|---|---|\n| Hours remaining | 200 | 196 | 204 | 199 | 197 | 150 | 100 | 50 | 0 | 0 |\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The rise from day 2 to day 3 can happen, because team members update their estimates of the remaining time for their tasks",
+          "explanation": "True. Updated estimates can raise remaining hours."
+        },
+        {
+          "key": "b",
+          "text": "The chart shows the story points remaining in the release at the end of each iteration",
+          "explanation": "False. Story points per iteration is the project burndown chart."
+        },
+        {
+          "key": "c",
+          "text": "Around mid-sprint the line is not tracking downwards; the lecture's responses include removing impediments, getting help, or reducing scope",
+          "explanation": "True. Remove impediments, get help or reduce scope."
+        },
+        {
+          "key": "d",
+          "text": "The flat start shows that the team's velocity in story points dropped compared with the last sprint",
+          "explanation": "False. The chart shows hours, not story-point velocity."
+        },
+        {
+          "key": "e",
+          "text": "As no hours remain on day 9, the product owner should add a new feature to the sprint for day 10",
+          "explanation": "False. No features are added during a sprint."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "A sprint burndown chart is \"an estimation of how much work remains in a sprint\", and team members update their estimates of remaining time for their tasks, so it can go up. If the line is not tracking down by mid-sprint: remove impediments, get help, reduce scope or abort the sprint. Story points remaining per iteration is the project burndown chart. No features are added during a sprint.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "Midway through a sprint for a bird-survey app, a developer finds that the story \"Record a sighting offline\" also needs a local cache, which nobody listed as a task at sprint planning. What does the lecture's sprint execution slide suggest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Move the story back to the product backlog, so that it is detailed again at the next backlog refinement",
+          "explanation": "Wrong. Just-in-time task planning handles it in the sprint."
+        },
+        {
+          "key": "b",
+          "text": "Raise the story's point estimate, since its scope has grown since the sprint planning meeting",
+          "explanation": "Wrong. Story-point estimates are kept unchanged."
+        },
+        {
+          "key": "c",
+          "text": "Leave the cache out until the next sprint planning, since the task list is fixed once planning ends",
+          "explanation": "Wrong. The task list is not frozen at planning."
+        },
+        {
+          "key": "d",
+          "text": "Add the cache as a new task now and reassign work if needed, as just-in-time task planning",
+          "explanation": "Correct. Break down more tasks and reassign work as needed."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Sprint execution includes \"just-in-time task planning and adjustment: as needed, break down more tasks, reassign work, and adjust priorities, address uncertainties or technical challenges\". The task list is not frozen at planning.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A skate-sharpening shop's booking app uses this GitHub Actions workflow (login steps not shown):\n\n```yaml\nname: Skate Shop Pipeline\non:\n  push:\n    branches: [ main ]\njobs:\n  ship:\n    runs-on: ubuntu-latest\n    steps:\n      - name: Checkout code\n        uses: actions/checkout@v4\n      - name: Build and test\n        run: ./mvnw clean test package\n      - name: Build and push Docker image\n        uses: docker/build-push-action@v6\n        with:\n          push: true\n          tags: ${{ secrets.DOCKER_USERNAME }}/skate-app:latest\n      - name: Deploy to production\n        uses: azure/container-apps-deploy-action@v1\n        with:\n          containerAppName: skate-app-prod\n          imageToDeploy: ${{ secrets.DOCKER_USERNAME }}/skate-app:latest\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It practises continuous deployment: each push to `main` whose tests pass reaches production with no human step",
+          "explanation": "True. Only failed tests stop deployment."
+        },
+        {
+          "key": "b",
+          "text": "It practises continuous delivery, which the lecture defines as deploying every change to production automatically",
+          "explanation": "False. Delivery keeps production manual."
+        },
+        {
+          "key": "c",
+          "text": "A push to a feature branch also runs this pipeline, because continuous integration builds every commit on every branch",
+          "explanation": "False. The trigger is pushes to `main` only."
+        },
+        {
+          "key": "d",
+          "text": "Unlike the lecture's sample workflow, it has no security-scanning step such as Snyk",
+          "explanation": "True. The lecture's sample has a Snyk step; this one does not."
+        },
+        {
+          "key": "e",
+          "text": "For continuous delivery instead, the team could deploy automatically to a staging environment and make the production deployment manual",
+          "explanation": "True. Delivery: auto to staging, manual to production."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "Continuous deployment has no human intervention: only failed tests prevent deployment. Continuous delivery auto-deploys to staging, with manual deployment to production. The trigger is pushes to `main` only. The lecture's sample workflow runs \"Security scan with Snyk\" after checkout; this one does not.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A tutoring marketplace is planning its first release. Select all the **INCORRECT** statements about release planning, according to the lecture.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Release planning assembles related features for a software release",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "b",
+          "text": "The MVP should hold every Must-have and Should-have feature, so that early customers see a complete product",
+          "explanation": "True. This is incorrect: the MVP has just enough features."
+        },
+        {
+          "key": "c",
+          "text": "The release deadline can be fixed; it must then be decided which stories could be included, and roughly how long they take",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "d",
+          "text": "A goal such as \"after 5 sprints we should have the MVP to be released\" answers how often to do a release",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "e",
+          "text": "The development team prioritizes the stories on its own, because it knows best how long each one takes",
+          "explanation": "True. This is incorrect: the product owner prioritizes."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "The MVP is \"a version with just enough features to be usable by early customers who can then provide feedback\". The product owner must prioritize, with the assistance of the dev team. a, c and d are on the \"Release Planning\" slide.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "At sprint planning, a team breaks each selected PBI into concrete technical tasks, often estimated in hours. According to the lecture, why does it do this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To replace the story-point estimates of the PBIs with hour totals, which are more accurate",
+          "explanation": "Wrong. Keep story-point estimates unchanged."
+        },
+        {
+          "key": "b",
+          "text": "To let the product owner compare each developer's planned hours with the team's velocity",
+          "explanation": "Wrong. The tasks are not for comparing hours with velocity."
+        },
+        {
+          "key": "c",
+          "text": "To uncover hidden work and to verify that the selected scope fits the sprint",
+          "explanation": "Correct. Uncover hidden work and check the scope fits."
+        },
+        {
+          "key": "d",
+          "text": "To choose which PBIs enter the sprint, before the sprint goal is set or confirmed",
+          "explanation": "Wrong. It comes after the goal is set and PBIs are selected."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Decomposing PBIs into tasks is done \"to uncover hidden work and to verify the scope fits the sprint. Keep story-point estimates unchanged.\" It comes after the sprint goal is set and the PBIs are selected.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The Snyk step in a hackathon platform's pipeline flags a vulnerable library. An AI assistant opens a pull request that bumps the library version, and an AI code-review bot approves the pull request. Which actions follow the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Let the PR auto-merge and deploy to production once the AI bot approves it, since both the fix and the review came from AI tools",
+          "explanation": "False. Never auto-merge to production without a human gate."
+        },
+        {
+          "key": "b",
+          "text": "Paste the pipeline's `SNYK_TOKEN` into the assistant's prompt, so that it can rerun the scan by itself",
+          "explanation": "False. Keep secrets out of prompts."
+        },
+        {
+          "key": "c",
+          "text": "Treat the AI bot's approval as a first pass, not a sign-off: a human still approves the PR",
+          "explanation": "True. AI PR reviews are a first pass."
+        },
+        {
+          "key": "d",
+          "text": "Deploy the fix to production only after the tests pass and a human gate approves it",
+          "explanation": "True. Tests and a human gate before production."
+        },
+        {
+          "key": "e",
+          "text": "Skip the review of the change, since AI-generated fixes for scan findings need no review",
+          "explanation": "False. AI changes still need review."
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "Security-scan fix suggestions are one way AI enters the pipeline, but with guardrails: \"AI PR reviews are a first pass, not a sign-off — humans still approve\"; \"never auto-merge to production without passing tests and a human gate\"; \"keep secrets out of prompts\". AI can write and review the pipeline; it shouldn't approve the deploy.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A glassblowing studio's project manager wants a full plan before sprint 1: every story of all eight sprints broken into hour-estimated tasks, and kept fixed for the whole project. What does the lecture say about planning?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Make a high-level release plan, add just enough detail at each sprint's start, and adapt it",
+          "explanation": "Correct. High-level plan, detail per sprint, adapt."
+        },
+        {
+          "key": "b",
+          "text": "Follow the request, since hour-estimated tasks for all eight sprints, made up front, make the release date certain",
+          "explanation": "Wrong. The plan should adapt after each sprint."
+        },
+        {
+          "key": "c",
+          "text": "Skip release planning entirely, since agile teams never plan beyond the work of the current sprint",
+          "explanation": "Wrong. Create a high-level release plan."
+        },
+        {
+          "key": "d",
+          "text": "Plan only in hours from now on, since story points are too imprecise to build any kind of release plan",
+          "explanation": "Wrong. Story points can be used for release planning."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Why Estimate?\": create a high-level release plan, then \"refine with more details at the start of each sprint: additional planning just enough to perform the work for a sprint\", and \"continuously adapt the plan to reflect latest knowledge obtained after each sprint\". Story points can be used for release planning.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "During backlog refinement for a sign-language class booking app, the team does the following. Which pairings of action and backlog refinement activity match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Notes that the story \"Stream a live lesson\" cannot be done until a partner's video-platform contract is signed → identifying dependencies and risks",
+          "explanation": "True. A business dependency is a risk to identify."
+        },
+        {
+          "key": "b",
+          "text": "Adds a mock-up and acceptance criteria to the story \"Book a trial lesson\" → estimating",
+          "explanation": "False. Adding details and criteria is detailing."
+        },
+        {
+          "key": "c",
+          "text": "Agrees that a story is ready only when its acceptance criteria are testable and it is estimated → prioritizing",
+          "explanation": "False. Agreeing on ready is defining completion criteria."
+        },
+        {
+          "key": "d",
+          "text": "Moves \"Pay by card\" above \"Change profile colour\", because it brings more value to the customers → prioritizing",
+          "explanation": "True. Higher value goes to the top."
+        },
+        {
+          "key": "e",
+          "text": "Sizes the story \"Cancel a class\" against stories the team has already sized → detailing",
+          "explanation": "False. Relative sizing is estimating."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Identifying dependencies and risks covers technical, resource or business dependencies. Prioritizing puts the highest-value items (business or customer view) at the top. Adding details and acceptance criteria is detailing; agreeing on the definition of ready is defining completion criteria; relative sizing is estimating.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of package or image and what it holds and needs match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "EAR file → holds a single Java class; runs on any JVM, without an application server",
+          "explanation": "False. An EAR holds enterprise apps and needs an app server."
+        },
+        {
+          "key": "b",
+          "text": "JAR file → holds one or more Java classes; needs only a JVM installation to run",
+          "explanation": "True. A JAR needs only a JVM."
+        },
+        {
+          "key": "c",
+          "text": "WAR file → holds a complete web app (HTML, JavaScript, JAR files); needs a web container such as Tomcat or Jetty",
+          "explanation": "True. A WAR needs a web container."
+        },
+        {
+          "key": "d",
+          "text": "Container image → packages a full guest OS for each app; managed by a hypervisor such as KVM",
+          "explanation": "False. A container image has no guest OS and uses a container engine."
+        },
+        {
+          "key": "e",
+          "text": "VM image → packages a full OS, applications and all dependencies; managed by a hypervisor such as VMware or KVM",
+          "explanation": "True. A VM image is managed by a hypervisor."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "An EAR holds complete enterprise apps (multiple WAR and JAR files) and needs a full application server such as WebSphere. A container image packages application code, libraries and dependencies, with no guest OS, and is managed by a container engine such as Docker.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a Wideband Delphi session for an accordion-rental app, the estimates for one story still differ widely after the first round. The high and low estimators have explained their estimates, and the group has discussed them. What does the lecture say about the next step?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Take the average of the first-round estimates and move on, since Wideband Delphi has only one round",
+          "explanation": "Wrong. Wideband Delphi has more than one round."
+        },
+        {
+          "key": "b",
+          "text": "Run another round of estimation, but the process should not take more than 3 rounds",
+          "explanation": "Correct. Another round, no more than 3."
+        },
+        {
+          "key": "c",
+          "text": "Let the customer write down the final estimate, since the customer knows the story best",
+          "explanation": "Wrong. The customer should not estimate."
+        },
+        {
+          "key": "d",
+          "text": "Keep running rounds, with no limit on their number, until every estimator writes the same number",
+          "explanation": "Wrong. No more than 3 rounds."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "After the group discussion, \"continue with another round of estimation: should not be more than 3 rounds!\" The customer answers the developers' questions, but the customer/product owner should not estimate.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the **INCORRECT** statements about the lecture's in-class sprint planning and execution session.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Instructors write the sprint plan for each team, so that every team starts from the same task board",
+          "explanation": "True. This is incorrect: each team does its own planning."
+        },
+        {
+          "key": "b",
+          "text": "Each team does backlog refinement, sprint planning and part of the sprint execution in class, then continues the execution after class",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "c",
+          "text": "The outcome of the in-class sprint execution is a slide presentation of the planned features, shown the next week",
+          "explanation": "True. This is incorrect: the outcome is a shippable increment."
+        },
+        {
+          "key": "d",
+          "text": "Instructors brief the class, then observe each team and give consultation and inputs at each phase",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "e",
+          "text": "Teams document what happens in class and include the relevant items in their mid-term submission",
+          "explanation": "False. This is correct: it is on the slide."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Each team does its own refinement and planning; instructors brief, observe and give consultation and inputs. The outcome of sprint execution is \"a potentially shippable product increment, to be demonstrated next week\", not slides.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    }
+  ]
+}

@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "title": "banana2",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A team runs two-week sprints and breaks its product down into features and tasks, but takes up nothing else from agile. Following the lecture's \"Scrum vs. XP\" slide, which XP practices is the team still missing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Test-driven development",
+          "explanation": "True. TDD is on the XP (software engineering practices) side of the slide."
+        },
+        {
+          "key": "b",
+          "text": "Short iterations (sprints)",
+          "explanation": "False. Sprints are on the Scrum side, and the team already runs them."
+        },
+        {
+          "key": "c",
+          "text": "Pair programming",
+          "explanation": "True. Pair programming is an XP practice."
+        },
+        {
+          "key": "d",
+          "text": "Refactoring",
+          "explanation": "True. Refactoring is an XP practice."
+        },
+        {
+          "key": "e",
+          "text": "Breaking a product down into features and tasks",
+          "explanation": "False. Breaking a product into features and tasks is on the Scrum side, and the team already does it."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "The slide puts sprints and breaking a product into features and tasks on the Scrum (project management) side. TDD, pair programming, code review and refactoring are the XP (software engineering practices) side, so the team still lacks them.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 10"
+    },
+    {
+      "type": "single",
+      "stem": "In a planning poker round, five estimators reveal their cards at the same time: 3, 3, 5, 3 and 13. What should happen next?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Take the average, about 5 points, and move on to the next story",
+          "explanation": "Wrong. Planning poker estimates are not averaged."
+        },
+        {
+          "key": "b",
+          "text": "Take the majority value, 3 points, because most estimators already agree on it",
+          "explanation": "Wrong. Planning poker estimates are not voted; the game goes on until consensus."
+        },
+        {
+          "key": "c",
+          "text": "The low and high estimators (3 and 13) explain, then everyone estimates again",
+          "explanation": "Correct. Those with low and high estimates explain, then the group estimates again."
+        },
+        {
+          "key": "d",
+          "text": "The product owner picks the final value, because they know the story best",
+          "explanation": "Wrong. The customer or product owner should not estimate."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "In planning poker, those with low and high estimates explain, and the game continues until consensus (or the story is deferred until more info). Estimates are not averaged or voted, and the customer/product owner should not estimate.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Pages 27, 29"
+    },
+    {
+      "type": "multi",
+      "stem": "A team moves its security work \"left\" in its DevOps pipeline. Which statements match the lecture's DevSecOps \"Shift Left\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Shift left means all security work happens in the Plan phase, so later phases need no security tools",
+          "explanation": "False. The slide lists security tools for every phase, including Operate."
+        },
+        {
+          "key": "b",
+          "text": "Security issues found early are less expensive to fix",
+          "explanation": "True. Issues found early are cheaper to fix."
+        },
+        {
+          "key": "c",
+          "text": "Once security is tested in earlier phases, the security test before production deployment can be dropped",
+          "explanation": "False. The slide says testing before production deployment is still important as a final check."
+        },
+        {
+          "key": "d",
+          "text": "Shift left replaces monitoring live applications for attacks during Operate",
+          "explanation": "False. The slide still lists tools for Operate, such as Imperva RASP."
+        },
+        {
+          "key": "e",
+          "text": "Security tests run on code changes in each phase, instead of a flaw being found in a penetration test months later",
+          "explanation": "True. Shift left adds security testing to each phase."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "Shift left adds security testing into each phase, where issues are cheaper to fix. The slide still lists tools for every phase, including Operate (e.g. Imperva RASP), and says security testing before production deployment is still important as a final check.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 23"
+    },
+    {
+      "type": "single",
+      "stem": "A company keeps its development team, which says \"We do Agile!\", and renames its operations department \"the DevOps team\". Developers hand finished software to the DevOps team to run. What does the lecture say about this setup?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It follows DevOps, because operation tasks now sit with a team that carries the DevOps name",
+          "explanation": "Wrong. Renaming the operations team does not make it DevOps; the hand-over keeps the silo."
+        },
+        {
+          "key": "b",
+          "text": "It is a DevOps anti-pattern, because the hand-over keeps the silos that DevOps aims to break down",
+          "explanation": "Correct. This is the lecture's DevOps anti-pattern."
+        },
+        {
+          "key": "c",
+          "text": "It is DevSecOps, because one separate team now owns both the operations and the security work",
+          "explanation": "Wrong. A separate team owning operations is still a silo, not DevSecOps."
+        },
+        {
+          "key": "d",
+          "text": "It is acceptable once the DevOps team adopts continuous delivery, since a pipeline removes the silo",
+          "explanation": "Wrong. DevOps means each team designs, writes, tests and deploys its own code; a pipeline alone does not remove the hand-over."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Calling an operations team a DevOps team, while an agile dev team hands software over to it, is the lecture's DevOps anti-pattern. DevOps means each team works as a single unit that designs, writes, tests and deploys its own code.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Pages 20, 21"
+    },
+    {
+      "type": "single",
+      "stem": "Team A completes about 40 story points per sprint and Team B about 20. A manager concludes that Team A is twice as productive as Team B. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The conclusion holds, because story points are a standard unit that every team shares",
+          "explanation": "Wrong. Story points are not a shared unit; each team assigns them differently."
+        },
+        {
+          "key": "b",
+          "text": "The conclusion holds, but only if both teams estimate with the Fibonacci scale",
+          "explanation": "Wrong. The scale does not matter: story points stay relative to each team."
+        },
+        {
+          "key": "c",
+          "text": "It is not valid, because velocity should be measured in person-weeks rather than in points",
+          "explanation": "Wrong. Agile uses relative estimation, not units like person-weeks."
+        },
+        {
+          "key": "d",
+          "text": "It is not valid: story points are relative and team-dependent",
+          "explanation": "Correct. \"Your team's story point is not my team's story point.\""
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Story points are relative units, and different teams assign points to stories differently: \"Your team's story point is not my team's story point.\" Agile uses relative estimation, not units like person-weeks.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Pages 26, 27, 31"
+    },
+    {
+      "type": "multi",
+      "stem": "An operations engineer lists her weekly work on a live booking service. Which items does the lecture place under **Operate**, rather than under **Monitor**?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Collecting and analysing data on availability and performance",
+          "explanation": "False. Collecting and analysing data is Monitor."
+        },
+        {
+          "key": "b",
+          "text": "Configuring the servers and the network",
+          "explanation": "True. Server and network configuration is Operate."
+        },
+        {
+          "key": "c",
+          "text": "Tracking business-process measures such as latency and throughput",
+          "explanation": "False. Tracking business-process measures is Monitor."
+        },
+        {
+          "key": "d",
+          "text": "Predicting future incidents from the data that has been collected",
+          "explanation": "False. Predicting future incidents from data is Monitor."
+        },
+        {
+          "key": "e",
+          "text": "Taking regular data backups",
+          "explanation": "True. Data backup is Operate."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "Operate covers keeping the app running well: server and network configuration, regular system cleaning, data backup, fixing known vulnerabilities, handling software changes and user requests. Monitoring collects and analyses data (business process: latency, throughput; infrastructure) to respond to incidents early and predict future ones.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 17"
+    },
+    {
+      "type": "multi",
+      "stem": "A team tracks its release with a project burndown chart:\n\n| Iteration | 1 | 2 | 3 | 4 |\n|---|---|---|---|---|\n| Story points at start | 100 | 85 | 57 | 27 |\n| Completed during iteration | 30 | 32 | 33 | 27 |\n| Changed estimates | +5 | -2 | 0 | 0 |\n| Story points from new stories | +10 | +6 | +3 | 0 |\n| Story points at end | 85 | 57 | 27 | 0 |\n\nThe team had planned for 3 iterations but took 4. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The team completed 122 story points in total, more than the 100 it started with",
+          "explanation": "True. 30 + 32 + 33 + 27 = 122 points completed."
+        },
+        {
+          "key": "b",
+          "text": "The chart's drop in each iteration equals the team's velocity in that iteration",
+          "explanation": "False. The chart reflects changes to the total, so its drop is not the velocity."
+        },
+        {
+          "key": "c",
+          "text": "The release slipped because the team's velocity fell sharply after iteration 1",
+          "explanation": "False. Velocity stayed at 30 to 33; the scope grew."
+        },
+        {
+          "key": "d",
+          "text": "In iteration 1 the chart drops by only 15 points, although the team completed 30",
+          "explanation": "True. 100 - 30 + 5 + 10 = 85, a drop of 15."
+        },
+        {
+          "key": "e",
+          "text": "A project burndown chart shows the hours remaining on each task within a sprint",
+          "explanation": "False. Hours remaining per task is the sprint burndown chart."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "End = start - completed + changed + new. Completed: 30+32+33+27 = 122 (= 100 + 3 net changed + 19 new). The chart reflects changes to the total, so it may not show the true speed: velocity stayed at 30-33, the scope grew. Hours remaining per task is the sprint burndown chart.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Pages 34, 39, 40"
+    },
+    {
+      "type": "single",
+      "stem": "Each AI-DLC phase (Inception, Construction, Operations) runs the same loop. Which order does the lecture give?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI proposes a plan, asks clarifying questions, humans validate, then AI executes",
+          "explanation": "Correct. This is the lecture's loop: propose, clarify, validate, execute."
+        },
+        {
+          "key": "b",
+          "text": "Humans write the plan, AI asks clarifying questions, AI executes, then humans validate",
+          "explanation": "Wrong. AI proposes the plan, not humans, and validation comes before execution."
+        },
+        {
+          "key": "c",
+          "text": "AI executes, humans validate, AI asks clarifying questions, then AI proposes a plan",
+          "explanation": "Wrong. Human validation comes before execution, and the plan comes first."
+        },
+        {
+          "key": "d",
+          "text": "AI asks clarifying questions, AI executes, AI checks its own output, then humans review",
+          "explanation": "Wrong. Humans validate before AI executes, not after."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Three phases, one loop: AI proposes a plan -> asks clarifying questions -> humans validate -> AI executes.\" Human validation comes before execution.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 27"
+    },
+    {
+      "type": "single",
+      "stem": "A story is clear, valuable to sellers and has testable acceptance criteria, but the team expects it to take about three sprints. Which INVEST property does it fail most clearly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Independent",
+          "explanation": "Wrong. Nothing says the story depends on other stories."
+        },
+        {
+          "key": "b",
+          "text": "Negotiable",
+          "explanation": "Wrong. Nothing says the story is fixed and cannot be negotiated."
+        },
+        {
+          "key": "c",
+          "text": "Small",
+          "explanation": "Correct. A story should fit within a sprint; a three-sprint story is an epic."
+        },
+        {
+          "key": "d",
+          "text": "Testable",
+          "explanation": "Wrong. The story has testable acceptance criteria."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Small: a story should be able to be completed within a sprint. A three-sprint story is an epic and should be split.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Page 22"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture lists two key operational concerns: **Security**, and **Incident and Recovery**. Which items belong under Security?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Restoring normal service as quickly as possible after an unplanned interruption",
+          "explanation": "False. Restoring service quickly is reactive Incident and Recovery."
+        },
+        {
+          "key": "b",
+          "text": "Access control: authentication and authorization",
+          "explanation": "True. Access control is a Security item."
+        },
+        {
+          "key": "c",
+          "text": "Defence against attacks such as data theft, data tampering and DDoS",
+          "explanation": "True. Defence against attacks is a Security item."
+        },
+        {
+          "key": "d",
+          "text": "Root cause analysis to find the causes of incidents and prevent future ones",
+          "explanation": "False. Root cause analysis is proactive Incident and Recovery."
+        },
+        {
+          "key": "e",
+          "text": "Internal and external threats",
+          "explanation": "True. Internal and external threats are a Security item."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Security: defence against attacks (data theft, tampering, DDoS), internal and external threats, access control. Restoring service quickly (reactive) and root cause analysis (proactive) belong to Incident and Recovery.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 18"
+    },
+    {
+      "type": "multi",
+      "stem": "At the end of sprint planning, the team breaks each selected story into tasks. Which statements match the lecture's \"The Sprint: Detailed Planning\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Tasks are estimated in story points, the same unit as the story they belong to",
+          "explanation": "False. Tasks are estimated in hours, not story points."
+        },
+        {
+          "key": "b",
+          "text": "Tasks are usually defined by the people doing the technical work, such as developers, QA and infrastructure",
+          "explanation": "True. Tasks are defined by those doing the technical work."
+        },
+        {
+          "key": "c",
+          "text": "The product owner assigns every task, so team members do not need to agree on their workload",
+          "explanation": "False. Each person must be fine with the amount of work given."
+        },
+        {
+          "key": "d",
+          "text": "Tasks are estimated in hours, because estimation is more reliable by now",
+          "explanation": "True. Tasks are estimated in hours."
+        },
+        {
+          "key": "e",
+          "text": "The sprint backlog records these tasks, each with an individual responsible for it",
+          "explanation": "True. The sprint backlog records the tasks with individual responsibility."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Tasks describe how the story will be implemented, are defined by those doing the technical work, are estimated in hours, and are recorded in the sprint backlog with individual responsibility. Each person must be fine with the amount of work given.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Page 37"
+    },
+    {
+      "type": "single",
+      "stem": "The team's velocity is about 30 points per sprint. At sprint planning, the product owner insists that the team commits to 50 points so that a feature ships earlier. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The product owner decides, because they own the product backlog and set its priorities",
+          "explanation": "Wrong. The product owner cannot force how much the team takes on."
+        },
+        {
+          "key": "b",
+          "text": "The team decides how much to do in a sprint; the product owner cannot force it",
+          "explanation": "Correct. The team decides how much to do in each sprint."
+        },
+        {
+          "key": "c",
+          "text": "The Scrum master decides, acting as a project manager who tells people what to do",
+          "explanation": "Wrong. The Scrum master is not a project manager."
+        },
+        {
+          "key": "d",
+          "text": "The team takes 50 points, and adds more stories during the sprint if it finishes early",
+          "explanation": "Wrong. No features are added during a sprint."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Sprint planning: the cross-functional team decides how much to do in each sprint, not forced by the product owner. The Scrum master is not a project manager, and no features are added during a sprint.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Pages 6, 36"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of SDLC phase and activity match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Plan: producing software requirement documents and a product roadmap with timelines",
+          "explanation": "True. Plan produces the requirement documents and roadmap."
+        },
+        {
+          "key": "b",
+          "text": "Build: deciding how, when and which product features are released to users",
+          "explanation": "False. Deciding how, when or which features to release is the Release phase."
+        },
+        {
+          "key": "c",
+          "text": "Test: discovering and debugging issues before deploying to production",
+          "explanation": "True. Test discovers and debugs issues before production."
+        },
+        {
+          "key": "d",
+          "text": "Code: realising the software according to the requirements",
+          "explanation": "True. Code realises the software from the requirements."
+        },
+        {
+          "key": "e",
+          "text": "Build: assembling the various components into a working software system",
+          "explanation": "True. Build assembles the components into a working system."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Deciding how, when or which features to release is the Release phase. Build compiles source code and assembles components into a working system.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 6"
+    },
+    {
+      "type": "multi",
+      "stem": "At the end of a sprint, the team holds its sprint retrospective. Which questions belong to it, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "What went well?",
+          "explanation": "True. \"What went well?\" is a retrospective question."
+        },
+        {
+          "key": "b",
+          "text": "Things to try?",
+          "explanation": "True. \"Things to try?\" is a retrospective question."
+        },
+        {
+          "key": "c",
+          "text": "What did each of you do yesterday?",
+          "explanation": "False. This is a daily standup question."
+        },
+        {
+          "key": "d",
+          "text": "Issues to escalate?",
+          "explanation": "True. The sprint review is a functional demo with no slides."
+        },
+        {
+          "key": "e",
+          "text": "Which slides will we present to the users in the demo?",
+          "explanation": "False. \"Issues to escalate?\" is a retrospective question."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Retrospective: what went well, what could have been better, things to try, issues to escalate. \"What did you do yesterday?\" is a daily standup question, and the sprint review is a functional demo with no slides.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Pages 41, 42"
+    },
+    {
+      "type": "single",
+      "stem": "A start-up knows only some of its requirements and expects them to change as early users react. Which process fits better, and why, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Iterative: it handles uncertainty and ships an executable release each iteration",
+          "explanation": "Correct. Iterative processes handle uncertainty and ship a release each iteration."
+        },
+        {
+          "key": "b",
+          "text": "Waterfall, because following a detailed plan in order is logical and well organised",
+          "explanation": "Wrong. Waterfall assumes the plan is clear from the start, which does not fit changing requirements."
+        },
+        {
+          "key": "c",
+          "text": "Waterfall, because each phase is done only once, so later changes cost less to make",
+          "explanation": "Wrong. Waterfall handles change poorly, because it assumes the plan is clear up front."
+        },
+        {
+          "key": "d",
+          "text": "Iterative, because its first iteration plans every requirement in full before any code",
+          "explanation": "Wrong. Iterative processes build only as much as needed now, not every requirement first."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Waterfall assumes the plan is clear from the start; iterative and incremental processes break work down by subsets of requirements, can handle uncertainty, and produce an executable release each iteration (build as much as you need right now).",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Pages 7, 8"
+    },
+    {
+      "type": "single",
+      "stem": "Who updates a sprint burndown chart during a sprint, and with what?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The product owner, with the story points left in the whole release backlog",
+          "explanation": "Wrong. Story points left in the release is the project burndown chart."
+        },
+        {
+          "key": "b",
+          "text": "The Scrum master, with the hours each member worked that day",
+          "explanation": "Wrong. The chart uses estimates of remaining time, not hours worked."
+        },
+        {
+          "key": "c",
+          "text": "The customer, with the stories accepted at the last sprint review",
+          "explanation": "Wrong. The customer does not update the sprint burndown chart."
+        },
+        {
+          "key": "d",
+          "text": "Team members, with new estimates of remaining time on their tasks",
+          "explanation": "Correct. Team members update their estimates of remaining time for their tasks."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The sprint burndown chart estimates how much work remains in a sprint; team members update their estimates of remaining time for their tasks. Story points remaining per iteration is the project burndown chart.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Page 39"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements match the lecture's software lifecycle diagram (Business Needs -> Portfolio Rationalisation -> SDLC -> Operations -> Business Value)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Once deployed, a system leaves the lifecycle, so any later change starts a new, separate lifecycle",
+          "explanation": "False. A change request loops back into the same lifecycle."
+        },
+        {
+          "key": "b",
+          "text": "A change request or new release loops back from business value to portfolio rationalisation",
+          "explanation": "True. The 'Change Request or New Release' arrow goes back to Portfolio Rationalisation."
+        },
+        {
+          "key": "c",
+          "text": "A change request goes straight back into the Code phase, skipping portfolio rationalisation",
+          "explanation": "False. The change request goes back to Portfolio Rationalisation, not straight to Code."
+        },
+        {
+          "key": "d",
+          "text": "Portfolio rationalisation can also lead to the retirement of the system",
+          "explanation": "True. Portfolio Rationalisation can lead to Retirement of System."
+        },
+        {
+          "key": "e",
+          "text": "The SDLC team maintains and refines the system after deployment, until it is retired",
+          "explanation": "False. The operations team, not the SDLC team, maintains and refines the system."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The 'Change Request or New Release' arrow loops from Business Value back to Portfolio Rationalisation, which can also lead to Retirement of System. The operations team, not the SDLC, maintains and refines the system until retirement.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md, Page 4"
+    },
+    {
+      "type": "multi",
+      "stem": "A team sets up its daily standup. Which choices follow the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each person reports the number of hours they worked the day before",
+          "explanation": "False. The standup shares progress, not hours worked."
+        },
+        {
+          "key": "b",
+          "text": "Each person says whether they need any help",
+          "explanation": "True. \"Do you need any help?\" is one of the three questions."
+        },
+        {
+          "key": "c",
+          "text": "A short meeting of about 15 minutes at the beginning of the day",
+          "explanation": "True. The standup is about 15 minutes at the start of the day."
+        },
+        {
+          "key": "d",
+          "text": "It is held once a week, at the end of each sprint",
+          "explanation": "False. The standup is held daily."
+        },
+        {
+          "key": "e",
+          "text": "Each person says what they are going to do today",
+          "explanation": "True. \"What will you do today?\" is one of the three questions."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Daily standup: 15 minutes, start of day, three questions (what did you do yesterday, what will you do today, do you need any help?), only sharing progress with no discussion. Rationale: improve communications, identify impediments, quick decisions, team knowledge.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md, Page 41"
+    }
+  ]
+}

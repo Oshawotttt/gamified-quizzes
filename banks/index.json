@@ -1,1 +1,13 @@
-{ "version": 1, "banks": [ { "id": "cs203", "name": "CS203" } ] }
+{
+  "version": 1,
+  "banks": [
+    {
+      "id": "cs203",
+      "name": "CS203"
+    },
+    {
+      "id": "cs203-deployment",
+      "name": "CS203-Deployment"
+    }
+  ]
+}

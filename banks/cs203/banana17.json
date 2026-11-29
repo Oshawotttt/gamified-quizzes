@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "title": "banana17",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "The lecture's Computing Infrastructure slide contrasts hardware virtualization with OS-level virtualization. Which pairings of description and virtualization type are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Different guest operating systems run concurrently in isolation on the same hardware: OS-level virtualization",
+          "explanation": "False. Several guest OSes in isolation is hardware virtualization."
+        },
+        {
+          "key": "b",
+          "text": "A software layer abstracts and allocates the physical resources of the host machine: hardware virtualization",
+          "explanation": "True. A hypervisor abstracts and allocates the host's resources."
+        },
+        {
+          "key": "c",
+          "text": "All the isolated environments share the host OS kernel: hardware virtualization",
+          "explanation": "False. Sharing the host OS kernel is OS-level virtualization."
+        },
+        {
+          "key": "d",
+          "text": "Container engines give different apps isolated environments on the same OS: OS-level virtualization",
+          "explanation": "True. Container engines are OS-level virtualization."
+        },
+        {
+          "key": "e",
+          "text": "Each guest OS runs in its own virtual machine as if it had dedicated hardware: hardware virtualization",
+          "explanation": "True. Each guest OS runs in its own VM."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "In hardware virtualization, a hypervisor (a software layer) abstracts and allocates the host's physical resources, so several guest OSes run concurrently in isolation, each in its own VM as if it had dedicated hardware. In OS-level virtualization, container engines give apps isolated environments on the same OS, and all containers share the host OS kernel. Options a and c swap the two types.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A dance studio's class-booking app holds each student's bookings as Java objects in memory. Which statements about data persistence match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The bookings need to outlive the app's process, for example after a process shutdown, memory exhaustion or a power outage",
+          "explanation": "True. Data must outlive the app's process."
+        },
+        {
+          "key": "b",
+          "text": "Persistence is only needed once the app runs on more than one server",
+          "explanation": "False. Persistence has nothing to do with the number of servers."
+        },
+        {
+          "key": "c",
+          "text": "The objects need to be persisted as valid DB records, and DB records need to be translated back into objects",
+          "explanation": "True. Objects become DB records and back."
+        },
+        {
+          "key": "d",
+          "text": "Relational DBs are meant mainly for AI workloads, so a general-purpose app like this should use a vector database",
+          "explanation": "False. Relational DBs are popular for general-purpose apps."
+        },
+        {
+          "key": "e",
+          "text": "In Java, the app can work with SQL directly through JDBC, or use an object-relational mapper (ORM)",
+          "explanation": "True. Java offers JDBC or an ORM."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The lecture says data must outlive the app's process (process shutdown, memory exhaustion, power outage). In OO systems, objects are persisted as valid DB records and records are translated back into objects. In Java you either work with SQL directly through JDBC or use an ORM. Persistence has nothing to do with the number of servers, and relational DBs such as MySQL and Postgres are popular for general-purpose apps.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture says unit tests should be automatic, repeatable and independent. A fitness-tracker team reviews some of its JUnit tests. Which pairings of test and the property it breaks are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`weeklyReport_ShouldListSevenDays` stops and asks the person running it to type a start date into the console: breaks *automatic*",
+          "explanation": "True. Waiting for typed input is not automatic."
+        },
+        {
+          "key": "b",
+          "text": "`calories_ShouldBePositive` has exactly one Arrange, one Act and one Assert section: breaks *independent*",
+          "explanation": "False. One AAA section per test is what the lecture asks for."
+        },
+        {
+          "key": "c",
+          "text": "`streak_ShouldReset_WhenDayMissed` reads the real clock and fails whenever it is run on a Sunday: breaks *repeatable*",
+          "explanation": "True. Depending on the real clock is not repeatable."
+        },
+        {
+          "key": "d",
+          "text": "`stepGoal_ShouldBeMet_When10000Steps` passes only if the test that runs before it has already saved a user: breaks *independent*",
+          "explanation": "True. Needing an earlier test's data is not independent."
+        },
+        {
+          "key": "e",
+          "text": "`heartRate_ShouldAlert_WhenAbove180` checks its result with `assertEquals`: breaks *automatic*",
+          "explanation": "False. `assertEquals` is a normal automatic check."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Unit tests should be automatic, repeatable and independent. A test that waits for typed input is not automatic. A test whose result depends on the day it runs (the real clock) does not give the same result each run, so it is not repeatable. A test that needs an earlier test's data is not independent. One AAA section per test is exactly what the lecture asks for, and `assertEquals` is a normal automatic check.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "An aquarium's membership app follows the lecture's environment promotion diagram. Before a new refund feature goes live, the aquarium's finance officers (internal staff, not the public) want to try it on a setup that closely mirrors production. Which environment fits?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The testing environment, which is used by developers and holds real customer data",
+          "explanation": "Wrong. Testing is for developers and holds test data."
+        },
+        {
+          "key": "b",
+          "text": "The production environment, which internal users get before the public does",
+          "explanation": "Wrong. Production serves the end users."
+        },
+        {
+          "key": "c",
+          "text": "The testing environment, because it is the only one that can be set up locally",
+          "explanation": "Wrong. Staging, not testing, is used by internal users."
+        },
+        {
+          "key": "d",
+          "text": "The staging environment, the pre-production environment used by internal users",
+          "explanation": "Correct. Staging is pre-production for internal users."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In the lecture's promotion diagram, the testing environment is used by developers, staging by internal users, and production by end users. Staging is the pre-production environment that closely mirrors production, with limited access. The testing environment holds test data and mock services, not real customer data, and production serves the actual end users.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A science centre's exhibit catalogue has this entity and repository. No class in the project implements `ExhibitRepository`.\n\n```java\n@Entity\npublic class Exhibit {\n    @Id @GeneratedValue\n    private Long id;\n    private String gallery;\n    private String curator;\n    ...\n}\n\n@Repository\npublic interface ExhibitRepository extends CrudRepository<Exhibit, Long> {\n    List<Exhibit> findByGallery(String gallery);\n}\n```\n\nA service has an `ExhibitRepository exhibits` injected. Without adding any code, which calls can the service make, based on the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`exhibits.findById(7L)`",
+          "explanation": "True. `CrudRepository` gives `findById`."
+        },
+        {
+          "key": "b",
+          "text": "`exhibits.findByCurator(\"Tan\")`",
+          "explanation": "False. `findByCurator` is not declared in the interface."
+        },
+        {
+          "key": "c",
+          "text": "`exhibits.save(new Exhibit(\"Pendulum\", \"East Wing\"))`",
+          "explanation": "True. `CrudRepository` gives `save`."
+        },
+        {
+          "key": "d",
+          "text": "`exhibits.findByGallery(\"East Wing\")`",
+          "explanation": "True. `findByGallery` is declared, so it is derived."
+        },
+        {
+          "key": "e",
+          "text": "`exhibits.deleteById(7L)`",
+          "explanation": "True. `CrudRepository` gives `deleteById`."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "`CrudRepository<Type, Id>` gives the repository the CRUD methods, such as `findAll`, `findById`, `save` and `deleteById`, and Spring Data creates the implementation automatically at runtime. Derived queries such as `findByGallery` work because they are declared in the interface. `findByCurator` is not declared anywhere, so the service cannot call it until it is added to the interface.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A music app has the method `String nextTrack(List<String> queue)`. The specification says the queue holds 1 to 50 track names; any other input is rejected with an error. Following the lecture's boundary value analysis, which test inputs are boundary values?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`null` passed instead of a list",
+          "explanation": "True. A null reference is a boundary case."
+        },
+        {
+          "key": "b",
+          "text": "An empty queue with 0 tracks",
+          "explanation": "True. A zero-length input is a boundary case."
+        },
+        {
+          "key": "c",
+          "text": "A queue with 25 tracks",
+          "explanation": "False. 25 is in the middle of the valid partition."
+        },
+        {
+          "key": "d",
+          "text": "A queue with exactly 50 tracks",
+          "explanation": "True. 50 is the max length."
+        },
+        {
+          "key": "e",
+          "text": "A queue with 51 tracks",
+          "explanation": "True. 51 is just past the max."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Boundary values are extreme or unique cases at or around partition boundaries. The lecture's examples include zero-length inputs, max-length inputs and null references. For 1 to 50 tracks, the empty queue, `null`, 50 and 51 are all boundary cases. 25 tracks sits in the middle of the valid partition, so it is not a boundary value.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A bus-tracking app's pipeline has the stages from the lecture's diagram: Local Dev/Test → Commit to Git → Build/Run Tests → Deploy to Staging → Deploy to Production. Today the team practises continuous integration only. It now moves to continuous delivery. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The pipeline replaces Local Dev/Test, so developers no longer test on their own machines",
+          "explanation": "False. The pipeline starts after Local Dev/Test."
+        },
+        {
+          "key": "b",
+          "text": "Build/Run Tests already ran automatically on every committed change under continuous integration",
+          "explanation": "True. CI already builds and tests every change."
+        },
+        {
+          "key": "c",
+          "text": "Deploy to Staging now happens automatically for new changes",
+          "explanation": "True. Delivery auto-deploys to staging."
+        },
+        {
+          "key": "d",
+          "text": "Deploy to Production now happens automatically whenever the tests pass, with no human step",
+          "explanation": "False. Automatic production deployment is continuous deployment."
+        },
+        {
+          "key": "e",
+          "text": "Deploy to Production stays a manual step",
+          "explanation": "True. Production stays manual in delivery."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Continuous integration already builds and tests every committed change automatically. Continuous delivery extends it: new changes are auto-deployed to staging, but deployment to production stays manual. Automatic production deployment with no human step is continuous deployment. The pipeline starts after Local Dev/Test and does not replace it.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A bank maps its account classes as in the lecture's inheritance figure (by M. Fowler), where each class gets its own table that holds only the fields declared in that class:\n\n- `Account` (owner)\n- `SavingsAccount extends Account` (interestRate)\n- `FixedDeposit extends SavingsAccount` (maturityDate)\n- `CurrentAccount extends Account` (overdraftLimit)\n\nTo bring back one complete `FixedDeposit` object with all its fields, data must be read from which tables?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Accounts, SavingsAccounts and FixedDeposits",
+          "explanation": "Correct. Owner, interest rate and maturity date are in three tables."
+        },
+        {
+          "key": "b",
+          "text": "Only FixedDeposits, since it holds the object's row",
+          "explanation": "Wrong. Each table holds only its own class's fields."
+        },
+        {
+          "key": "c",
+          "text": "FixedDeposits and SavingsAccounts",
+          "explanation": "Wrong. The owner is in Accounts."
+        },
+        {
+          "key": "d",
+          "text": "Accounts, SavingsAccounts, FixedDeposits and CurrentAccounts",
+          "explanation": "Wrong. CurrentAccounts is a different branch."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "With one table per class holding only the fields declared in that class, a `FixedDeposit`'s owner is in Accounts, its interest rate in SavingsAccounts and its maturity date in FixedDeposits. The ORM has to link the matching rows of these three tables and bring the data back efficiently, which is the mismatch problem the lecture raises. CurrentAccounts is a different branch of the hierarchy and is not needed.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A gym's LLM feature reads a timetable change and recommends who to notify. It must return JSON with an action in {NOTIFY, IGNORE, ESCALATE} and a cited source. Which pairings of observed output and the lecture's evaluation criterion that it fails are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "For a notice about yoga, it names spin-class members as the affected group: Relevance",
+          "explanation": "False. A wrong fact fails Correctness."
+        },
+        {
+          "key": "b",
+          "text": "For \"Yoga moves to Studio 2 (Notice 8/2026)\" it names yoga members, but for the reworded \"Studio 2 now hosts yoga (Notice 8/2026)\" it names all members: Consistency",
+          "explanation": "True. Equivalent inputs giving different groups fail Consistency."
+        },
+        {
+          "key": "c",
+          "text": "It returns `{\"action\": \"ALERT\", ...}`: Constraint compliance",
+          "explanation": "True. An action outside the set fails Constraint compliance."
+        },
+        {
+          "key": "d",
+          "text": "Asked who to notify, it replies with a history of the gym's yoga classes: Relevance",
+          "explanation": "True. Answering a different question fails Relevance."
+        },
+        {
+          "key": "e",
+          "text": "It names the right group and cites the notice, but its message (\"some people may be affected\") is too vague for staff to act on: Quality",
+          "explanation": "True. Too vague to act on fails Quality."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Naming spin-class members for a yoga notice is a wrong fact, so it fails Correctness, not Relevance. Different groups for two equivalent wordings fail Consistency (across repeated runs and across equivalent inputs). An action outside {NOTIFY, IGNORE, ESCALATE} fails Constraint compliance. Answering a different question fails Relevance. Output too vague to act on fails Quality.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture separates the Compose Specification (compose-spec.io) from the Docker Compose tool. Which pairings are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A platform-agnostic standard for defining container-based applications: Compose Specification",
+          "explanation": "True. The spec is a platform-agnostic standard."
+        },
+        {
+          "key": "b",
+          "text": "Can be implemented by different tools, not just Docker Compose: Compose Specification",
+          "explanation": "True. Other tools can implement the spec."
+        },
+        {
+          "key": "c",
+          "text": "Provides commands such as `docker compose up` and `docker compose down` to start, stop and rebuild services: Compose Specification",
+          "explanation": "False. The commands come from the Docker Compose tool."
+        },
+        {
+          "key": "d",
+          "text": "Defines and runs multi-container apps using a single config file: Docker Compose tool",
+          "explanation": "True. The tool runs multi-container apps from one file."
+        },
+        {
+          "key": "e",
+          "text": "Runs each service in its own guest OS on top of a hypervisor: Docker Compose tool",
+          "explanation": "False. Compose runs containers, which share the host OS kernel."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "The Compose Specification is a platform-agnostic standard for defining container-based applications (services, networks, volumes, configs and secrets), and other tools besides Docker Compose can implement it. The Docker Compose tool defines and runs multi-container apps from a single config file and provides the commands to start, stop and rebuild services (`docker compose up/down`). Compose runs containers, which share the host OS kernel. It does not run guest OSes on a hypervisor.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A charity's donation app imports donations in batches. It has two versions of the import method:\n\n```java\n// Version A\npublic void importDonations(List<Donation> donations) {\n    for (Donation d : donations) {\n        donationRepository.save(d);\n    }\n}\n\n// Version B\n@Transactional\npublic void importDonations(List<Donation> donations) {\n    for (Donation d : donations) {\n        donationRepository.save(d);\n    }\n}\n```\n\nThe charity needs this rule: if any donation in a batch fails to save, none of that batch is kept. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Both versions meet the rule, because each `save` call in the loop already makes the whole batch atomic",
+          "explanation": "Wrong. Each `save` alone does not make the batch atomic."
+        },
+        {
+          "key": "b",
+          "text": "Version B, because `@Transactional` runs the method in a transaction: all saves succeed or none do",
+          "explanation": "Correct. `@Transactional` makes the batch all or nothing."
+        },
+        {
+          "key": "c",
+          "text": "Version A, because without `@Transactional` Spring rolls back all earlier saves when one fails",
+          "explanation": "Wrong. Without `@Transactional` there is no transaction to roll back."
+        },
+        {
+          "key": "d",
+          "text": "Version B, but it only gives durability; all-or-nothing needs a separate annotation",
+          "explanation": "Wrong. `@Transactional` covers ACID as a whole."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Atomicity means all or nothing: either all operations succeed, or none. In Spring Boot you put `@Transactional` on the method that should run in a transaction, so only Version B treats the whole batch as one transaction. Version A has no such annotation, so the method as a whole is not one transaction. `@Transactional` covers ACID as a whole, and no separate annotation is needed for atomicity.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A recipe app's `MealPlanService` calls an LLM through a `ModelClient` to suggest dinners, then filters out dishes with the user's allergens in its own code. The JUnit unit tests for `MealPlanService` call the real model, and in CI they sometimes fail on the same code. What does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep the real model in the unit tests, and rerun the pipeline until it goes green",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        },
+        {
+          "key": "b",
+          "text": "Set the model's temperature to 0 in the unit tests, which makes the model's output fully deterministic",
+          "explanation": "Wrong. Temperature 0 does not make a model deterministic."
+        },
+        {
+          "key": "c",
+          "text": "Mock `ModelClient` in the unit tests of the app's own code; use the real model only in the evaluation",
+          "explanation": "Correct. Mock the model client in unit tests; use the real model in evaluation."
+        },
+        {
+          "key": "d",
+          "text": "Delete the unit tests, since code that calls an AI model cannot be unit tested",
+          "explanation": "Wrong. The app's own logic can still be unit tested."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture says to mock the model client in unit tests of your own code and to use the real model only in the evaluation. For traditional flakiness, fix the cause, for example by mocking the dependency. Temperature 0 does not make a model deterministic, and rerunning until green is not a testing strategy. The app's own filtering logic can still be unit tested.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A river-cruise ticketing team uses one compose file, like the lecture's sample, for its testing, staging and production environments. Only the values of environment variables and secrets, such as `${POSTGRES_PASSWORD}`, differ between them. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Running the same container setup in each environment supports environment parity, which reduces deployment risks",
+          "explanation": "True. Environment parity reduces deployment risks."
+        },
+        {
+          "key": "b",
+          "text": "For parity to be complete, the testing environment should also get production's real customer data",
+          "explanation": "False. Real customer data stays in production."
+        },
+        {
+          "key": "c",
+          "text": "To deploy on a cloud VM, the team transfers the compose file with the env variables and secrets, then runs `docker compose up` there",
+          "explanation": "True. Transfer the compose file and configs, then `docker compose up`."
+        },
+        {
+          "key": "d",
+          "text": "Since the compose file is the same everywhere, staging can be opened to all end users as a second production",
+          "explanation": "False. Staging has limited access."
+        },
+        {
+          "key": "e",
+          "text": "Since the compose file is the same everywhere, the testing environment can no longer be set up locally",
+          "explanation": "False. The testing environment can still be set up locally."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Environment parity (replicating test, staging and production) is a best practice that reduces deployment risks. To deploy with Compose on a cloud VM, you transfer the compose file and other configs (env variables and secrets) to the server and run `docker compose up` there. Real customer data stays in production, and testing uses test data and mock services. Staging has limited access, and the testing environment can still be set up locally.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture says JPA assumes aggregation by default, and adding `orphanRemoval = true` to a `@OneToMany` makes the association a composition. For which parent and child pairs should a team add `orphanRemoval = true`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Course` and its `Student`s: a student still exists after leaving a course",
+          "explanation": "False. Students exist without a course: aggregation."
+        },
+        {
+          "key": "b",
+          "text": "`Invoice` and its `InvoiceLine`s: a line has no meaning without its invoice",
+          "explanation": "True. A line has no meaning without its invoice: composition."
+        },
+        {
+          "key": "c",
+          "text": "`House` and its `Room`s: a room cannot exist without its house",
+          "explanation": "True. Rooms cannot exist without the house: composition."
+        },
+        {
+          "key": "d",
+          "text": "`Playlist` and its `Song`s: a song stays in the catalogue after it is removed from a playlist",
+          "explanation": "False. Songs exist on their own: aggregation."
+        }
+      ],
+      "answer": [
+        "b",
+        "c"
+      ],
+      "explanation": "JPA assumes aggregation by default, where the child can exist without the parent (the lecture's example is a course and its students). Adding `orphanRemoval = true` makes it a composition, where the child cannot exist without the parent (the lecture's example is a house and its rooms). Invoice lines and rooms belong to the composition case. Students and songs keep existing on their own, so they stay aggregations.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A developer says she follows the lecture's TDD practice for a new method `lateFee(int daysLate)`. Her log:\n\n1. Writes a specification for the method.\n2. Writes the code for the method.\n3. Writes tests that exercise the specification and runs them. They all pass.\n4. Refactors the code and runs the tests again.\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "This is test-first development, because the specification came before the code",
+          "explanation": "False. Her tests came after the code, which is not TDD."
+        },
+        {
+          "key": "b",
+          "text": "Step 4 should be dropped, because refactoring is not part of the TDD cycle",
+          "explanation": "False. Refactoring is part of the TDD cycle."
+        },
+        {
+          "key": "c",
+          "text": "In TDD, the tests are written before the code and are run to fail before the code is implemented",
+          "explanation": "True. In TDD, tests come first and fail first."
+        },
+        {
+          "key": "d",
+          "text": "Since her tests were written after the code, she cannot be sure that they are able to catch errors",
+          "explanation": "True. Tests written after code may not catch errors."
+        },
+        {
+          "key": "e",
+          "text": "Writing the tests first could have exposed spec problems, such as missing corner cases, before she spent time on code",
+          "explanation": "True. Tests first help find spec problems."
+        }
+      ],
+      "answer": [
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "In TDD you write tests even before code: first the specification, then tests that exercise the spec, then the code until it passes all tests (cycle: add a test, run tests and see them fail, implement, run tests and see them pass, refactor). Her tests came after the code, so the lecture's warning applies: you cannot be sure the tests can catch errors. Writing tests first also helps find spec problems (incorrect, incomplete, ambiguous, missing corner cases) before time is wasted on code. Refactoring is part of the cycle.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the lecture's sample GitHub Actions CI/CD workflow are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It sets up JDK 21 with the `temurin` distribution, the same Java version as the `eclipse-temurin:21` images in the lecture's Dockerfiles",
+          "explanation": "True. It sets up JDK 21 with `temurin`."
+        },
+        {
+          "key": "b",
+          "text": "The Azure deploy step builds a new image from the source code on Azure",
+          "explanation": "False. The deploy step uses the image already on Docker Hub."
+        },
+        {
+          "key": "c",
+          "text": "The Snyk security scan runs right after checkout, before the JDK is set up and the code is built",
+          "explanation": "True. Snyk runs right after checkout."
+        },
+        {
+          "key": "d",
+          "text": "The Azure deploy step names the container app, its resource group and the Docker Hub image to deploy",
+          "explanation": "True. The deploy step names the app, resource group and image."
+        },
+        {
+          "key": "e",
+          "text": "Each push gets its own image tag taken from the commit, so no two deploys use the same tag",
+          "explanation": "False. The image is always tagged `latest`."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "The workflow sets up JDK 21 (`distribution: 'temurin'`), the same Java version as the lecture's `eclipse-temurin:21-jdk/jre` base images. Its step order is checkout, Snyk scan, JDK setup, build and test, Docker Hub login, build and push, Azure login, deploy. The deploy step gives `containerAppName`, `resourceGroup` and `imageToDeploy` and deploys the image already pushed to Docker Hub, so nothing is rebuilt on Azure. The image is always tagged `latest`.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A stadium's seating app has these entities:\n\n```java\n@Entity\npublic class Stadium {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @OneToMany(mappedBy = \"arena\", cascade = CascadeType.ALL)\n    private List<Seat> seats;\n}\n\n@Entity\npublic class Seat {\n    @Id @GeneratedValue private Long id;\n    private String label;\n    @ManyToOne\n    @JoinColumn(name = \"stadium_ref\")\n    private Stadium arena;\n}\n```\n\nWhat does `\"arena\"` in `mappedBy = \"arena\"` refer to?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The name of the foreign key column that the Seat table uses to point to its stadium",
+          "explanation": "Wrong. The foreign key column is `stadium_ref`."
+        },
+        {
+          "key": "b",
+          "text": "The name of the table in which the seats are stored",
+          "explanation": "Wrong. `mappedBy` names a field, not a table."
+        },
+        {
+          "key": "c",
+          "text": "A join table named `arena` that holds the links between stadiums and seats",
+          "explanation": "Wrong. A one-to-many with `mappedBy` needs no join table."
+        },
+        {
+          "key": "d",
+          "text": "The `arena` field in `Seat`, used by the JPA provider to map seats to their stadium",
+          "explanation": "Correct. `mappedBy` names the `arena` field in `Seat`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The lecture explains that the JPA provider uses the field named in `mappedBy` (the `user` field in `UserProfile`) to map one entity to the other. `mappedBy` also shows that the foreign key is on the other side. Here that field is `Seat.arena`, and the foreign key column is `stadium_ref` (set by `@JoinColumn`) in the Seat table. A one-to-many with `mappedBy` needs no join table.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A newsletter service has this method and unit test:\n\n```java\npublic class SubscriptionServiceImpl implements SubscriptionService {\n    private final MemberRepository members;\n    public SubscriptionServiceImpl(MemberRepository members) { this.members = members; }\n\n    public Member subscribe(Member m) {\n        String email = m.getEmail().toLowerCase();\n        if (!members.findByEmail(email).isEmpty()) {\n            throw new DuplicateMemberException(email);\n        }\n        return members.save(m);\n    }\n}\n```\n\n```java\n@ExtendWith(MockitoExtension.class)\nclass SubscriptionServiceTest {\n    @Mock private MemberRepository members;\n    @InjectMocks private SubscriptionServiceImpl service;\n\n    @Test\n    void subscribe_ShouldSaveMember_WhenEmailIsNew() {\n        Member m = new Member(\"Ana@Mail.com\");\n        when(members.findByEmail(any(String.class))).thenReturn(Collections.emptyList());\n        when(members.save(any(Member.class))).thenReturn(m);\n\n        Member saved = service.subscribe(m);\n\n        assertNotNull(saved);\n        verify(members).findByEmail(m.getEmail());\n        verify(members).save(m);\n    }\n}\n```\n\nWhat happens when the test runs?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It fails at `verify(members).findByEmail(m.getEmail())`, since the mock got `\"ana@mail.com\"`",
+          "explanation": "Correct. The service lowercases the email before the call."
+        },
+        {
+          "key": "b",
+          "text": "It passes, because `any(String.class)` in the stub also makes `verify` accept any argument value",
+          "explanation": "Wrong. `any(...)` in the stub does not change what `verify` checks."
+        },
+        {
+          "key": "c",
+          "text": "It fails at `assertNotNull(saved)`, because a mock's `save` always returns null",
+          "explanation": "Wrong. `save` is stubbed to return `m`."
+        },
+        {
+          "key": "d",
+          "text": "It fails at the first `when(...)` line, because Mockito cannot stub a method that takes a `String`",
+          "explanation": "Wrong. Mockito can stub methods that take a `String`."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Verifying means \"Mockito, make sure this method was called with these arguments\". The service calls `findByEmail(\"ana@mail.com\")` after `toLowerCase()`, but the test verifies a call with `\"Ana@Mail.com\"`, so that `verify` fails. The `any(...)` matcher in the stub does not change what `verify` checks. `save` is stubbed to return `m`, so `assertNotNull` passes. Without that stub, the mock would return a default value such as null.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A comedy club's ticketing app keeps orders in a relational DB and relies on `@Transactional` so that a ticket and its payment are saved all-or-nothing. To scale for big ticket launches, the team plans to move orders to a NoSQL document store. Based on the lecture, what should the team check first?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nothing, because NoSQL databases give the same full ACID guarantees as relational DBs",
+          "explanation": "Wrong. Many NoSQL databases sacrifice full ACID."
+        },
+        {
+          "key": "b",
+          "text": "Whether the store is a graph database, since the lecture says only graph databases suit real-time web apps",
+          "explanation": "Wrong. NoSQL in general suits real-time web apps."
+        },
+        {
+          "key": "c",
+          "text": "Whether the store still gives full ACID, which many NoSQL databases trade for performance and scalability",
+          "explanation": "Correct. Check whether the store keeps full ACID."
+        },
+        {
+          "key": "d",
+          "text": "Whether the orders fit tables with fixed rows and columns, since document stores need a fixed schema",
+          "explanation": "Wrong. NoSQL uses flexible data models."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture notes that many NoSQL databases sacrifice full ACID compliance for better performance and scalability. A team that relies on all-or-nothing transactions has to check this before moving. NoSQL databases use flexible data models rather than tables with fixed rows and columns. Document, key-value, wide-column and graph stores are all common models, and NoSQL in general suits real-time web apps.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A student portal's username field has this specification: 6 to 20 characters gives \"OK\", fewer than 6 gives the error \"Too short\", more than 20 gives \"Too long\", and any username that contains a space gives \"No spaces allowed\". Using the lecture's input space partitioning and boundary value analysis, which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "One test per partition is too few, since every input in a partition must be tested",
+          "explanation": "False. At least one test per partition is the rule."
+        },
+        {
+          "key": "b",
+          "text": "The different error messages help to find the partitions",
+          "explanation": "True. Error messages help find partitions."
+        },
+        {
+          "key": "c",
+          "text": "Usernames of length 8, 12 and 15, all without spaces, cover three different partitions",
+          "explanation": "False. They all fall in the single valid partition."
+        },
+        {
+          "key": "d",
+          "text": "A 10-character username with a space is in a different partition from a 10-character username without one",
+          "explanation": "True. A space gives a different error."
+        },
+        {
+          "key": "e",
+          "text": "Lengths 5, 6, 20 and 21 are boundary values for the length rule",
+          "explanation": "True. These sit at and around the length edges."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The lecture lists error messages, ranges of numbers, cases in the specification and invalid inputs as sources for partitions. A space in a 10-character name gives a different error, so it is a different partition. Lengths 8, 12 and 15 without spaces all fall in the single valid partition. Boundary values sit at and around partition edges: 5, 6, 20, 21. At least one test per partition is the rule, because inputs in a partition fail or succeed in the same way.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    }
+  ]
+}

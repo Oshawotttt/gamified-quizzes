@@ -1,0 +1,662 @@
+{
+  "version": 1,
+  "title": "banana4",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "Which statements about software development processes are INCORRECT?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Waterfall's main weakness is that its phases are illogical and badly organised",
+          "explanation": "True. This is incorrect: the lecture calls waterfall logical and organised; its weakness is the human side."
+        },
+        {
+          "key": "b",
+          "text": "There is no standard template, checklist or procedure for doing agile",
+          "explanation": "False. This is correct: the lecture says there is no standard template or procedure for agile."
+        },
+        {
+          "key": "c",
+          "text": "Kanban and XP are alternatives to agile, not agile methods themselves",
+          "explanation": "True. This is incorrect: Kanban and XP are agile methods under the agile umbrella."
+        },
+        {
+          "key": "d",
+          "text": "Scrum focuses more on project management, while XP focuses more on software engineering practices",
+          "explanation": "False. This is correct: Scrum is project management, XP is engineering practices."
+        },
+        {
+          "key": "e",
+          "text": "In the State of Agile report, XP on its own is the most widely used agile method",
+          "explanation": "True. This is incorrect: Scrum leads with 66%; XP alone is 1%."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The lecture lists waterfall's strengths as logical, organised and following a plan; its weakness is the human side. Scrum, XP and Kanban are more prescriptive agile methods under the agile umbrella. In the State of Agile pie chart Scrum leads with 66%; XP alone is 1%.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer on a bike-sharing app wants to commit a third-party maps API key to the team's public GitHub repository. To \"protect\" it, they Base64-encode it first: `MAPS_KEY=c2stbGl2ZS05ZjJhN2Q=`. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "This is acceptable, because Base64 is a symmetric cipher that only the team can reverse",
+          "explanation": "Wrong. Base64 is encoding, not a cipher."
+        },
+        {
+          "key": "b",
+          "text": "This is acceptable, as long as the repository also stores a hash of the key for checking",
+          "explanation": "Wrong. A hash next to the key does not hide the key."
+        },
+        {
+          "key": "c",
+          "text": "Encoding is not encryption: anyone can turn Base64 back into plaintext, so the key is exposed",
+          "explanation": "Correct. Base64 is easily converted back to plaintext."
+        },
+        {
+          "key": "d",
+          "text": "This is unsafe only because Base64 output is longer than the key and so easier to spot",
+          "explanation": "Wrong. Length is not the issue; anyone can decode Base64."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Encoding is for data representation and transmission; Base64 can be easily converted to plaintext. The lecture warns that thousands of API and cryptographic keys leak on GitHub every day, and lists hard-coded secrets as a common weakness.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A student team finishes a karaoke room-booking app. One member runs it from the IDE on their laptop and tells customers to open `http://localhost:8080`. According to the lecture's \"Software Operations\" slides, what is missing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Deployment: the software must run on production servers so that the app is accessible to users",
+          "explanation": "Correct. Software must be deployed to production servers to be accessible to users."
+        },
+        {
+          "key": "b",
+          "text": "Monitoring: once dashboards are added, the laptop setup can serve customers as it is",
+          "explanation": "Wrong. Dashboards do not make a laptop's localhost reachable by customers."
+        },
+        {
+          "key": "c",
+          "text": "Release: the team must first decide which features go to users, after which localhost works",
+          "explanation": "Wrong. Choosing features does not make localhost reachable."
+        },
+        {
+          "key": "d",
+          "text": "Build: the app must be compiled into an executable before customers can reach the laptop",
+          "explanation": "Wrong. The app already runs; the problem is that it is not deployed."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Can serve users from the code editor on your machine?\" No: you need to deploy software to run on production servers and make the app accessible to users, a job traditionally handled by an Ops team.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Two members of a stargazing club website both choose the password `Orion#2024`. The site stores each password with bcrypt and a unique, randomly generated salt per user. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The salts must be encrypted and kept in a separate secret store, otherwise salting gives no protection",
+          "explanation": "False. A salt is not a secret and can be stored with the hash."
+        },
+        {
+          "key": "b",
+          "text": "The two stored hash values differ, because the two salts differ",
+          "explanation": "True. Different salts give different hashes for the same password."
+        },
+        {
+          "key": "c",
+          "text": "A precomputed lookup table of common password hashes no longer reveals the password directly",
+          "explanation": "True. A salt makes table lookups hard."
+        },
+        {
+          "key": "d",
+          "text": "Because bcrypt is used, the site can recover the password from its hash to email it to a member",
+          "explanation": "False. Hashing is one-way, so the password cannot be recovered."
+        },
+        {
+          "key": "e",
+          "text": "An attacker who steals the database can still try brute-force guesses, hashing each with the stored salt",
+          "explanation": "True. Salting does not stop brute force."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "With different salts, two instances of the same password do not have the same hash, and a salt makes table lookups hard. A salt is unique per user, can be stored with the hash and is not a secret; brute force is still possible. Hashing is one-way, so the password cannot be recovered.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team builds a ferry-ticketing system under a fixed-scope contract. Halfway through, the ferry operator wants different features. Instead of arguing over the contract's change-request clauses, the team meets the operator's lead user every week to agree on what to build next. Which Agile Manifesto value does this show most directly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Individuals and interactions over processes and tools",
+          "explanation": "Wrong. The scene is about working with the customer, not about processes and tools."
+        },
+        {
+          "key": "b",
+          "text": "Working software over comprehensive documentation",
+          "explanation": "Wrong. The scene is not about documentation."
+        },
+        {
+          "key": "c",
+          "text": "Following a plan over responding to change",
+          "explanation": "Wrong. This reverses the manifesto, which values responding to change over following a plan."
+        },
+        {
+          "key": "d",
+          "text": "Customer collaboration over contract negotiation",
+          "explanation": "Correct. The team works with the customer instead of negotiating the contract."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The team works with the customer instead of negotiating the contract. Option c reverses the manifesto, which values responding to change over following a plan.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A tuition centre's API stores users with the roles TUTOR and PARENT, and configures Spring Security as follows:\n\n```java\nhttp\n  .authorizeHttpRequests((authz) -> authz\n    .requestMatchers(HttpMethod.GET, \"/classes\", \"/classes/**\").permitAll()\n    .requestMatchers(HttpMethod.POST, \"/classes\").hasRole(\"TUTOR\")\n    .requestMatchers(HttpMethod.POST, \"/classes/*/enrolments\").hasAnyRole(\"TUTOR\", \"PARENT\"))\n  .httpBasic(Customizer.withDefaults());\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A visitor with no credentials can send GET to `/classes/12/timetable`",
+          "explanation": "True. `**` matches zero or more segments, and GET is `permitAll()`."
+        },
+        {
+          "key": "b",
+          "text": "A logged-in PARENT who sends POST to `/classes` gets 403 Forbidden",
+          "explanation": "True. PARENT is logged in but lacks TUTOR, so 403."
+        },
+        {
+          "key": "c",
+          "text": "A logged-in PARENT who sends POST to `/classes/12/enrolments` is rejected, since `hasAnyRole` requires both roles",
+          "explanation": "False. `hasAnyRole` accepts either role."
+        },
+        {
+          "key": "d",
+          "text": "A client with no credentials that sends POST to `/classes/12/enrolments` gets 401 Unauthorized",
+          "explanation": "True. No credentials means not logged in, so 401."
+        },
+        {
+          "key": "e",
+          "text": "These role checks run in security filters, before the request reaches the `@RestController`",
+          "explanation": "True. Security filters check requests before the controller."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "`**` matches zero or more path segments, and GET is `permitAll()`. 401 = user has not logged in; 403 = user lacks the right permissions. `hasAnyRole(\"TUTOR\", \"PARENT\")` accepts either role (the lecture's reviews example lets both ADMIN and USER post). Security filters check requests before they reach the controller.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about DevSecOps match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A separate security team signs off each deliverable once the DevOps team is done",
+          "explanation": "False. An end-of-line sign-off is the \"gateway role\" the lecture says is not in line with DevOps."
+        },
+        {
+          "key": "b",
+          "text": "Everyone in the SDLC is responsible for security",
+          "explanation": "True. Everyone in the SDLC is responsible for security."
+        },
+        {
+          "key": "c",
+          "text": "Static code analysis tools such as PMD and SpotBugs belong to the Release phase",
+          "explanation": "False. PMD and SpotBugs are Code-phase tools."
+        },
+        {
+          "key": "d",
+          "text": "In the Plan phase, the team decides where, how and when security testing will be done",
+          "explanation": "True. Plan decides where, how and when security testing is done."
+        },
+        {
+          "key": "e",
+          "text": "DevSecOps keeps security checks manual, so that a person reviews each one instead of a tool",
+          "explanation": "False. DevSecOps automates core security."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "DevSecOps automates core security by embedding it early, and everyone in the SDLC is responsible for it. A security team that only signs off at the end is the \"gateway role\" the lecture says is not in line with DevOps. PMD and SpotBugs are Code-phase tools; Release checks configuration such as API keys and access tokens.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "A museum membership app issues a JWT whose payload is `{\"sub\": \"m-2291\", \"role\": \"MEMBER\", \"exp\": 1767225600}`. A member base64url-decodes the payload, changes the role to `\"CURATOR\"`, re-encodes it, keeps the original header and signature, and sends the new token. What happens?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The server accepts it, because the payload is only base64url-encoded and anyone may edit it",
+          "explanation": "Wrong. Editing the payload breaks the signature, so the server detects it."
+        },
+        {
+          "key": "b",
+          "text": "The server detects the change, because the signature no longer matches the token's content",
+          "explanation": "Correct. The signature no longer matches the token's content."
+        },
+        {
+          "key": "c",
+          "text": "The server accepts it until the `exp` time passes, then asks the member to sign in again",
+          "explanation": "Wrong. The token is rejected at once, not only after expiry."
+        },
+        {
+          "key": "d",
+          "text": "The server cannot tell, because JWTs are stateless and it stores no session to compare with",
+          "explanation": "Wrong. Statelessness does not stop the server verifying the signature."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"If the user (or a third party) tried to modify the token, you would be able to detect that, because the signatures would not match.\" The signature section exists to ensure token integrity; statelessness does not stop the server verifying it.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team says it follows an iterative and incremental process for an aquarium ticketing system. Iterations 1 to 3 each produce only updated requirement and design documents; the first runnable version arrives in iteration 4. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It does not fit: each iteration should produce an executable release, an additional increment of the system",
+          "explanation": "Correct. Each iteration should produce an executable release."
+        },
+        {
+          "key": "b",
+          "text": "It fits, since iterative processes let the whole plan be fixed in the first iterations before any code",
+          "explanation": "Wrong. Fixing the whole plan up front is the waterfall assumption."
+        },
+        {
+          "key": "c",
+          "text": "It fits, as long as each set of documents is reviewed with the customer at the end of the iteration",
+          "explanation": "Wrong. Document reviews do not replace an executable release."
+        },
+        {
+          "key": "d",
+          "text": "It does not fit, because iterative processes skip the Plan phase and start each iteration from Code",
+          "explanation": "Wrong. Each iteration still runs its own Plan, Code, Build, Test, Release steps."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Each iteration produces an executable release\": an additional increment, built as much as you need right now. Each iteration still runs its own Plan, Code, Build, Test, Release cascade.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A recycling centre's front end is served from `http://localhost:3000`. Its JavaScript sends requests to the URLs below. Which requests go to a different origin, so that the browser restricts them unless CORS is set up?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`http://localhost:8080/api/bins`",
+          "explanation": "True. The port changes, so it is a different origin."
+        },
+        {
+          "key": "b",
+          "text": "`http://localhost:3000/api/bins?area=east`",
+          "explanation": "False. Only the path and query change, so it is the same origin."
+        },
+        {
+          "key": "c",
+          "text": "`https://localhost:3000/api/bins`",
+          "explanation": "True. The protocol changes, so it is a different origin."
+        },
+        {
+          "key": "d",
+          "text": "`http://bins.localhost:3000/api`",
+          "explanation": "True. The host changes, so it is a different origin."
+        },
+        {
+          "key": "e",
+          "text": "`http://localhost:3000/admin/reports`",
+          "explanation": "False. Only the path changes, so it is the same origin."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "An origin is the protocol, host (domain) and port. a changes the port, c the protocol, d the host. b and e change only the path or query, so they are the same origin.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A laundromat app team's pipeline compiles the code and runs all tests automatically on every push. Every Friday, an engineer copies the JAR to the production server by hand. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "This is already continuous delivery, because the code is built and tested on every change",
+          "explanation": "Wrong. Continuous delivery also deploys automatically."
+        },
+        {
+          "key": "b",
+          "text": "This is DevOps done right, since manual deployment lets Ops check each release by eye",
+          "explanation": "Wrong. Manual deployment leads to human errors in production."
+        },
+        {
+          "key": "c",
+          "text": "This is neither CI nor CD, because CI on its own must also deploy to production",
+          "explanation": "Wrong. Automated build and test on every change is CI."
+        },
+        {
+          "key": "d",
+          "text": "This is CI; for CD, the pipeline would also deploy the app and its infrastructure automatically",
+          "explanation": "Correct. CI automates build and test; CD also deploys automatically."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "CI automates build and test in response to code change. CD is a pipeline that builds, tests and deploys apps, services and their infrastructure automatically. The lecture also notes that manual code deployment leads to human errors in production.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about authentication and authorization match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Once a user is authenticated, the server may assume the user can perform any action",
+          "explanation": "False. Authentication does not say what users may do; the server must check permissions."
+        },
+        {
+          "key": "b",
+          "text": "Attribute-based authorization grants permissions only through fixed roles such as user and admin",
+          "explanation": "False. Attribute-based authorization uses profile properties, not just roles."
+        },
+        {
+          "key": "c",
+          "text": "Authentication answers \"Who are you?\" and is typically done with a username and password check",
+          "explanation": "True. Authentication answers \"Who are you?\"."
+        },
+        {
+          "key": "d",
+          "text": "Broken authorization is #1 on the OWASP Top 10, ranked ahead of injection attacks such as SQL injection",
+          "explanation": "False. SQL injection is #1 and authorization #2."
+        },
+        {
+          "key": "e",
+          "text": "The standard HTTP header named `Authorization` is for transporting credentials, not for deciding permissions",
+          "explanation": "True. The `Authorization` header carries credentials."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "Authentication doesn't say what users are allowed to do; the server must check permissions explicitly. Attribute-based authorization uses properties of the user's profile (e.g. position, time on job), not just roles. SQL injection is #1 on OWASP and authorization #2.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A community garden association hires a team to build a plot-booking system using Scrum. According to the lecture, who fits the product owner role best?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The association's plot coordinator, who will use the system daily and has a vision of what it should do",
+          "explanation": "Correct. The product owner has a vision and is normally a lead user."
+        },
+        {
+          "key": "b",
+          "text": "The team's Scrum master, who facilitates the process and so knows the backlog better than anyone",
+          "explanation": "Wrong. The Scrum master facilitates and is a different role."
+        },
+        {
+          "key": "c",
+          "text": "The most senior developer, who can best judge how hard each feature will be to build",
+          "explanation": "Wrong. Developers are the team, not the product owner."
+        },
+        {
+          "key": "d",
+          "text": "An outside contracts officer, who checks that the team delivers everything the contract lists",
+          "explanation": "Wrong. A contracts officer is not a lead user with a vision of the system."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The product owner has a vision of what he or she wants to build and is normally a lead user of the system. The Scrum master facilitates and is different from the product owner; developers are the team.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A car-wash chain adds an LLM chatbot that can look up bookings, issue refunds and send emails to customers. Which design choices follow the lecture's defences for AI features?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Render the chatbot's replies as raw HTML on the page, since they come from the company's own model",
+          "explanation": "False. Rendering raw output is insecure output handling (XSS)."
+        },
+        {
+          "key": "b",
+          "text": "Let the chatbot call only the tools it needs, with no more permissions than the task requires",
+          "explanation": "True. Apply least privilege to anything the model can trigger."
+        },
+        {
+          "key": "c",
+          "text": "Require a staff member to approve refunds above a set amount before they are paid",
+          "explanation": "True. Keep a human in the loop for high-impact actions."
+        },
+        {
+          "key": "d",
+          "text": "Validate customer messages before they reach the model; the model's replies need no checks",
+          "explanation": "False. Treat both input and output as untrusted."
+        },
+        {
+          "key": "e",
+          "text": "Check the refund amount and booking ID that the model outputs before acting on them",
+          "explanation": "True. Validate the model's output before acting on it."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Defences: treat LLM input and output as untrusted and validate both, apply least privilege to anything the model can trigger, and keep a human in the loop for high-impact actions. Rendering raw output is insecure output handling (injection / XSS).",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A florist e-shop has no automated tests and deploys by hand. It adopts an AI coding assistant, and developers now write features in hours instead of days. Within a month, more bugs reach customers and releases queue up for the one ops engineer. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI removes the need for separate Test and Release phases, so the team should drop them",
+          "explanation": "Wrong. AI does not remove phases."
+        },
+        {
+          "key": "b",
+          "text": "AI does not remove phases or hand-offs; a weak process just fails faster",
+          "explanation": "Correct. A weak process just fails faster."
+        },
+        {
+          "key": "c",
+          "text": "The bottleneck stays in the Code phase, so the team needs a faster AI model",
+          "explanation": "Wrong. The bottleneck moves downstream, to review, integration and deployment."
+        },
+        {
+          "key": "d",
+          "text": "AI should be limited to the Plan phase, where its speedup is the largest",
+          "explanation": "Wrong. Code gets the biggest speedup, not Plan."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Code gets the biggest speedup, so the bottleneck moves downstream: more code to review, integrate, secure and deploy. \"Automating a mess only gives you a faster mess.\"",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about hashing, encryption and encoding are INCORRECT?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To send a message that only Alice can read, Bob encrypts it with his own private key",
+          "explanation": "True. This is incorrect: Bob encrypts with Alice's public key."
+        },
+        {
+          "key": "b",
+          "text": "Hashing is a one-way transformation, so it is very hard to recover the input from the output",
+          "explanation": "False. This is correct: hashing is one-way."
+        },
+        {
+          "key": "c",
+          "text": "Encryption is a two-way process: ciphertext can be turned back into plaintext with the correct key",
+          "explanation": "False. This is correct: encryption is two-way with the key."
+        },
+        {
+          "key": "d",
+          "text": "AES with a 256-bit key is an example of asymmetric (public-key) encryption",
+          "explanation": "True. This is incorrect: AES-256 is symmetric; RSA is asymmetric."
+        },
+        {
+          "key": "e",
+          "text": "With a digital signature, Alice signs with her private key and Bob verifies with Alice's public key",
+          "explanation": "False. This is correct: sign with the private key, verify with the public key."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "In the lecture's public-key example, Bob encrypts with Alice's public key and only Alice's private key decrypts it. AES-256 is the lecture's symmetric example; RSA is the asymmetric one.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A coworking-space company exposes a public API for its mobile app and five microservices. Each service must check the user's claims (such as \"host\" rights) by itself, and logins must expire. Which approach does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Basic authentication, since it is universally supported and every service can decode the Base64 credentials itself",
+          "explanation": "Wrong. Basic has no built-in expiry and no claims."
+        },
+        {
+          "key": "b",
+          "text": "Basic authentication over HTTPS, with one shared server-side session store that all five services read",
+          "explanation": "Wrong. Sessions cause scaling problems."
+        },
+        {
+          "key": "c",
+          "text": "JWT: signed, short-lived tokens carry claims that each service can verify itself",
+          "explanation": "Correct. JWT fits stateless APIs needing claims, expiry and cross-service checks."
+        },
+        {
+          "key": "d",
+          "text": "JWT, because it is simpler to implement than Basic and needs no key management at all",
+          "explanation": "Wrong. JWT is the more complex option, with signing and key management."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Prefer JWT for modern, stateless, scalable APIs needing claims, expiry and cross-service verification. Basic has no built-in expiration; sessions cause scaling problems; JWT is the more complex option (issuance, signing, key management).",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Dev, Ops and DevOps match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "As development became more streamlined with agile processes, operations became the bottleneck",
+          "explanation": "True. Agile made dev faster, so operations became the bottleneck."
+        },
+        {
+          "key": "b",
+          "text": "DevOps mainly means naming one engineer the \"DevOps Engineer\", who handles every deployment",
+          "explanation": "False. A \"DevOps Engineer\" role is the lecture's DevOps anti-pattern."
+        },
+        {
+          "key": "c",
+          "text": "In DevOps, operation tasks are integrated into the development process",
+          "explanation": "True. Operation tasks are integrated into development."
+        },
+        {
+          "key": "d",
+          "text": "Before DevOps, manual code deployment led to human errors in production",
+          "explanation": "True. Manual deployment led to human errors."
+        },
+        {
+          "key": "e",
+          "text": "Each DevOps team can design a feature, then write, test and deploy its code to production by itself",
+          "explanation": "True. Each DevOps team works as a single unit."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "The \"Dev vs. Ops\" slide lists the bottleneck and manual deployment errors; \"Dev and Ops\" says operation tasks are integrated into dev and each DevOps team works as a single unit. Assigning a \"DevOps Engineer\" role is the lecture's DevOps anti-pattern.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A study-room booking app uses OAuth2 with an authorization server and a resource server. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The resource server authenticates the user with a username and password, then generates the tokens",
+          "explanation": "False. The authorization server authenticates the user and generates tokens."
+        },
+        {
+          "key": "b",
+          "text": "A refresh token is long-lived and lets the app get new access tokens without user interaction",
+          "explanation": "True. A refresh token is long-lived and gets new access tokens."
+        },
+        {
+          "key": "c",
+          "text": "An access token is long-lived, so it is sent only once, when the user first signs in",
+          "explanation": "False. Access tokens are short-lived and sent with each request."
+        },
+        {
+          "key": "d",
+          "text": "The authorization server sits in front of every API and checks each request's token scope",
+          "explanation": "False. The resource server validates tokens and checks scope."
+        },
+        {
+          "key": "e",
+          "text": "The refresh token is sent with every API request to the resource server",
+          "explanation": "False. Refresh tokens are used only to get new access tokens."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The authorization server authenticates the user and generates tokens; the resource server protects APIs by validating tokens and checking scope. Access tokens are short-lived and sent with each request; refresh tokens are long-lived and used only to get new access tokens.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    }
+  ]
+}

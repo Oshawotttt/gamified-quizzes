@@ -1,0 +1,691 @@
+{
+  "version": 1,
+  "title": "banana10",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A railway company is checking the software that controls its level-crossing gates. Which pairings of activity and verification technique match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A developer cuts a failing input down to the simplest one that still triggers the bug: formal verification",
+          "explanation": "False. Finding the simplest failing input is debugging, not formal verification."
+        },
+        {
+          "key": "b",
+          "text": "Engineers construct a formal proof that the gate logic is correct: formal verification",
+          "explanation": "True. Constructing a formal proof is formal verification."
+        },
+        {
+          "key": "c",
+          "text": "After a test fails, a developer finds the faulty line and fixes it: testing",
+          "explanation": "False. Finding and fixing the fault is debugging; testing only discovers bugs."
+        },
+        {
+          "key": "d",
+          "text": "Two other programmers read the gate controller's code before it is merged: code review",
+          "explanation": "True. Other programmers reading your code is code review."
+        },
+        {
+          "key": "e",
+          "text": "The team runs the controller on selected train-arrival inputs and checks the results: testing",
+          "explanation": "True. Running selected inputs and checking results is testing."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The lecture lists three verification techniques: formal verification (construct a formal proof that a program is correct), code review (other programmers read your code) and testing (run programs on selected inputs and check the results). Finding the simplest input that triggers the bug is the key to *debugging*, and finding and fixing the fault is debugging too; testing only discovers bugs.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A hiking app has these entities:\n\n```java\n@Entity\npublic class Trail {\n    @Id @GeneratedValue\n    @Column(name = \"trail_code\")\n    private Integer id;\n    private String name;\n    @OneToMany(mappedBy = \"trail\", cascade = CascadeType.ALL)\n    private List<Checkpoint> checkpoints;\n}\n\n@Entity\npublic class Checkpoint {\n    @Id @GeneratedValue private Long id;\n    private String label;\n    @ManyToOne\n    @JoinColumn(name = \"trail_ref\")\n    private Trail trail;\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The foreign key column `trail_ref` is in the Checkpoint table",
+          "explanation": "True. The foreign key sits in the \"many\" side's table, named by `@JoinColumn`."
+        },
+        {
+          "key": "b",
+          "text": "The foreign key for this relationship sits in the Trail table, because Trail holds the list of checkpoints",
+          "explanation": "False. The foreign key sits in the Checkpoint table, the \"many\" side."
+        },
+        {
+          "key": "c",
+          "text": "The primary key column of the Trail table is named `trail_code`, not `id`",
+          "explanation": "True. `@Column(name = ...)` renames the column."
+        },
+        {
+          "key": "d",
+          "text": "`mappedBy = \"trail\"` gives the name of the database table that the checkpoints are stored in",
+          "explanation": "False. `mappedBy` names the field in Checkpoint, not a table."
+        },
+        {
+          "key": "e",
+          "text": "Deleting a trail also deletes all of its checkpoints",
+          "explanation": "True. `CascadeType.ALL` removes the children with the parent."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "As in the lecture's Book/Review example, the foreign key sits in the \"many\" side's table, named by `@JoinColumn`. `mappedBy` says the foreign key is on the other side and names the *field* (`trail`) in Checkpoint that maps the relationship, not a table. `@Column(name = ...)` renames the column. With `CascadeType.ALL`, removing the parent removes the associated children too.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A QA engineer moves from a battery factory to a team that builds an income-tax calculator. At the factory, she tested a random 1% of each production lot and inferred the defect rate of the whole lot. She proposes the same for the calculator: test a random 1% of possible incomes. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It suits software well, because random samples avoid the bias that creeps into hand-picked test cases",
+          "explanation": "Wrong. Random testing does not work well for software."
+        },
+        {
+          "key": "b",
+          "text": "It works for software only once the sample is raised from 1% to at least 10% of possible incomes",
+          "explanation": "Wrong. A bigger random sample still misses failures at boundary points."
+        },
+        {
+          "key": "c",
+          "text": "It does not work well for software: behaviour is unpredictable, so choose test cases systematically",
+          "explanation": "Correct. Software can fail at a boundary point, so choose tests systematically."
+        },
+        {
+          "key": "d",
+          "text": "It is enough for software as long as the random sample also reaches 100% statement coverage",
+          "explanation": "Wrong. Coverage proves nothing about failures at boundaries."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The \"Challenges in Software Testing\" slide says random or statistical testing (test a small sample such as 1% of physical products, infer the defect rate for the whole lot) doesn't work well for software. Software behaviour is unpredictable: it can work fine for a wide range of inputs, then fail at a boundary point. So test cases must be chosen carefully and systematically.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A record shop's app has this entity:\n\n```java\n@Entity\npublic class Album {\n    @Id @GeneratedValue\n    private Integer id;\n    private String title;\n    private String artist;\n}\n```\n\nThe team wants Spring Data JPA to give it CRUD methods for `Album`. Which repository declaration is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`public interface AlbumRepository extends CrudRepository<Album, Integer> {}`",
+          "explanation": "Correct. `<Type>` is `Album` and `<Id>` is `Integer`."
+        },
+        {
+          "key": "b",
+          "text": "`public interface AlbumRepository extends CrudRepository<Integer, Album> {}`",
+          "explanation": "Wrong. It swaps the entity type and the ID type."
+        },
+        {
+          "key": "c",
+          "text": "`public interface AlbumRepository extends CrudRepository<Album, Long> {}`",
+          "explanation": "Wrong. The ID type is `Integer`, not `Long`."
+        },
+        {
+          "key": "d",
+          "text": "`public interface AlbumRepository extends CrudRepository<AlbumRepository, Integer> {}`",
+          "explanation": "Wrong. It names the repository instead of the entity."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "In `CrudRepository<Type, Id>`, `<Type>` is the entity type that the repository persists (`Album`) and `<Id>` is the type of the entity's ID property (`Integer` here). Option b swaps the two, c uses the wrong ID type, and d names the repository instead of the entity.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A pet-grooming app has this test:\n\n```java\n@Test\nvoid groomingTests() {\n    GroomingService service = new GroomingService();\n    double small = service.price(\"SMALL_DOG\");\n    assertEquals(30.0, small, 0.001);\n    double large = service.price(\"LARGE_DOG\");\n    if (large > 0) {\n        assertEquals(55.0, large, 0.001);\n    }\n}\n```\n\nWhich statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The test follows the AAA pattern well, since every Act is followed straight away by its own Assert",
+          "explanation": "False. It has more than one Act and Assert section, which the lecture says to avoid."
+        },
+        {
+          "key": "b",
+          "text": "It has more than one Act and Assert section, which the lecture says to avoid in a unit test",
+          "explanation": "True. Avoid multiple Arrange, Act, Assert sections."
+        },
+        {
+          "key": "c",
+          "text": "If `price(\"LARGE_DOG\")` wrongly returned -1, this test would fail and reveal the bug",
+          "explanation": "False. A price of -1 skips the second assertion, so the test passes."
+        },
+        {
+          "key": "d",
+          "text": "The `if` statement should go, since the lecture says to avoid if statements in tests",
+          "explanation": "True. Avoid if statements in tests."
+        },
+        {
+          "key": "e",
+          "text": "The name `groomingTests` follows the lecture's naming convention, because it names the class under test",
+          "explanation": "False. A name should state the method, the scenario and the expected behaviour."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The lecture says to avoid multiple Arrange, Act, Assert sections in a unit test and to avoid if statements in tests. Here the `if` hides a bug: a price of -1 skips the second assertion, so the test passes. A test's name should state the method being tested, the scenario and the expected behaviour, e.g. `price_ShouldReturn55_WhenLargeDog`.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A bubble-tea chain's app runs a `@Transactional` method that deducts a customer's points and records a free drink. The transaction commits. One second later, the database server loses power. When it restarts, the deduction and the free-drink record are both still there. Which ACID property does this show?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Atomicity",
+          "explanation": "Wrong. Atomicity is all or nothing."
+        },
+        {
+          "key": "b",
+          "text": "Isolation",
+          "explanation": "Wrong. Isolation hides changes from others before commit."
+        },
+        {
+          "key": "c",
+          "text": "Consistency",
+          "explanation": "Wrong. Consistency is about passing constraint checks."
+        },
+        {
+          "key": "d",
+          "text": "Durability",
+          "explanation": "Correct. Committed changes are persisted and survive a power outage."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Durability: committed changes get persisted, so they survive a power outage. Atomicity is all or nothing, consistency is about passing constraint checks, and isolation means a transaction's changes are not visible to others before commit.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A school's locker system has a method `reserveLocker(studentId, lockerNo)`. A test checks that reserving a locker that is already taken throws `LockerTakenException`. Which test name best follows the lecture's naming convention?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`void reserveLocker_Test2_FromTicket482()`",
+          "explanation": "Wrong. It gives no scenario or expected behaviour."
+        },
+        {
+          "key": "b",
+          "text": "`void reserveLocker_ShouldThrowLockerTakenException_WhenLockerAlreadyTaken()`",
+          "explanation": "Correct. It names the method, the scenario and the expected behaviour."
+        },
+        {
+          "key": "c",
+          "text": "`void testLockerServiceClassWithMockedRepositoryAndAssertions()`",
+          "explanation": "Wrong. It does not name the method, scenario or expected behaviour."
+        },
+        {
+          "key": "d",
+          "text": "`void whenSomethingHappens_ThenTheTestPassesWithoutErrors()`",
+          "explanation": "Wrong. It is vague and does not name the method."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "A test's name should explicitly express its intent. The typical convention has three parts: the name of the method being tested, the scenario under which it is tested, and the expected behaviour, as in the lecture's `addBook_ShouldSaveAndReturnBook_WhenValid`. Only b names all three.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of description and persistence approach match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Load the driver with `Class.forName`, open a connection with `DriverManager.getConnection`, and close it yourself: plain JDBC",
+          "explanation": "True. Plain JDBC handles connections yourself."
+        },
+        {
+          "key": "b",
+          "text": "The repository implementation is created at runtime from an interface that extends `CrudRepository`: Spring JDBC",
+          "explanation": "False. Creating repositories at runtime from an interface is Spring Data JPA."
+        },
+        {
+          "key": "c",
+          "text": "Spring Boot auto-creates a `JdbcTemplate`, which handles connections and exceptions, and the SQL uses `?` for arguments: Spring JDBC",
+          "explanation": "True. `JdbcTemplate` removes the boilerplate; you still write SQL."
+        },
+        {
+          "key": "d",
+          "text": "Annotations such as `@Entity` and `@OneToMany` map classes and their relationships to tables: JPA",
+          "explanation": "True. JPA maps classes and relationships with annotations."
+        },
+        {
+          "key": "e",
+          "text": "A specification for persisting Java objects, which Hibernate and EclipseLink implement: JDBC",
+          "explanation": "False. JPA, not JDBC, is the specification that Hibernate implements."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Plain JDBC needs code to handle connections, result sets and exceptions. Spring JDBC's `JdbcTemplate` removes that boilerplate, but you still write the SQL. Creating repository implementations at runtime from an interface is the key feature of Spring Data JPA. JPA, not JDBC, is the specification that Hibernate and EclipseLink implement, and it uses annotations such as `@Entity` and `@OneToMany`.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "An AI assistant writes 30 tests for a laundromat's `MachineScheduler`. Later, a developer refactors the class: she splits one long private method into three and renames internal fields. Callers see no change in behaviour, and a manual check confirms the schedules are still right. Yet 12 of the AI tests now fail, because they verify the exact sequence of internal calls that the old code made. Which trap from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Assertion-free tests that only chase coverage and never fail",
+          "explanation": "Wrong. These tests have assertions and do fail."
+        },
+        {
+          "key": "b",
+          "text": "Brittle tests that over-fit to the implementation",
+          "explanation": "Correct. The tests check how the code works, so they broke on a refactoring."
+        },
+        {
+          "key": "c",
+          "text": "A flaky test caused by shared state left behind by an earlier test",
+          "explanation": "Wrong. Flakiness means pass and fail on the same code; here the code changed."
+        },
+        {
+          "key": "d",
+          "text": "Passing tests that \"bless\" a bug in the current behaviour",
+          "explanation": "Wrong. The behaviour is still correct, so no bug is being blessed."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Besides \"blessing\" bugs, the lecture lists two other traps of AI-written tests: assertion-free tests that only chase coverage, and brittle tests over-fit to the implementation. These tests broke on a refactoring that kept the behaviour, because they check how the code works, not what it should do. Flakiness means passing and failing on the *same* code; here the code changed.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Select all the INCORRECT statements about non-relational (NoSQL) databases.",
+      "options": [
+        {
+          "key": "a",
+          "text": "They use flexible data models that don't rely on tables with fixed rows and columns",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "b",
+          "text": "Many of them sacrifice full ACID compliance for improved performance and scalability",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "c",
+          "text": "Redis is the lecture's example of a document store",
+          "explanation": "True. This is incorrect: Redis is a key-value store; MongoDB is the document store."
+        },
+        {
+          "key": "d",
+          "text": "They suit big data, real-time web applications, and rapidly changing, complex data structures",
+          "explanation": "False. This is correct: it is on the slide."
+        },
+        {
+          "key": "e",
+          "text": "Wide-column stores, such as Cassandra, are one of the common models",
+          "explanation": "False. This is correct: it is on the slide."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture gives Redis as a key-value store; its document store example is MongoDB. The other statements are all on the \"Non-Relational Databases\" slide, together with graph databases such as Neo4j.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A town council's LLM feature reads a change notice and recommends who to inform. The change is \"Recycling collection moves from Monday to Wednesday (Circular 7/2026)\". The team's test is:\n\n```java\nassertEquals(\"Inform residents of Blocks 20-24 (Circular 7/2026)\", feature.assess(change));\n```\n\nThree runs return:\n\n- Run 1: \"Inform residents of Blocks 20-24 (Circular 7/2026)\"\n- Run 2: \"Residents of Blocks 20-24 should be told. Source: Circular 7/2026\"\n- Run 3: \"Inform all shop owners\"\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The same input can give many acceptable outputs, and sometimes a wrong one",
+          "explanation": "True. Same input, many acceptable outputs, sometimes a wrong one."
+        },
+        {
+          "key": "b",
+          "text": "The test fails run 2 for the wrong reason: the facts are the same, only the words differ",
+          "explanation": "True. Same facts, other words, yet the test fails."
+        },
+        {
+          "key": "c",
+          "text": "Setting the temperature to 0 makes the model deterministic, so this `assertEquals` becomes reliable",
+          "explanation": "False. Temperature 0 does not make a model deterministic."
+        },
+        {
+          "key": "d",
+          "text": "The test fails run 3 for the right reason: it names the wrong group",
+          "explanation": "True. Run 3 names the wrong group."
+        },
+        {
+          "key": "e",
+          "text": "The test should assert properties of the output, such as the affected group and the cited source",
+          "explanation": "True. Assert properties of the output, not its text."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "This mirrors the lecture's parking-fee example: `assertEquals` against the run 1 wording fails run 2 for the wrong reason (same facts, other words) and run 3 for the right one. The advice is to assert properties of the output, not its text. Temperature 0 does not make a model deterministic.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A hostel app has these entities. `Guest` has a `String` field named `email`.\n\n```java\n@Entity\npublic class Stay {\n    @Id @GeneratedValue private Integer id;\n    @ManyToOne\n    @JoinColumn(name = \"guest_id\")\n    private Guest guest;\n    private LocalDate checkIn;\n}\n```\n\nThe app needs all stays of the guest with a given email whose check-in date falls between two dates. The team wants Spring Data to derive the query, with no `@Query`. Which repository method follows the lecture's query derivation?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`List<Stay> findStaysGuestEmailAndCheckInBetween(String email, LocalDate from, LocalDate to)`",
+          "explanation": "Wrong. `By` is missing."
+        },
+        {
+          "key": "b",
+          "text": "`List<Stay> findStaysByGuestEmailAndCheckInBetween(String email, LocalDate date)`",
+          "explanation": "Wrong. `Between` needs two values."
+        },
+        {
+          "key": "c",
+          "text": "`List<Stay> findStaysByEmailAddressAndCheckInBetween(String email, LocalDate from, LocalDate to)`",
+          "explanation": "Wrong. `Stay` has no `emailAddress` property."
+        },
+        {
+          "key": "d",
+          "text": "`List<Stay> findStaysByGuestEmailAndCheckInBetween(String email, LocalDate from, LocalDate to)`",
+          "explanation": "Correct. `By` starts the properties, `GuestEmail` matches `.guest.email`, and `Between` takes two dates."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In the lecture's `readOrdersByDeliveryZipAndPlacedAtBetween` example, `By` signifies the start of the properties to match (missing in a), `DeliveryZip` matches `.deliveryZip` or `.delivery.zip`, so `GuestEmail` matches `.guest.email`. `EmailAddress` would need `.emailAddress` or `.email.address`, which `Stay` lacks (c). `Between` means the value must fall between the given values, so it needs two dates (b gives one).",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A careers portal uses an LLM to tag job ads with the skills they require. Select all the INCORRECT statements about the lecture's techniques for testing without an exact expected output.",
+      "options": [
+        {
+          "key": "a",
+          "text": "Deterministic assertions can check the format, the allowed values and that a citation is present",
+          "explanation": "False. This is correct: deterministic assertions check format, values and citations."
+        },
+        {
+          "key": "b",
+          "text": "The reference set should hold 20 to 50 ads, each stored with the exact expected wording of the output",
+          "explanation": "True. This is incorrect: the reference set holds expected facts, not wording."
+        },
+        {
+          "key": "c",
+          "text": "A metamorphic test rephrases an ad and expects the same skills to be tagged",
+          "explanation": "False. This is correct: a metamorphic test rephrases and expects the same result."
+        },
+        {
+          "key": "d",
+          "text": "A human rubric scores correctness, relevance and quality against written criteria",
+          "explanation": "False. This is correct: a human rubric scores against written criteria."
+        },
+        {
+          "key": "e",
+          "text": "An LLM-as-judge applies the rubric; as a second model, its scores need no checking by hand",
+          "explanation": "True. This is incorrect: an LLM-as-judge must be checked on a sample by hand."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "The reference set is 20 to 50 inputs with expected *facts*, not expected wording. An LLM-as-judge must be checked on a sample by hand, since it is \"one random number generator checking another\". The other three statements match the \"Testing Without an Exact Expected Output\" slide.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A telco app uses Spring Data JPA. Its monthly usage report is built from derived query methods and runs very slowly. The database admin finds that the SQL the ORM generates for it is far from optimal. What does the lecture offer?",
+      "options": [
+        {
+          "key": "a",
+          "text": "ORM-generated SQL might not be the most performant; write that query with `@Query`, which can also run native SQL",
+          "explanation": "Correct. ORM SQL might not be the most performant; `@Query` can run native SQL."
+        },
+        {
+          "key": "b",
+          "text": "This cannot be the cause, since JPA always generates the most performant SQL for the underlying database",
+          "explanation": "Wrong. ORM-generated SQL might not be the most performant."
+        },
+        {
+          "key": "c",
+          "text": "Spring Data JPA cannot run any custom queries at all, so all of the persistence code must be rewritten in plain JDBC",
+          "explanation": "Wrong. `@Query` lets you run custom and native queries."
+        },
+        {
+          "key": "d",
+          "text": "Rename the derived methods to start with `read` instead of `find`, so that Spring generates faster SQL",
+          "explanation": "Wrong. `read`, `get` and `find` are equivalent prefixes."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "One drawback of an ORM is that its generated SQL might not be the most performant. When the naming convention does not work for a query, Spring Data lets you specify it with `@Query`, and it can also execute native SQL. `read`, `get` and `find` are equivalent prefixes for reading data.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "An online florist uses an LLM to write product blurbs. Every reply must be valid JSON with a `blurb` field of at most 200 characters, and each blurb should also be accurate about the flowers. A teammate puts all of these checks into one `@RepeatedTest(5)` test. What does the lecture say about this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`@RepeatedTest(5)` passes when most of the five runs pass, which gives the team an 80% pass-rate threshold",
+          "explanation": "Wrong. `@RepeatedTest(5)` fails on one bad run, a 100% threshold."
+        },
+        {
+          "key": "b",
+          "text": "Five repeats are enough to estimate how reliable the blurbs are, so the feature can ship once the test is green",
+          "explanation": "Wrong. Estimating reliability needs far more runs."
+        },
+        {
+          "key": "c",
+          "text": "It fails on one bad run in five, a 100% threshold: right for the JSON constraint, often too strict for accuracy",
+          "explanation": "Correct. Right for constraints like JSON, too strict for correctness."
+        },
+        {
+          "key": "d",
+          "text": "A single run would be enough, because one green run already shows that the blurbs are valid and accurate",
+          "explanation": "Wrong. One green run proves nothing."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "`@RepeatedTest(5)` fails on one bad run in five, a 100% threshold. The lecture says this is right for constraints such as valid JSON, but often too strict for correctness. Five runs illustrate the idea, but estimating reliability needs far more, and one green run proves nothing.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A wind-farm app stores its `Turbine` class through an ORM. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each `Turbine` object maps to one column of the table",
+          "explanation": "False. Objects map to rows; fields map to columns."
+        },
+        {
+          "key": "b",
+          "text": "The `Turbine` class maps to a table, and its fields map to columns",
+          "explanation": "True. Class maps to table, fields to columns."
+        },
+        {
+          "key": "c",
+          "text": "Each row of the table maps to one `Turbine` object",
+          "explanation": "True. Rows map to objects."
+        },
+        {
+          "key": "d",
+          "text": "Relational databases support inheritance directly, so a subclass `OffshoreTurbine` maps without any complications",
+          "explanation": "False. Relational DBs don't support inheritance."
+        },
+        {
+          "key": "e",
+          "text": "With an ORM, the app can be written without SQL queries, and the code is DB-independent",
+          "explanation": "True. An ORM lets you write the app without SQL, DB-independent."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The lecture's ORM examples: class name to table name, fields to columns, rows to objects. Among the ORM benefits are that you can write an application without SQL queries and that it is DB-independent. Relational DBs don't support inheritance, which is one source of the object-relational mismatch.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A travel-expense app has a unit test that calls the real currency-exchange web service. About once a week the test fails with a timeout, then passes on a rerun with no code change. A teammate adds `Thread.sleep(3000)` before the call. What does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep the sleep, and rerun the suite until it is green before merging",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        },
+        {
+          "key": "b",
+          "text": "Treat it as a regression in the exchange service, and re-run the AI evaluation",
+          "explanation": "Wrong. This is a flaky unit test, not an AI regression."
+        },
+        {
+          "key": "c",
+          "text": "Delete the test, since a test that fails now and then without any code change gives no useful information at all",
+          "explanation": "Wrong. Fix the cause instead of deleting the test."
+        },
+        {
+          "key": "d",
+          "text": "Fix the cause: mock the exchange-rate dependency in the unit test, rather than sleeping and hoping",
+          "explanation": "Correct. Mock the dependency; never sleep and hope."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "A flaky test passes and fails on the same code without any change. The real network is one of the traditional causes. The fix is to fix the cause: isolate with `@BeforeEach`, mock the dependency, and never sleep and hope. Rerunning until green is not a testing strategy.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A second-hand furniture marketplace stores embeddings of its listings in a vector database. A buyer searches for \"couch for a small flat\" and gets a listing titled \"compact two-seater sofa\", which shares no words with the query. Why does this work, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Semantic search measures the distance between the query vector and stored vectors, not exact word matches",
+          "explanation": "Correct. Semantic search measures vector distance, not exact matches."
+        },
+        {
+          "key": "b",
+          "text": "The vector database keeps a hand-written synonym list that maps \"couch\" to \"sofa\" and \"small flat\" to \"compact\" for every listing",
+          "explanation": "Wrong. Embeddings capture meaning; no hand-written synonym list is used."
+        },
+        {
+          "key": "c",
+          "text": "The LLM behind the search is retrained on all the marketplace's listings each time a new listing is posted",
+          "explanation": "Wrong. No retraining is involved in vector search."
+        },
+        {
+          "key": "d",
+          "text": "The search falls back to matching each word of the query in turn when no exact keyword match is found",
+          "explanation": "Wrong. Semantic search does not rely on keyword matching."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Vector databases enable fast similarity search. Semantic search finds similar items based on their data characteristics rather than by exact matches, by measuring the distance between data vectors and the query vector. Embeddings capture semantic relationships and meanings.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An ice rink has this method:\n\n```java\ndouble entryFee(boolean member, boolean peak) {\n    double fee = 10.0;\n    if (member) fee = fee - 2.0;\n    if (peak) fee = fee + 3.0;\n    return fee;\n}\n```\n\nTest 1 calls `entryFee(true, true)`. Test 2 calls `entryFee(false, false)`. Which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Test 1 alone gives 100% statement coverage",
+          "explanation": "True. Test 1 runs every statement."
+        },
+        {
+          "key": "b",
+          "text": "Test 1 alone gives 100% branch coverage",
+          "explanation": "False. Test 1 never takes the false side of either `if`."
+        },
+        {
+          "key": "c",
+          "text": "Tests 1 and 2 together give 100% path coverage",
+          "explanation": "False. There are four paths; the two tests take only two."
+        },
+        {
+          "key": "d",
+          "text": "Tests 1 and 2 together give 100% branch coverage",
+          "explanation": "True. Test 2 adds the false side of both conditions."
+        },
+        {
+          "key": "e",
+          "text": "Once tests reach 100% branch coverage here, the fee rules are proven to match the specification",
+          "explanation": "False. Coverage is not a good adequacy criterion."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Test 1 runs every statement but never takes the false side of either `if`, as in the lecture's `coverage(true)` example. Adding Test 2 covers both sides of both conditions. There are four possible paths (true/false for each `if`), and the two tests take only two of them, so path coverage is 50%. Coverage is not a good adequacy criterion and proves nothing about the spec.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A law firm builds an AI assistant over tens of thousands of contracts in PDF and Word formats. Contracts are amended often, and the stored data is used for both model training and live questions. Which storage considerations does the lecture list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Version control and tracking changes in documents over time",
+          "explanation": "True. Version control and tracking changes is listed."
+        },
+        {
+          "key": "b",
+          "text": "Keep only the latest version of each contract, since older versions are of no use to an AI service",
+          "explanation": "False. Version control and tracking changes over time is a key consideration."
+        },
+        {
+          "key": "c",
+          "text": "Efficient data retrieval for both model training and inference",
+          "explanation": "True. Efficient retrieval for training and inference is listed."
+        },
+        {
+          "key": "d",
+          "text": "Storage for large text corpora is a minor concern, because PDF and Word documents are always small",
+          "explanation": "False. Storage for large text corpora in various formats is a listed need."
+        },
+        {
+          "key": "e",
+          "text": "Store every file inside the database, since cost-effective storage is not a concern for AI services",
+          "explanation": "False. Cost-effective storage is a key consideration."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "The \"Storage Concerns for AI based Services\" slide lists storage for large corpora of text documents in various formats (PDF, Word, etc.) as a need. Its key considerations include scalability, cost-effective storage, data security and compliance, backup and disaster recovery, efficient data retrieval for model training and inference, and version control and tracking changes in documents over time.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    }
+  ]
+}

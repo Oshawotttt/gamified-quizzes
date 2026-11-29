@@ -1,0 +1,1646 @@
+{
+  "version": 1,
+  "title": "potato_monkey5",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "A step in a team's pipeline compiles the source code into executables and libraries, then assembles the components into a working software system. Which SDLC phase from the lecture does this describe?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Code",
+          "explanation": "Wrong. Code realizes the software according to the requirements."
+        },
+        {
+          "key": "b",
+          "text": "Test",
+          "explanation": "Wrong. Test discovers and debugs issues."
+        },
+        {
+          "key": "c",
+          "text": "Build",
+          "explanation": "Correct. Build compiles source code and assembles components into a working system."
+        },
+        {
+          "key": "d",
+          "text": "Release",
+          "explanation": "Wrong. Release decides how, when or which features reach users."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Build: \"compile source code into executables and libraries; assemble various components into a working software system\". Code realizes the software according to the requirements, Test discovers and debugs issues, and Release decides how, when or which features reach users.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Before DevOps, the development and operations teams worked in isolation. Which problems of that setup does the lecture list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Operations teams deployed so often that developers could not keep up with them",
+          "explanation": "False. Ops, not Dev, was the slow side and became the bottleneck."
+        },
+        {
+          "key": "b",
+          "text": "Testing and deployment were isolated activities, done after the code was built",
+          "explanation": "True. Testing and deployment were isolated activities after code-build."
+        },
+        {
+          "key": "c",
+          "text": "Manual code deployment led to human errors in production",
+          "explanation": "True. Manual deployment led to human errors in production."
+        },
+        {
+          "key": "d",
+          "text": "Developers could change production servers directly, so hand-offs were skipped",
+          "explanation": "False. The teams were walled off from each other, not sharing access."
+        },
+        {
+          "key": "e",
+          "text": "Dev and Ops teams could have separate timelines that were not well aligned",
+          "explanation": "True. Dev and Ops had separate, poorly aligned timelines."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The \"Dev vs. Ops\" slide lists isolated testing and deployment after code-build, human errors from manual deployment, and separate, poorly aligned timelines. Ops, not Dev, was the slow side (it became the bottleneck), and the two teams were walled off from each other.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the Scrum roles match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The product owner has a vision of what to build and is normally a lead user of the system",
+          "explanation": "True. The PO has the vision, e.g. a lead user."
+        },
+        {
+          "key": "b",
+          "text": "The Scrum Master is a project manager in the traditional sense, who tells developers what to do",
+          "explanation": "False. The Scrum Master is not a project manager and does not tell people what to do."
+        },
+        {
+          "key": "c",
+          "text": "The Scrum Master facilitates the process and is not the product owner",
+          "explanation": "True. The Scrum Master facilitates and is not the PO."
+        },
+        {
+          "key": "d",
+          "text": "The team only writes code; a separate Ops team runs the product after each sprint",
+          "explanation": "False. The team is dev and ops."
+        },
+        {
+          "key": "e",
+          "text": "The product owner sets the story points, since the PO knows the features best",
+          "explanation": "False. The customer or PO should not estimate story points."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "The PO has the vision, \"e.g., a lead user\". The Scrum Master facilitates, is \"not a project manager: do not tell people what to do. Not product owner.\" The team is \"dev and ops\", and the customer or product owner should not estimate story points.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what is the purpose of monitoring a running application?",
+      "options": [
+        {
+          "key": "a",
+          "text": "To respond to incidents early and to predict future incidents",
+          "explanation": "Correct. Monitoring is for responding to incidents early and predicting future ones."
+        },
+        {
+          "key": "b",
+          "text": "To decide how, when and which product features are released to users",
+          "explanation": "Wrong. This is the Release phase."
+        },
+        {
+          "key": "c",
+          "text": "To compile and assemble the components again before each deployment",
+          "explanation": "Wrong. This is the Build phase."
+        },
+        {
+          "key": "d",
+          "text": "To replace root cause analysis, since problems are seen as they happen",
+          "explanation": "Wrong. The lecture states the goal as early response and prediction, not replacing root cause analysis."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Monitoring: to respond to any incidents early and to predict future incidents\", by collecting and analysing data on availability, performance, security and other operations-related processes.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "In AI-DLC, each stage is a contract with three parts. One stage is described as \"user stories in, domain model out\". Which part of the contract is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Post-conditions: the checks that show whether the output is right",
+          "explanation": "Wrong. Post-conditions are \"how do we know it's right\", not the inputs and outputs."
+        },
+        {
+          "key": "b",
+          "text": "Halting conditions: the iteration and token limits that stop the loop",
+          "explanation": "Wrong. Halting conditions belong to the self-correcting loop, not the contract."
+        },
+        {
+          "key": "c",
+          "text": "Lessons learned: recurring human corrections that become new rules",
+          "explanation": "Wrong. Lessons learned is \"what did we learn\", not the inputs and outputs."
+        },
+        {
+          "key": "d",
+          "text": "What: the stage's declared inputs and outputs",
+          "explanation": "Correct. \"What\" declares the inputs and outputs."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The three parts are What (declared inputs and outputs, e.g. user stories in, domain model out), How do we know it's right (post-conditions, machine-checkable where possible) and What did we learn (recurring corrections become candidate rules). Halting conditions belong to the self-correcting loop, not the contract.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which descriptions match the lecture's \"XP: Main Practices\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Pair programming: the observer reviews each line of code as it is typed in",
+          "explanation": "True. The observer reviews each line as it is typed."
+        },
+        {
+          "key": "b",
+          "text": "Continuous integration: an automated build and test process for a team",
+          "explanation": "True. CI is an automated build and test process."
+        },
+        {
+          "key": "c",
+          "text": "Code review: the original authors study their own code once more before committing it",
+          "explanation": "False. Code review is study of the code by others, not the original authors."
+        },
+        {
+          "key": "d",
+          "text": "Refactoring: modifying existing code so that new functionality can be added quickly",
+          "explanation": "False. Refactoring improves structure without changing functionality."
+        },
+        {
+          "key": "e",
+          "text": "Refactoring: improving readability and reducing complexity",
+          "explanation": "True. Refactoring improves readability and reduces complexity."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "In pair programming the driver writes code and the observer reviews each line as it is typed, with role switching. Code review is the study of source code by others, \"not the original authors\". Refactoring improves design and structure \"without changing functionalities\".",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Software projects are hard to predict: requirements keep changing and complexity keeps growing. How does the lecture say decisions should be made?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Make all key decisions in the first sprint, then record them in a signed requirements document",
+          "explanation": "Wrong. Decisions should be spread across the project's duration, not made at the start."
+        },
+        {
+          "key": "b",
+          "text": "Spread decision making across the project's duration, getting information early and often",
+          "explanation": "Correct. Spread decisions over time and get information early and often."
+        },
+        {
+          "key": "c",
+          "text": "Defer every decision to the final sprint, when the team has the most information",
+          "explanation": "Wrong. Decisions should be spread across the project's duration, not deferred to the end."
+        },
+        {
+          "key": "d",
+          "text": "Let the product owner decide alone, so the team is not slowed down by meetings",
+          "explanation": "Wrong. Requirements are a communication problem between business and technical sides."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"We make decision based on available information now: spread decision making across the project's duration; aim to get info early and frequently as possible.\" Requirements are a communication problem between the business side and the technical team.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about product backlog items match the lecture's \"Product Backlog: Examples\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A feature item does not need to describe all of its details",
+          "explanation": "True. Features need not describe all details."
+        },
+        {
+          "key": "b",
+          "text": "All items must be written at the same level of detail, so that they can be compared",
+          "explanation": "False. High-priority items tend to be more detailed than others."
+        },
+        {
+          "key": "c",
+          "text": "High-priority items tend to be more detailed, with links to a separate description",
+          "explanation": "True. High-priority items tend to be more detailed."
+        },
+        {
+          "key": "d",
+          "text": "Items are fixed once the first sprint starts, so that the velocity stays stable",
+          "explanation": "False. The backlog is continuously refined."
+        },
+        {
+          "key": "e",
+          "text": "Continuous refinement includes splitting large stories and re-estimating existing ones",
+          "explanation": "True. Refinement includes splitting and re-estimating stories."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "Features need not describe all details; high-priority items tend to be more detailed. The backlog \"is continuously refined\": details are added, large stories are split, new stories are estimated and existing stories are re-estimated.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "To gather the details of their stories, a team holds a meeting where developers, users, the product owner and other parties write stories together. Which technique from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A story writing workshop",
+          "explanation": "Correct. A story writing workshop brings all parties together to write stories."
+        },
+        {
+          "key": "b",
+          "text": "A user interview",
+          "explanation": "Wrong. A user interview is with users, using open-ended questions."
+        },
+        {
+          "key": "c",
+          "text": "A sprint retrospective",
+          "explanation": "Wrong. A retrospective is not a story-gathering technique."
+        },
+        {
+          "key": "d",
+          "text": "Observation of users at work",
+          "explanation": "Wrong. Observation watches users; it is not a writing meeting."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The lecture lists user interviews (the default, with open-ended questions), questionnaires, observation and story writing workshops: \"a meeting for developers, users, the product owner and other parties to write stories\".",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A story has the acceptance criterion \"Can log in through Facebook\". In AI-DLC, what does this criterion evolve into?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A story-point estimate that the AI uses to size the bolt",
+          "explanation": "Wrong. Acceptance criteria evolve into post-conditions, not estimates."
+        },
+        {
+          "key": "b",
+          "text": "A clarifying question that the AI must ask again before every later stage",
+          "explanation": "Wrong. Acceptance criteria evolve into post-conditions, not repeated questions."
+        },
+        {
+          "key": "c",
+          "text": "A post-condition: an automated check that the AI's output must pass",
+          "explanation": "Correct. Acceptance criteria evolve into automated post-conditions."
+        },
+        {
+          "key": "d",
+          "text": "A requirement the PO checks by hand, since a login can never be machine-checked",
+          "explanation": "Wrong. This login criterion becomes an automated check; only what cannot be machine-checked stays with the PO."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"Acceptance criteria evolve into post-conditions: 'Can log in through Facebook' → an automated check the AI's output must pass.\" Sound post-conditions let the AI self-correct, so writing them is requirements work. Only what cannot be machine-checked stays with the product owner.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "During release planning, the product owner rates a feature as important, but users could manage with a short-term workaround if it is missing. Which MoSCoW category fits this feature?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Must have",
+          "explanation": "Wrong. Must have is fundamental to the system."
+        },
+        {
+          "key": "b",
+          "text": "Should have",
+          "explanation": "Correct. Should have is important but can have short-term workarounds."
+        },
+        {
+          "key": "c",
+          "text": "Could have",
+          "explanation": "Wrong. Could have is left out if there is not enough time."
+        },
+        {
+          "key": "d",
+          "text": "Won't have this time",
+          "explanation": "Wrong. Won't have this time can be included later."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "MoSCoW: Must have is fundamental to the system; Should have is \"important, but can have short-term workarounds\"; Could have is left out if there is not enough time; Won't have this time can be included later.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's \"Epic to Tasks\" summary uses the epic \"User authentication\". Which of these items are tasks of the story \"User login\", rather than stories of the epic?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Evaluate and choose password hashing algorithms",
+          "explanation": "True. Choosing hashing algorithms is a task of \"user login\"."
+        },
+        {
+          "key": "b",
+          "text": "Forgot password",
+          "explanation": "False. Forgot password is a story of the epic."
+        },
+        {
+          "key": "c",
+          "text": "Set up the domain name and HTTPS",
+          "explanation": "True. Setting up the domain name and HTTPS is a task of \"user login\"."
+        },
+        {
+          "key": "d",
+          "text": "Implement the login API endpoint",
+          "explanation": "True. Implementing the login API is a task of \"user login\"."
+        },
+        {
+          "key": "e",
+          "text": "Link the API to the login interface",
+          "explanation": "True. Linking the API to the interface is a task of \"user login\"."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "The selected stories are user login, forgot password and social media support for login. The tasks for \"user login\" are: implement the login front-end, evaluate and choose password hashing algorithms, set up the domain name and HTTPS, implement the login API endpoint, and link the API to the login interface. A task can be a Dev or an Ops task.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which does the lecture give as the rationale for holding a daily standup?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Re-estimating the remaining stories of the release in story points",
+          "explanation": "False. The standup is not for estimation."
+        },
+        {
+          "key": "b",
+          "text": "Identifying impediments to development for removal",
+          "explanation": "True. Identifying impediments for removal is a rationale."
+        },
+        {
+          "key": "c",
+          "text": "Reviewing each other's code line by line before it is merged",
+          "explanation": "False. The standup is not for code review."
+        },
+        {
+          "key": "d",
+          "text": "Letting the Scrum Master assign the day's tasks to each developer",
+          "explanation": "False. The Scrum Master does not assign tasks."
+        },
+        {
+          "key": "e",
+          "text": "Promoting quick decision-making",
+          "explanation": "True. Promoting quick decision-making is a rationale."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "The rationale: improve communications, identify impediments to development for removal, promote quick decision-making, and improve the team's level of knowledge. The standup is a short sharing of progress, not a place for estimation, code review or task assignment by the Scrum Master.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lecture's example with two developers, each developer works on their own branch. Which reason does the lecture give for this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Git can only merge changes that were made on two separate, named branches of the project",
+          "explanation": "Wrong. The reason is to experiment without pushing unfinished work on others."
+        },
+        {
+          "key": "b",
+          "text": "Branches stop the shared log from recording who changed what and when",
+          "explanation": "Wrong. The log is still needed."
+        },
+        {
+          "key": "c",
+          "text": "Each branch keeps a full separate copy of the repository, so backups happen automatically",
+          "explanation": "Wrong. A branch is just a pointer to a commit."
+        },
+        {
+          "key": "d",
+          "text": "A branch is a parallel universe to experiment in; others don't want unfinished work",
+          "explanation": "Correct. A branch is a parallel universe to experiment in."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"A dev works on his own branch: parallel code universe: to experiment with new features; others do not want to pull in the changes if not done yet.\" The log (who, when, what) is still needed, and a branch is just a pointer to a commit, not a copy of the repository.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "You are on `master` and run `git merge promo`. Git stops with a conflict, and `pricing.html` now contains:\n\n```\n<<<<<<< HEAD:pricing.html\n<p>Students get 10% off</p>\n=======\n<p>Students get 15% off this month</p>\n>>>>>>> promo:pricing.html\n```\n\nWhich statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The 15% line is the version on master; the 10% line comes from promo",
+          "explanation": "Wrong. This is reversed; HEAD is master."
+        },
+        {
+          "key": "b",
+          "text": "Git has already kept the 15% line, since the branch that is merged in always wins",
+          "explanation": "Wrong. Git pauses the merge; nothing wins automatically."
+        },
+        {
+          "key": "c",
+          "text": "The 10% line is master's version (HEAD); the 15% line comes from promo",
+          "explanation": "Correct. The HEAD part is the current branch; the rest comes from promo."
+        },
+        {
+          "key": "d",
+          "text": "Both lines stay in the page once you run `git commit`, so no edit is needed",
+          "explanation": "Wrong. You must edit the file and remove the markers."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Git adds conflict-resolution markers: the part after `<<<<<<< HEAD` is the current branch (master), and the part after `=======` up to `>>>>>>> promo` is the branch being merged in. Git pauses the merge; you edit the file by hand, run `git add` on it, then `git commit` to finish.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about pushing to a remote repository match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`git push origin master` needs write access to the remote",
+          "explanation": "True. Pushing needs write access."
+        },
+        {
+          "key": "b",
+          "text": "Every local branch is pushed automatically each time you commit",
+          "explanation": "False. Pushing is manual."
+        },
+        {
+          "key": "c",
+          "text": "The push works only if no one has pushed to the same branch in the meantime",
+          "explanation": "True. Nobody may have pushed to the same branch in the meantime."
+        },
+        {
+          "key": "d",
+          "text": "Work you don't want to share can stay on private branches",
+          "explanation": "True. Private branches keep work unshared."
+        },
+        {
+          "key": "e",
+          "text": "The normal order is to push first, then pull your teammates' changes afterwards",
+          "explanation": "False. Normally you pull first, then push."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Pushing is manual: \"You need to have write access to the remote, and no one has pushed to the same branch in the meantime.\" Use private branches for work you don't want to share, and push up only the branches you want to collaborate on. Normally you pull first, then push.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "Two versions of `Drone` are shown below.\n\n```java\n// Version 1\npublic class Drone {\n    private FlightController controller;\n    public Drone() {\n        this.controller = new FlightController();\n    }\n}\n\n// Version 2\npublic class Drone {\n    private FlightController controller;\n    public Drone(FlightController injected) {\n        this.controller = injected;\n    }\n}\n```\n\nThe `FlightController` constructor changes to `public FlightController(GpsModule gps)`. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Both versions must be edited, since each one refers to the FlightController type",
+          "explanation": "Wrong. Version 2 only receives a working controller."
+        },
+        {
+          "key": "b",
+          "text": "Neither version changes, since Java passes a default value for the new argument",
+          "explanation": "Wrong. Version 1 must pass the new argument itself."
+        },
+        {
+          "key": "c",
+          "text": "Version 1 must change, since it builds its dependency; version 2 just receives a working one",
+          "explanation": "Correct. Version 1 builds its own dependency, so it breaks; version 2 just receives it."
+        },
+        {
+          "key": "d",
+          "text": "Version 2 must change, since constructor injection repeats all of the dependency's own arguments",
+          "explanation": "Wrong. Version 2 does not care where the controller comes from."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "This mirrors the lecture's Car/Driver example: when Driver \"now needs a License\", the class that creates `new Driver()` breaks and \"we need to change the code in many places\" (tightly coupled code). With injection, Car \"does not care where Driver is from, as long as it gets a working one\"; the DI container builds it.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A Spring app uses no XML configuration. Its classes are annotated with `@Component`, `@Controller` and `@Repository`. According to the lecture, how are these classes turned into beans?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The developer registers each bean by hand in the main method before the app starts",
+          "explanation": "Wrong. Component scanning finds the beans automatically."
+        },
+        {
+          "key": "b",
+          "text": "Component scanning discovers them on the classpath and creates beans in the app context",
+          "explanation": "Correct. Spring discovers components on the classpath and creates beans."
+        },
+        {
+          "key": "c",
+          "text": "Spring Boot downloads each class from Maven Central when it is first injected",
+          "explanation": "Wrong. Beans come from the app's own classpath."
+        },
+        {
+          "key": "d",
+          "text": "The Java compiler creates the beans at compile time, since it is the tool that processes annotations",
+          "explanation": "Wrong. Spring creates beans in the application context at runtime."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "DI configuration can use XML files or Java annotations. \"Automatic configuration via auto-wiring and component scanning: Spring automatically discover components from the app's classpath, and create them as beans in the application context.\" Auto-config is usually used.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which drawbacks does the lecture list for setter-based dependency injection?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Dependencies cannot be optional, so each one must be provided when the object is created",
+          "explanation": "False. Setter injection allows optional dependencies."
+        },
+        {
+          "key": "b",
+          "text": "The object can only be created inside the DI container, never with `new`",
+          "explanation": "False. Being unusable without the container is a field injection drawback."
+        },
+        {
+          "key": "c",
+          "text": "Verbose code, with too many setter methods",
+          "explanation": "True. Setter injection gives verbose code with many setters."
+        },
+        {
+          "key": "d",
+          "text": "Two beans that need each other cause a cycle that the container cannot resolve",
+          "explanation": "False. The cycle comes from constructor injection; setter injection is the fix."
+        },
+        {
+          "key": "e",
+          "text": "No immutability: dependencies can be changed at any time after creation",
+          "explanation": "True. Setter injection gives no immutability."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "Setter injection allows optional dependencies (the class should work without them), but has no immutability and gives verbose code with too many setters. Being unusable without the container is a drawback of field injection, and the unresolvable cycle comes from constructor injection; setter injection is the lecture's fix for it.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team rewrites the internals of its Inventory microservice, including how it stores data in its own database. Other services call Inventory only through its API. According to the lecture, when can the team deploy the new version without changing the other services?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Only when the whole system is redeployed together, as with a monolith",
+          "explanation": "Wrong. Microservices can be deployed independently."
+        },
+        {
+          "key": "b",
+          "text": "Only when the other services move to the same programming language",
+          "explanation": "Wrong. Services use a language-independent interface."
+        },
+        {
+          "key": "c",
+          "text": "Only after the other services' databases have been migrated as well",
+          "explanation": "Wrong. Each service can own its database."
+        },
+        {
+          "key": "d",
+          "text": "As long as its interface remains the same",
+          "explanation": "Correct. A service can change independently if its interface stays the same."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Microservices are loosely coupled: \"each service can be implemented, changed, deployed, scaled independently\", \"if its interface remains the same\". Each service can own its database, and services are invoked through a standard interface that is independent of languages and platforms.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about REST matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An architectural style for HTTP-based apps, proposed by R. Fielding in 2000",
+          "explanation": "Correct. REST is an architectural style for HTTP-based apps, from Fielding in 2000."
+        },
+        {
+          "key": "b",
+          "text": "A network protocol that replaces HTTP with a faster binary format for calling web services",
+          "explanation": "Wrong. REST is an architectural style, not a protocol."
+        },
+        {
+          "key": "c",
+          "text": "A Spring library that converts Java objects into JSON automatically inside each controller",
+          "explanation": "Wrong. JSON conversion is done by a library, not by REST."
+        },
+        {
+          "key": "d",
+          "text": "A W3C standard that requires every message to be an XML document with a fixed schema",
+          "explanation": "Wrong. REST is an architectural style using web standards, not an XML-only standard."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "REST (Representational State Transfer) was \"proposed by R. Fielding in 2000\": \"a definition of an architectural style that includes a set of principles, properties, and constraints for HTTP-based applications\", using web standards such as HTTP, URL, JSON and HTML. JSON conversion is done by a library that Spring Boot pulls in, not by REST itself.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lecture's `BookController`, the method `addBook` is annotated with `@ResponseStatus(HttpStatus.CREATED)` and `@PostMapping(\"/books\")`. A client posts a valid book. What does `@ResponseStatus(HttpStatus.CREATED)` do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It makes Spring reject the request unless a book with that title already exists",
+          "explanation": "Wrong. The annotation sets the status; it does not reject requests."
+        },
+        {
+          "key": "b",
+          "text": "It makes Spring answer 200 OK with an empty body, since the book is saved in the background",
+          "explanation": "Wrong. POST that creates a resource returns 201, not 200."
+        },
+        {
+          "key": "c",
+          "text": "It marks the method as the handler for 404 errors thrown by all of the controllers",
+          "explanation": "Wrong. The annotation is not an error handler."
+        },
+        {
+          "key": "d",
+          "text": "It sets the response status to 201, the code for a created resource",
+          "explanation": "Correct. It sets the response status to 201 Created."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The lecture's HTTP table pairs POST (create resource) with 201 (Resource created), and the sample response is `HTTP/1.1 201 Created`. `@ResponseStatus(HttpStatus.CREATED)` on the POST handler makes a successful call return that status.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what does loop engineering automate that harness engineering leaves behind?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The choice of words in each prompt that is sent to the model",
+          "explanation": "Wrong. The words are the prompt layer."
+        },
+        {
+          "key": "b",
+          "text": "The \"waiting for you\": someone still has to start each run",
+          "explanation": "Correct. The loop automates the \"waiting for you\" that the harness leaves."
+        },
+        {
+          "key": "c",
+          "text": "The selection of what goes into the context window right now",
+          "explanation": "Wrong. What goes into the window is the context layer."
+        },
+        {
+          "key": "d",
+          "text": "The tools and actions of a single run, and what counts as \"done\"",
+          "explanation": "Wrong. Arming a single run is the harness layer."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"Loop engineering automates the 'waiting for you' that the harness leaves behind\": the loop makes it run itself, over and over. The lower layers are prompt (the words), context (what goes into the window) and harness (arming a single run: tools, actions, what counts as \"done\").",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Of the five moves in one turn of a loop, which one does the lecture say sets the ceiling?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Discovery",
+          "explanation": "Correct. Discovery sets the ceiling."
+        },
+        {
+          "key": "b",
+          "text": "Verification",
+          "explanation": "Wrong. Verification is the move that can say \"no\"."
+        },
+        {
+          "key": "c",
+          "text": "Persistence",
+          "explanation": "Wrong. Persistence keeps state; it does not set the ceiling."
+        },
+        {
+          "key": "d",
+          "text": "Handoff",
+          "explanation": "Wrong. Handoff gives work to isolated agents; it does not set the ceiling."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Discovery sets the ceiling; verification is the move that can say 'no'.\" Discovery finds work worth doing (don't just hand the loop a list), so the loop can never do better than the work it finds.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture describes one engineer's morning: Addy Osmani's triage loop. Which steps are part of it?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Anything uncertain is merged anyway, so that the inbox stays empty",
+          "explanation": "False. Anything uncertain waits in an inbox for the human."
+        },
+        {
+          "key": "b",
+          "text": "A skill reads failing CI, open issues and recent commits",
+          "explanation": "True. A skill reads failing CI, issues and commits."
+        },
+        {
+          "key": "c",
+          "text": "The engineer prompts the agent line by line for each open issue",
+          "explanation": "False. Prompting line by line is what loop engineering stops doing."
+        },
+        {
+          "key": "d",
+          "text": "Fixes are drafted in isolated worktrees",
+          "explanation": "True. Fixes are drafted in isolated worktrees."
+        },
+        {
+          "key": "e",
+          "text": "A reviewer agent checks the work; PRs open automatically",
+          "explanation": "True. A reviewer agent checks the work and PRs open automatically."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "In Osmani's triage loop, a skill reads failing CI, open issues and recent commits, then drafts fixes in isolated worktrees. A reviewer agent checks the work, PRs open automatically, and \"anything uncertain waits in an inbox\" for the human. Prompting line by line is exactly what loop engineering stops doing.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture calls a loop \"a faithful multiplier\". What does it mean?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A loop multiplies the number of agents, so adding agents always improves the result",
+          "explanation": "Wrong. The multiplier is about what you bring, not the number of agents."
+        },
+        {
+          "key": "b",
+          "text": "A loop doubles its token use each round, so its budget has to be capped by hand",
+          "explanation": "Wrong. The multiplier is about understanding or laziness, not tokens."
+        },
+        {
+          "key": "c",
+          "text": "A loop copies the generator's output exactly, so a separate evaluator is not needed",
+          "explanation": "Wrong. A separate evaluator is still needed."
+        },
+        {
+          "key": "d",
+          "text": "It amplifies what you bring: understanding or laziness",
+          "explanation": "Correct. A loop amplifies understanding or laziness."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"A loop is a faithful multiplier: bring understanding, it amplifies understanding; bring laziness, it amplifies laziness.\" The same loop built by two people can give opposite outcomes, separated by one or two checkpoints. Since generation becomes nearly free, judgment becomes the scarce resource.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "What does the plain JDBC code below do?\n\n```java\nString myDriver = \"com.mysql.jdbc.Driver\";\nString myUrl = \"jdbc:mysql://localhost/test\";\nClass.forName(myDriver);\nConnection conn = DriverManager.getConnection(myUrl, \"root\", \"\");\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "It creates a new MySQL database named `test`, with an administrator account `root`",
+          "explanation": "Wrong. The code connects to an existing database; it does not create one."
+        },
+        {
+          "key": "b",
+          "text": "It loads the MySQL driver and connects to the `test` database on localhost as `root`",
+          "explanation": "Correct. It loads the driver and connects to `test` on localhost as `root`."
+        },
+        {
+          "key": "c",
+          "text": "It maps a Java class named `Driver` to a database table by using JPA annotations",
+          "explanation": "Wrong. This is plain JDBC, not JPA."
+        },
+        {
+          "key": "d",
+          "text": "It runs a SQL query that selects every user whose name is `root` from the `test` table",
+          "explanation": "Wrong. No SQL command is issued yet."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "These lines come from the lecture's JDBC steps: get the JDBC driver on the classpath (here MySQL's), then connect to the database with JDBC. Only after that are SQL commands issued (with a PreparedStatement) and the connection closed. JDBC needs code to handle connections, result sets and exceptions.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture says trust is the underlying principle of security and suggests questions to ask ourselves. Which are among them?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Can we trust the integrity of incoming requests?",
+          "explanation": "True. Trusting incoming requests is one of the questions."
+        },
+        {
+          "key": "b",
+          "text": "Can we trust the network between our app and the users to be tamperproof?",
+          "explanation": "True. Trusting the network to be tamperproof is one of the questions."
+        },
+        {
+          "key": "c",
+          "text": "Can we trust that attackers won't find our app as long as its URL is kept secret?",
+          "explanation": "False. Hiding a URL is obscurity."
+        },
+        {
+          "key": "d",
+          "text": "Can we trust other apps to make our data clean and safe?",
+          "explanation": "True. Trusting other apps with our data is one of the questions."
+        },
+        {
+          "key": "e",
+          "text": "Can we trust the cloud provider to write the input validation for our endpoints?",
+          "explanation": "False. Input validation is our own job."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "The \"Security and Trust\" slide asks: trust the integrity of incoming requests? trust other apps to make our data clean and safe? trust the network between our app and the users to be tamperproof? Hiding a URL is obscurity, and input validation is our own job (\"do not trust data from users\").",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "In 2011, LulzSec broke into SonyPictures.com and accessed the details of a million users. According to the lecture's news excerpt, how did they get in?",
+      "options": [
+        {
+          "key": "a",
+          "text": "By guessing a product manager's four-digit WordPress password",
+          "explanation": "Wrong. The four-digit password belongs to a different example."
+        },
+        {
+          "key": "b",
+          "text": "By stealing a JWT signing key that had been committed to GitHub",
+          "explanation": "Wrong. The site was owned by SQL injection, not a stolen key."
+        },
+        {
+          "key": "c",
+          "text": "Through a very simple SQL injection",
+          "explanation": "Correct. The site was owned by a very simple SQL injection."
+        },
+        {
+          "key": "d",
+          "text": "Through a denial-of-service attack that took down the login page",
+          "explanation": "Wrong. The site was owned by SQL injection, not a DoS attack."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "LulzSec said the site \"was owned by a very simple SQL injection, one of the most primitive and common vulnerabilities\": \"From a single injection, we accessed EVERYTHING.\" The four-digit WordPress password belongs to a different example, where accounts were actually compromised through implementation flaws.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture's password management slide says you have two choices about users' passwords. What are they?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Store them safely, or do not store them at all",
+          "explanation": "Correct. Store passwords safely, or not at all."
+        },
+        {
+          "key": "b",
+          "text": "Store them as plain text, or store them Base64-encoded",
+          "explanation": "Wrong. Base64 is encoding, not protection."
+        },
+        {
+          "key": "c",
+          "text": "Encrypt them with AES, or encrypt them with RSA public keys",
+          "explanation": "Wrong. Encryption is two-way, so it is not used for stored passwords."
+        },
+        {
+          "key": "d",
+          "text": "Keep them in the user's browser, or in the JWT payload",
+          "explanation": "Wrong. The choices are to store them safely or not at all."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Your choices: store passwords safely, or do not store them at all.\" Storing safely means storing a salted hash and comparing hashes at login. Base64 is encoding, not protection, and encryption is two-way, so it is not used for stored passwords.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lab, the `/auth/login` endpoint checks a username and password and returns a JWT. In OAuth2 terms, what can it be considered a simplified version of?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A resource server, which validates the token's scope before serving protected APIs",
+          "explanation": "Wrong. A resource server serves protected APIs; it does not log users in."
+        },
+        {
+          "key": "b",
+          "text": "A refresh token, which obtains new access tokens without any user interaction",
+          "explanation": "Wrong. A refresh token is a token, not an endpoint."
+        },
+        {
+          "key": "c",
+          "text": "An authorization server",
+          "explanation": "Correct. An authorization server authenticates the user and issues tokens."
+        },
+        {
+          "key": "d",
+          "text": "A CORS configuration, which lets a browser front end call the API from another origin",
+          "explanation": "Wrong. CORS is about cross-origin calls, not issuing tokens."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "An authorization server authenticates the user (e.g. with username and password), generates tokens and defines permissions (scope); \"the login endpoint in the lab /auth/login can be considered a simplified version of such server\". OAuth2 itself is an authorization framework that lets apps obtain limited access to user accounts.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture lists real software failures to show why testing matters. Which one is its 2024 example?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A 14-hour outage of Facebook, Instagram and WhatsApp caused by a News Feed issue",
+          "explanation": "Wrong. The Facebook outage was in 2019."
+        },
+        {
+          "key": "b",
+          "text": "606 recorded software failures in one year, affecting 3.7 billion people",
+          "explanation": "Wrong. The 606 failures were in 2017."
+        },
+        {
+          "key": "c",
+          "text": "A SQL injection that exposed the details of a million SonyPictures.com users",
+          "explanation": "Wrong. The Sony SQL injection (2011) is from the security lecture."
+        },
+        {
+          "key": "d",
+          "text": "A faulty CrowdStrike update that crashed about 8.5 million Windows devices",
+          "explanation": "Correct. The 2024 CrowdStrike update crashed about 8.5 million Windows devices."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "2024: the CrowdStrike update crashed about 8.5 million Windows devices and cost Fortune 500 companies an estimated $5.4 billion. The 14-hour Facebook outage was in 2019 and the 606 failures in 2017. The Sony SQL injection (2011) is from the security lecture.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements match the lecture's \"Challenges in Software Testing\" slide?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Software usually gives warning signs before it fails, so testers can wait for them",
+          "explanation": "False. Software gives no prior evidence that it is going to fail."
+        },
+        {
+          "key": "b",
+          "text": "Exhaustive testing is impractical, since there are too many possible test cases",
+          "explanation": "True. Exhaustive testing is impractical."
+        },
+        {
+          "key": "c",
+          "text": "Software can work fine for a wide range of inputs, then fail at a boundary point",
+          "explanation": "True. Software can fail at a boundary point."
+        },
+        {
+          "key": "d",
+          "text": "\"Haphazard\" testing, just trying to see if it works, is less likely to find bugs",
+          "explanation": "True. Haphazard testing is less likely to find bugs."
+        },
+        {
+          "key": "e",
+          "text": "Testers should take the same attitude as coders and try to make the code work",
+          "explanation": "False. The testing attitude is the opposite: try to make it fail."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Exhaustive testing is impractical; software behaviour is unpredictable, with no prior evidence that it is going to fail; haphazard testing is less likely to find bugs, so test cases must be chosen carefully and systematically. The testing attitude is the opposite of coding: try to make it fail (\"be brutal!\").",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "In the lecture's TDD steps for a new Java method, a specification is written first, before the tests and the code. What does the lecture say the specification includes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The code coverage that the tests must reach before release",
+          "explanation": "False. Coverage is not part of the spec."
+        },
+        {
+          "key": "b",
+          "text": "The method signature, e.g. its input and output",
+          "explanation": "True. The spec includes the method signature."
+        },
+        {
+          "key": "c",
+          "text": "The code of the method itself, written out in pseudocode",
+          "explanation": "False. The code comes last."
+        },
+        {
+          "key": "d",
+          "text": "Constraints and a description of the method",
+          "explanation": "True. The spec includes constraints and a description."
+        },
+        {
+          "key": "e",
+          "text": "The names of the developers who will implement the method",
+          "explanation": "False. Developer names are not part of the spec."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "TDD steps: 1) write a specification for the method, 2) write tests that exercise the spec, 3) write the code until it passes all tests. The \"specification includes method signature, e.g., input, output, constraints and description\". The code comes last, and coverage is not part of the spec.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "When finding the partitions for input space partitioning, which sources does the lecture list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Lines of code that no test has executed yet",
+          "explanation": "False. Unexecuted lines are code coverage, a whitebox idea."
+        },
+        {
+          "key": "b",
+          "text": "Error messages",
+          "explanation": "True. Error messages are a source of partitions."
+        },
+        {
+          "key": "c",
+          "text": "Ranges of numbers",
+          "explanation": "True. Ranges of numbers are a source of partitions."
+        },
+        {
+          "key": "d",
+          "text": "Cases in the specification",
+          "explanation": "True. Cases in the spec are a source of partitions."
+        },
+        {
+          "key": "e",
+          "text": "The set of invalid inputs",
+          "explanation": "True. Invalid inputs are a source of partitions."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "\"Finding partitions: cases in the specification, set of invalid inputs, range of numbers, error messages.\" Partitioning is a blackbox technique based on the input domain. Looking for unexecuted lines is code coverage, a whitebox idea.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A unit test class is annotated with `@ExtendWith(MockitoExtension.class)`. What does this annotation do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It creates a mock for every field of the test class, including the class under test",
+          "explanation": "Wrong. `@Mock` creates the mocks; the class under test is not mocked."
+        },
+        {
+          "key": "b",
+          "text": "It loads the JUnit extension that enables Mockito in the test class",
+          "explanation": "Correct. It loads the JUnit extension that enables Mockito."
+        },
+        {
+          "key": "c",
+          "text": "It starts the full Spring application context, with a real server on a random port",
+          "explanation": "Wrong. Starting the app context is `@SpringBootTest`."
+        },
+        {
+          "key": "d",
+          "text": "It checks at the end of each test that every stubbed method was really called",
+          "explanation": "Wrong. Checking calls is `verify(...)`."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"@ExtendWith(MockitoExtension.class): load JUnit extension to enable Mockito in the test class.\" `@Mock` then creates the mocks and `@InjectMocks` creates the class under test with them injected. Starting the app context is `@SpringBootTest`, and checking calls is `verify(...)`.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the test below, what does the first stub do?\n\n```java\n@Test\nvoid register_ShouldSaveMember_WhenEmailIsNew() {\n    Member member = new Member(\"kim@example.com\");\n    when(members.findByEmail(any(String.class)))\n        .thenReturn(Optional.empty());\n    when(members.save(any(Member.class))).thenReturn(member);\n    Member saved = memberService.register(member);\n    assertNotNull(saved);\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "It makes the test fail unless `findByEmail` is called with an empty string",
+          "explanation": "Wrong. `any(String.class)` matches any email."
+        },
+        {
+          "key": "b",
+          "text": "It deletes all rows from the real member table, so that no email is found",
+          "explanation": "Wrong. A mock never touches the real table."
+        },
+        {
+          "key": "c",
+          "text": "It checks that `findByEmail` was called exactly once during the test",
+          "explanation": "Wrong. Checking calls is verifying, done with `verify(...)`."
+        },
+        {
+          "key": "d",
+          "text": "For any email, the mock returns an empty Optional: no member is found",
+          "explanation": "Correct. The stub makes the mock return an empty Optional for any email."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Stubbing defines what the mock does when a method is called: \"When this method is called, then do something\". The lecture's BookService test uses the same pattern, `when(books.findByTitle(any(String.class))).thenReturn(Collections.emptyList())`. Checking calls is verifying, done with `verify(...)`.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about regression testing match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "One of its goals is to check that fixed bugs stay fixed",
+          "explanation": "True. Regression testing checks that fixed bugs stay fixed."
+        },
+        {
+          "key": "b",
+          "text": "It is run by customers to check that the system complies with the requirements",
+          "explanation": "False. Customer compliance checking is acceptance testing."
+        },
+        {
+          "key": "c",
+          "text": "It replaces unit tests, since it runs the whole program at once",
+          "explanation": "False. It reruns unit and integration tests; it does not replace them."
+        },
+        {
+          "key": "d",
+          "text": "It is only needed before the first release, since later changes are small",
+          "explanation": "False. It runs every time the application changes."
+        },
+        {
+          "key": "e",
+          "text": "It is needed because new bug fixes often introduce new bugs",
+          "explanation": "True. New bug fixes often introduce new issues."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "Regression testing reruns previously passed tests (unit, integration) every time the application changes: \"If it could possibly break, test it!\" Its goals: fixed bugs stay fixed, since new bug fixes often introduce new issues. Customers checking compliance with requirements is acceptance testing.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An AI feature reads a change notice and recommends an action. For the notice \"Library closes early on 24 Dec (Notice 7/2026)\", three runs give:\n\n- Run 1: `{\"action\": \"NOTIFY\", \"group\": \"evening borrowers\", \"source\": \"Notice 7/2026\"}`\n- Run 2: `{\"action\": \"NOTIFY\", \"group\": \"borrowers with evening loans\", \"source\": \"Notice 7/2026\"}`\n- Run 3: `{\"action\": \"NOTIFY\", \"group\": \"all staff\", \"source\": \"Notice 7/2026\"}`\n\nRuns 1 and 2 are acceptable; run 3 names the wrong group. `r` is the parsed output and `raw` the raw text. Which assertions pass runs 1 and 2 but fail run 3?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`assertEquals(Action.NOTIFY, r.action());`",
+          "explanation": "False. This passes all three runs, so it misses the wrong group."
+        },
+        {
+          "key": "b",
+          "text": "`assertTrue(r.group().contains(\"evening\"));`",
+          "explanation": "True. This checks the fact that matters: the group is about evening."
+        },
+        {
+          "key": "c",
+          "text": "`assertEquals(\"evening borrowers\", r.group());`",
+          "explanation": "False. This compares exact wording, so it fails run 2 for the wrong reason."
+        },
+        {
+          "key": "d",
+          "text": "`assertTrue(docs.exists(r.source()));`",
+          "explanation": "False. This passes all three runs, so it misses the wrong group."
+        },
+        {
+          "key": "e",
+          "text": "`assertEquals(run1Raw, raw);`",
+          "explanation": "False. This compares exact text, so it fails run 2 for the wrong reason."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Assert properties of the output, not its text. Checks on the action or the source pass all three runs; exact-wording checks fail run 2 \"for the wrong reason (same facts, other words)\".",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "To evaluate an AI feature, two teaching assistants score each output from 1 to 5 for correctness, relevance and quality, against written criteria. Which technique from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A human rubric",
+          "explanation": "Correct. A human rubric scores against written criteria."
+        },
+        {
+          "key": "b",
+          "text": "A reference set",
+          "explanation": "Wrong. A reference set holds inputs with expected facts."
+        },
+        {
+          "key": "c",
+          "text": "A metamorphic test",
+          "explanation": "Wrong. A metamorphic test rephrases the input and expects the same facts."
+        },
+        {
+          "key": "d",
+          "text": "LLM-as-judge",
+          "explanation": "Wrong. LLM-as-judge has a second model apply the rubric."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"Human rubric: score correctness, relevance and quality against written criteria.\" A reference set holds 20 to 50 inputs with expected facts (not wording); a metamorphic test rephrases the input and expects the same facts; LLM-as-judge has a second model apply the rubric. A rubric that two people apply differently makes the evaluation itself flaky.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A test of `TicketCounter` sometimes fails on the same code. The team finds the cause: two threads in the product code update the counter at the same time (a race condition). What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Mark the test as ignored, since a flaky test gives no useful signal",
+          "explanation": "Wrong. Fix the cause; a race in the product is a bug."
+        },
+        {
+          "key": "b",
+          "text": "Isolate the test's setup with @BeforeEach, since shared test state is the cause",
+          "explanation": "Wrong. @BeforeEach helps when shared test state is at fault, not a product race."
+        },
+        {
+          "key": "c",
+          "text": "Mock the counter, so that the test no longer depends on the threads",
+          "explanation": "Wrong. Mocking the class under test would hide the bug."
+        },
+        {
+          "key": "d",
+          "text": "A race in the product is a bug, so the product code must be fixed",
+          "explanation": "Correct. A race in the product is a bug."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Traditional flakiness can come from the test, the environment or the system under test, including \"a race in the code itself\". Fix the cause: isolate with @BeforeEach or mock the dependency when the test or environment is at fault, but \"a race in the product is a bug\". Mocking the class under test would hide it.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer writes noticeably cleaner code as soon as she knows a teammate will review it. Under which reason for code review does the lecture place this effect?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Good learning opportunities for the reviewer",
+          "explanation": "Wrong. The effect is on the author, not the reviewer."
+        },
+        {
+          "key": "b",
+          "text": "Forcing documentation and code improvements",
+          "explanation": "Correct. The prospect of review raises quality immediately."
+        },
+        {
+          "key": "c",
+          "text": "Accountability moving from the author to the reviewers",
+          "explanation": "Wrong. Both author and reviewers are accountable."
+        },
+        {
+          "key": "d",
+          "text": "Catching design flaws before the code reaches testing",
+          "explanation": "Wrong. The effect is on the author's code quality, under forcing improvements."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Under \"Force documentation and code improvements\", the lecture says: \"Prospect of someone reviewing your code raises quality immediately!\" Accountability does not move: both the author and the reviewers are accountable.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture defines technical debt as the accumulation of deficiencies in software quality, and notes that it is hard to see which solutions are best. Which factors does it say this depends on?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The developer's experience",
+          "explanation": "True. Developer experience is a listed factor."
+        },
+        {
+          "key": "b",
+          "text": "Familiarity with the technology",
+          "explanation": "True. Familiarity with the technology is a listed factor."
+        },
+        {
+          "key": "c",
+          "text": "The number of comments in the code",
+          "explanation": "False. Few comments is a code smell, not one of these factors."
+        },
+        {
+          "key": "d",
+          "text": "Time constraints",
+          "explanation": "True. Time constraints are a listed factor."
+        },
+        {
+          "key": "e",
+          "text": "The stage of the project",
+          "explanation": "True. Project stage is a listed factor."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "\"Hard to see which solutions are best: developer's experience, familiarity with the technology, time constraints, project stages, etc.\" Code with hardly any comments is listed as a code smell elsewhere, not as one of these factors.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer must add a discount feature, but the existing pricing code is hard to understand and change. According to the lecture, why should she refactor first?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Refactoring lets her skip writing tests for the new discount feature",
+          "explanation": "Wrong. Refactoring needs good tests."
+        },
+        {
+          "key": "b",
+          "text": "Refactoring changes the external behaviour so that the new feature fits in",
+          "explanation": "Wrong. Refactoring keeps external behaviour unchanged."
+        },
+        {
+          "key": "c",
+          "text": "Refactoring makes adding this feature, and future ones, easier",
+          "explanation": "Correct. Refactoring makes adding this and future features easier."
+        },
+        {
+          "key": "d",
+          "text": "Refactoring is only allowed once the Rule of 3 applies, so it must wait",
+          "explanation": "Wrong. The Rule of 3 is about duplication."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "When to refactor, \"add new features\": \"the current code is hard to understand or to change; refactoring makes adding this feature and future features easier\". Refactoring keeps external behaviour unchanged and needs good tests. The Rule of 3 is about duplication, not a precondition for all refactoring.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "In driver-navigator pairing, the navigator notices an obstacle that the pair will hit two tasks from now. The driver is busy making the current unit test pass. What does the lecture's flow of work suggest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Note it and discuss it after the task, without breaking the driver's flow",
+          "explanation": "Correct. Note it and discuss it after the task, without interrupting."
+        },
+        {
+          "key": "b",
+          "text": "Take over the keyboard at once and fix it, since the navigator sees the bigger picture",
+          "explanation": "Wrong. Do not interrupt the driver's flow."
+        },
+        {
+          "key": "c",
+          "text": "Stop the session and re-plan the whole user story together with the product owner",
+          "explanation": "Wrong. Notes are discussed after the task; the session continues."
+        },
+        {
+          "key": "d",
+          "text": "Say nothing about it, since the navigator's role is limited to spotting typing errors",
+          "explanation": "Wrong. The navigator thinks strategically about the big picture."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Flow of work: agree on one small goal at a time; the driver codes; the navigator reviews code and takes \"note of next steps, obstacles, etc. To discuss them after the task is done. Not to interrupt the driver's flow.\" The navigator thinks strategically about the big picture, not only about typos.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "In strong-style pairing, a novice driver often cannot see why the expert navigator asks for each step. What does the lecture advise the driver?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Refuse to type until the navigator has explained the full design up front",
+          "explanation": "Wrong. The driver should trust the navigator."
+        },
+        {
+          "key": "b",
+          "text": "Ask the navigator to dictate exact syntax only, line by line, to avoid mistakes",
+          "explanation": "Wrong. The navigator talks at the highest level of abstraction the driver can understand."
+        },
+        {
+          "key": "c",
+          "text": "Trust the navigator and get comfortable with incomplete understanding",
+          "explanation": "Correct. Trust your navigator and accept incomplete understanding."
+        },
+        {
+          "key": "d",
+          "text": "Switch to ping-pong pairing, since strong-style pairing does not suit novices",
+          "explanation": "Wrong. Strong-style pairing is meant for knowledge transfer to novices."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Driver: \"Trust your navigator. Become comfortable working with incomplete understanding.\" Strong-style pairing (expert navigator, novice driver) is meant for knowledge transfer and onboarding, and the navigator talks at the highest level of abstraction the driver can understand.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's \"To Pair or Not To Pair\" slide weighs code review against pairing. Which points does it make?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Reviewers find more issues when they review a large batch of changes at once",
+          "explanation": "False. The slide does not make this point; its review points are about sloppy reviews and bottlenecks."
+        },
+        {
+          "key": "b",
+          "text": "Pairing should be used for every task, since it always beats code review",
+          "explanation": "False. It is not helpful to always pair."
+        },
+        {
+          "key": "c",
+          "text": "Sloppy reviews happen when the coder and the reviewer rely too much on each other",
+          "explanation": "True. Over-reliance on each other leads to sloppy reviews."
+        },
+        {
+          "key": "d",
+          "text": "Boring, repetitive tasks may not need pairing, but it can find better abstractions",
+          "explanation": "True. Boring tasks may not need pairing, but it can find better abstractions."
+        },
+        {
+          "key": "e",
+          "text": "Pairing removes the need for any separate review of the code",
+          "explanation": "False. The slide weighs review against pairing; it does not say pairing replaces review."
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "Sloppy code review practices: the coder and reviewer rely too much on each other, and the sunk cost fallacy. \"It is not helpful to always pair: boring, repetitive tasks. But pairing may help find better abstractions to avoid repetition.\" Waiting for review can also become a bottleneck.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's summary says refactoring encourages an XP culture. Which points belong to it?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Nobody gets things right the first time",
+          "explanation": "True. Nobody gets things right the first time."
+        },
+        {
+          "key": "b",
+          "text": "Provide good test suites, which refactoring needs",
+          "explanation": "True. Tests are essential for refactoring."
+        },
+        {
+          "key": "c",
+          "text": "Build the system and run the tests daily",
+          "explanation": "True. Build the system and run tests daily."
+        },
+        {
+          "key": "d",
+          "text": "Refactor only once, near the end of the project, to save time",
+          "explanation": "False. Refactoring is done in small steps throughout."
+        },
+        {
+          "key": "e",
+          "text": "Wait until a code review has finished before doing any refactoring",
+          "explanation": "False. Refactoring is also triggered by fixing bugs or adding features."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "\"Encourage XP culture: nobody gets things right first time; provide good test suites (tests are essential for refactoring); build system and run tests daily.\" Refactoring is done in small steps throughout, swapping hats frequently, and is also triggered when fixing bugs or adding features.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lecture's sample GitHub Actions workflow, the step \"Build and push Docker image\" pushes `${{ secrets.DOCKER_USERNAME }}/spring-app:latest` to Docker Hub, and \"Deploy to Azure Container Apps\" later deploys that image. In the lecture's Docker architecture diagram, which part does Docker Hub play?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Docker client, which issues commands such as `docker build` and `docker run`",
+          "explanation": "Wrong. The client issues commands."
+        },
+        {
+          "key": "b",
+          "text": "The Docker daemon, which runs the containers on the Docker host",
+          "explanation": "Wrong. The daemon runs containers on the Docker host."
+        },
+        {
+          "key": "c",
+          "text": "The registry, which stores images so that other machines can get them",
+          "explanation": "Correct. The registry, e.g. Docker Hub, stores images."
+        },
+        {
+          "key": "d",
+          "text": "The Docker host, the Linux OS on which the containers run",
+          "explanation": "Wrong. The host runs the containers."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The architecture diagram labels the registry \"e.g., Docker Hub\": it stores images. The workflow pushes the image there, and Azure deploys it from there. The client issues commands, and the daemon on the Docker host manages containers and local images.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    }
+  ]
+}

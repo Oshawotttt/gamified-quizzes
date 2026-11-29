@@ -1,0 +1,1650 @@
+{
+  "version": 1,
+  "title": "potato_monkey4",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A new project starts with a kickoff meeting. Which items appear on the lecture's kickoff list (from the Agile Handbook)?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An overview of the project and its goals",
+          "explanation": "True. An overview of the project and its goals is a kickoff item."
+        },
+        {
+          "key": "b",
+          "text": "Estimating every task of the first sprint in hours",
+          "explanation": "False. Hour estimates for tasks come later, in detailed sprint planning."
+        },
+        {
+          "key": "c",
+          "text": "Determining the point person for client sign-off",
+          "explanation": "True. The point person for client sign-off is a kickoff item."
+        },
+        {
+          "key": "d",
+          "text": "Creating the project backlog",
+          "explanation": "True. Creating the project backlog is a kickoff item."
+        },
+        {
+          "key": "e",
+          "text": "Deciding who will be working on the project",
+          "explanation": "True. Who will work on the project is a kickoff item."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "The six kickoff items: overview and goals, who will work on the project, the point person for client sign-off, creating the project backlog, deciding which features to work on, and getting on the same page. Hour estimates for tasks come later, in detailed sprint planning.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about agile methods matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Agile Manifesto gives a step-by-step procedure that every agile team follows",
+          "explanation": "Wrong. Agile is an umbrella term with no standard procedure."
+        },
+        {
+          "key": "b",
+          "text": "Scrum, XP and Kanban are scaled frameworks such as SAFe and LeSS",
+          "explanation": "Wrong. SAFe, LeSS and Nexus are separate scaled frameworks."
+        },
+        {
+          "key": "c",
+          "text": "There is no standard template; Scrum, XP and Kanban are more prescriptive",
+          "explanation": "Correct. Agile has no standard template; Scrum, XP and Kanban are more prescriptive."
+        },
+        {
+          "key": "d",
+          "text": "A team counts as agile only if it uses all of the XP practices",
+          "explanation": "Wrong. Agile is an umbrella term with no standard checklist."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Agile is an umbrella term with no standard template, checklist or procedure. Scrum, XP and Kanban are some of the more prescriptive agile methods; SAFe, LeSS and Nexus are separate scaled frameworks.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture says that many people see DevSecOps in a particular way. Which view is it, and who is responsible for security?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A separate security phase after release; the security team is responsible",
+          "explanation": "Wrong. DevSecOps embeds security early, not as a phase after release."
+        },
+        {
+          "key": "b",
+          "text": "DevOps done right; everyone in the SDLC is responsible for security",
+          "explanation": "Correct. Many view DevSecOps as DevOps done right, and everyone is responsible."
+        },
+        {
+          "key": "c",
+          "text": "A new name for the operations team; Ops is responsible for security",
+          "explanation": "Wrong. Everyone in the SDLC is responsible, not only Ops."
+        },
+        {
+          "key": "d",
+          "text": "A replacement for DevOps; only security engineers are responsible",
+          "explanation": "Wrong. Everyone in the SDLC is responsible, not only security engineers."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "DevSecOps embeds security practices early in the SDLC and automates core security. \"Everyone in the SDLC is responsible for security\", and many view DevSecOps as \"basically DevOps done right\".",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "AI now touches every SDLC phase, but unevenly. Which pairings of phase and AI use match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Plan: validating the requirements, so that humans no longer need to",
+          "explanation": "False. In the Plan phase, validation stays human."
+        },
+        {
+          "key": "b",
+          "text": "Plan: drafting requirements, user stories and test ideas",
+          "explanation": "True. Drafting requirements, stories and test ideas is a Plan use."
+        },
+        {
+          "key": "c",
+          "text": "Release/Operate: approving production deployments without a human",
+          "explanation": "False. Nothing on the slide lets AI approve deployments."
+        },
+        {
+          "key": "d",
+          "text": "Build/Test: generating tests and explaining build and test failures",
+          "explanation": "True. Generating tests and explaining failures is a Build/Test use."
+        },
+        {
+          "key": "e",
+          "text": "Release/Operate: summarizing incidents, drafting runbooks, flagging anomalies",
+          "explanation": "True. Summarizing incidents, drafting runbooks and flagging anomalies is a Release/Operate use."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "In the Plan phase, validation stays human. Code gets the biggest speedup. Nothing on the slide lets AI approve deployments; the bottleneck simply moves downstream to review, integration, security and deployment.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what are the strengths of the waterfall process?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is logical and organized, and it follows a plan",
+          "explanation": "Correct. Waterfall is logical, organized and follows a plan."
+        },
+        {
+          "key": "b",
+          "text": "It handles changing requirements well, since each phase can be revisited",
+          "explanation": "Wrong. Handling change well is not a listed waterfall strength."
+        },
+        {
+          "key": "c",
+          "text": "Each of its iterations produces an executable release for the users",
+          "explanation": "Wrong. Executable releases per iteration describe iterative processes."
+        },
+        {
+          "key": "d",
+          "text": "It removes the human weakness from software development",
+          "explanation": "Wrong. Waterfall's weakness is human."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The slide lists waterfall's strengths as \"logical, organized\" and \"following a plan\". Its weakness is human, and its lethal problem is \"achieving failure\". Executable releases per iteration describe iterative processes.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Besides answering \"When will you be done?\" with a high-level release plan, which reasons for estimating does the lecture list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Marketing purposes",
+          "explanation": "True. Marketing is a listed reason."
+        },
+        {
+          "key": "b",
+          "text": "User training",
+          "explanation": "True. User training is a listed reason."
+        },
+        {
+          "key": "c",
+          "text": "Measuring each developer's personal productivity",
+          "explanation": "False. Story points are team-dependent and cannot rate individuals."
+        },
+        {
+          "key": "d",
+          "text": "Resources, e.g. hardware purchases",
+          "explanation": "True. Resources such as hardware purchases are a listed reason."
+        },
+        {
+          "key": "e",
+          "text": "Comparing the team's velocity with other teams' story points",
+          "explanation": "False. Story points cannot be compared across teams."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "\"Why Estimate?\" lists the release plan, marketing, user training and resources such as hardware purchases, plus measuring and monitoring project progress. Story points are team-dependent, so they cannot rate individuals or be compared across teams.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which properties of a good estimation strategy does the lecture list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is tolerant of imprecision",
+          "explanation": "True. Tolerance of imprecision is a listed property."
+        },
+        {
+          "key": "b",
+          "text": "It works for both large stories (epics) and small stories",
+          "explanation": "True. Working for epics and small stories is a listed property."
+        },
+        {
+          "key": "c",
+          "text": "It uses absolute units such as person-weeks, for accuracy",
+          "explanation": "False. Agile uses relative estimation, not units like person-weeks."
+        },
+        {
+          "key": "d",
+          "text": "It does not take much time",
+          "explanation": "True. Not taking much time is a listed property."
+        },
+        {
+          "key": "e",
+          "text": "It gives useful information about progress and remaining work",
+          "explanation": "True. Giving progress information is a listed property."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "A good strategy also allows for changes when there are new insights and can be used to plan releases. Accurate estimation is hard, so agile uses relative estimation, \"not units like person-weeks\".",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "How does the lecture relate planning poker to Wideband Delphi?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Planning poker replaced Wideband Delphi, which Boehm withdrew in 1981",
+          "explanation": "Wrong. Boehm documented Wideband Delphi in 1981; planning poker is a variation of it."
+        },
+        {
+          "key": "b",
+          "text": "In planning poker, the product owner chooses the final card alone",
+          "explanation": "Wrong. Planning poker is a variation of Wideband Delphi; the lecture does not have the PO choose the card alone."
+        },
+        {
+          "key": "c",
+          "text": "In planning poker, estimates are revealed one by one, lowest first",
+          "explanation": "Wrong. Everyone shows their card at the same time."
+        },
+        {
+          "key": "d",
+          "text": "It is a gamified variation of Wideband Delphi, with preset card values",
+          "explanation": "Correct. Planning poker gamifies Wideband Delphi with preset card values."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Planning poker is \"a variation (gamification) of the Wideband Delphi method\" with a pre-defined set of story points on the cards. Everyone shows their card at the same time. Boehm documented Wideband Delphi in 1981.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a Wideband Delphi session, a developer's estimate for a story covers only the time it takes to write the code. What does the lecture say an estimate should include?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Only coding time, since testing is planned separately by the QA team",
+          "explanation": "Wrong. The estimate includes testing and discussion."
+        },
+        {
+          "key": "b",
+          "text": "Coding time plus a fixed 20% buffer that the Scrum Master sets",
+          "explanation": "Wrong. The estimate includes everything needed to finish the story, not a fixed buffer."
+        },
+        {
+          "key": "c",
+          "text": "Everything needed to complete the story, e.g. testing and discussion",
+          "explanation": "Correct. Include all things needed to complete the story."
+        },
+        {
+          "key": "d",
+          "text": "Only the time the most senior developer would need for the work",
+          "explanation": "Wrong. Points are not tied to one developer."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"Developers should include all things needed to complete the story: testing, discussion, etc.\" Points are not tied to one developer, because no one knows yet who will work on the story.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team is adding operation (Ops) requirements to the backlog of a ticketing service that is already live. Which considerations appear on the lecture's list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The colour scheme and fonts of the ticket checkout page",
+          "explanation": "False. Page styling is a user feature."
+        },
+        {
+          "key": "b",
+          "text": "The availability of the software: how many nines?",
+          "explanation": "True. Availability is on the Ops list."
+        },
+        {
+          "key": "c",
+          "text": "Which developer will own each epic until the release",
+          "explanation": "False. Epic owners are not Ops requirements."
+        },
+        {
+          "key": "d",
+          "text": "Logging: what to log and for which purposes, e.g. auditing",
+          "explanation": "True. Logging is on the Ops list."
+        },
+        {
+          "key": "e",
+          "text": "The story-point scale that the team uses in planning poker",
+          "explanation": "False. The point scale is not an Ops requirement."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The list covers availability, scaling, operational performance, deployment needs (e.g. zero downtime), monitoring, logging (troubleshooting, auditing, statistics), testing needs and security/compliance. Page styling is a user feature; epic owners and the point scale are not Ops requirements.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A product owner wants to use an AI assistant for writing user stories. Which use matches the lecture's advice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Let it draft stories and suggest acceptance criteria, then validate each with the PO",
+          "explanation": "Correct. AI drafts and refines, and each result is validated with the PO."
+        },
+        {
+          "key": "b",
+          "text": "Let it interview the users, since it already knows their needs better than the team",
+          "explanation": "Wrong. AI helps draft, not elicit; it invents plausible-but-wrong needs."
+        },
+        {
+          "key": "c",
+          "text": "Let it set the story points, since points do not depend on the team's context",
+          "explanation": "Wrong. Story points encode the team's context."
+        },
+        {
+          "key": "d",
+          "text": "Accept its INVEST rewrites without review, since INVEST form makes them valid",
+          "explanation": "Wrong. AI output still needs validation."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "AI helps draft and refine, not elicit: the value is in the conversation with real users, and AI invents plausible-but-wrong needs. Story points encode the team's context, so the sizing conversation is not outsourced.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A newly formed team has no velocity history, but it must estimate how many sprints a release will need. Which options does the lecture give for getting a velocity?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Use the velocity of another team that works on a similar product",
+          "explanation": "Wrong. Story points are team-dependent, so another team's velocity does not transfer."
+        },
+        {
+          "key": "b",
+          "text": "Multiply the number of developers by the length of the sprint",
+          "explanation": "Wrong. Velocity is measured or guessed, not computed from headcount."
+        },
+        {
+          "key": "c",
+          "text": "Wait until the release is finished, then compute the velocity",
+          "explanation": "Wrong. Velocity is needed before the release to plan it."
+        },
+        {
+          "key": "d",
+          "text": "Run one initial iteration to measure it, or simply make a guess",
+          "explanation": "Correct. Run one initial iteration, or just guess."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"Can use historical values; or run one initial iteration to estimate velocity. Or you can just guess!\" Story points are team-dependent, so another team's velocity does not transfer.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "During a daily standup, two developers start a 20-minute debate about a database design. What does the lecture say about this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is fine, since the standup is the team's main design meeting",
+          "explanation": "Wrong. No discussion, only sharing of progress."
+        },
+        {
+          "key": "b",
+          "text": "The standup is for sharing progress only, not for discussion",
+          "explanation": "Correct. The standup is for sharing progress only."
+        },
+        {
+          "key": "c",
+          "text": "The Scrum Master should settle the debate before anyone else speaks",
+          "explanation": "Wrong. The debate belongs in a separate meeting."
+        },
+        {
+          "key": "d",
+          "text": "The standup should be extended until every open issue is resolved",
+          "explanation": "Wrong. The standup is a short, 15-minute meeting."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The standup is a short, 15-minute meeting at the start of the day with three questions (yesterday, today, need help?). \"No discussion, only sharing of progress\"; the design debate belongs in a separate meeting.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer edits `Algorithm.java` on a laptop while offline (version 2L), and makes different changes to it on a desktop (version 2D), which is pushed to the cloud. Later, the laptop pulls 2D. Following the lecture's example, what is the problem?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The changes in 2L might be overwritten; a merge of 2L and 2D is needed",
+          "explanation": "Correct. Pulling 2D may overwrite 2L, so the changes need merging."
+        },
+        {
+          "key": "b",
+          "text": "2D is rejected, because the cloud only accepts the first version pushed",
+          "explanation": "Wrong. The lecture's problem is the overwrite of 2L, not a rejected push."
+        },
+        {
+          "key": "c",
+          "text": "The cloud may keep both files side by side, so no action is needed at all",
+          "explanation": "Wrong. The changes must be merged into a new version."
+        },
+        {
+          "key": "d",
+          "text": "The laptop keeps 2L and silently ignores 2D, so only the desktop work is lost",
+          "explanation": "Wrong. The risk is that the laptop's 2L changes are overwritten."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "In the single-developer example, pulling 2D to the laptop may overwrite the 2L changes. This creates \"the need to merge changes\": a new version based on both 2L and 2D.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team uses the centralized workflow. You try to push your commits, but a teammate has updated the central repo since you last synced. What does the lecture say to do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Force the push, since your local repo holds a copy of the entire project",
+          "explanation": "Wrong. The lecture says to merge first, not force the push."
+        },
+        {
+          "key": "b",
+          "text": "Merge in the updates from the central repo first, then push your change",
+          "explanation": "Correct. Merge in the central updates first, then push."
+        },
+        {
+          "key": "c",
+          "text": "Delete your local commits, then clone the central repo again",
+          "explanation": "Wrong. The fix is to merge, not to throw away work."
+        },
+        {
+          "key": "d",
+          "text": "Push to a second central repo so that the two copies stay separate",
+          "explanation": "Wrong. The workflow has one central repo."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"The central repo has been updated before you push: conflict! Need to merge in the updates from the central repo first. Then you can push your change.\" Normally you pull before pushing.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture's version control summary groups its benefits under \"control over code\" and \"facilitate understanding\". Which belong to \"facilitate understanding\"?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Isolating work on branches",
+          "explanation": "False. Isolating work on branches is control over code."
+        },
+        {
+          "key": "b",
+          "text": "Finding when and where something broke",
+          "explanation": "False. Finding when and where something broke is control over code."
+        },
+        {
+          "key": "c",
+          "text": "Answering why a change was made",
+          "explanation": "True. \"Why was a change made?\" is facilitate understanding."
+        },
+        {
+          "key": "d",
+          "text": "Integrating changes from others",
+          "explanation": "False. Integrating changes is control over code."
+        },
+        {
+          "key": "e",
+          "text": "Answering who you can ask about the code",
+          "explanation": "True. \"Who can I ask about this code?\" is facilitate understanding."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "\"Facilitate understanding\" lists \"why was a change made?\" and \"who can I ask about this code?\". Finding when/where something broke, integrating changes and isolating work on branches fall under control over code.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, why is creating a branch in Git cheap and fast?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Git copies only the changed files into a new branch folder",
+          "explanation": "Wrong. A branch is a pointer, not a copy of files."
+        },
+        {
+          "key": "b",
+          "text": "Branches exist only on the server, so nothing is stored locally",
+          "explanation": "Wrong. Branches are created locally."
+        },
+        {
+          "key": "c",
+          "text": "Git stores each branch as a set of deltas against the master branch",
+          "explanation": "Wrong. Git stores snapshots, not deltas."
+        },
+        {
+          "key": "d",
+          "text": "A branch is just a pointer to a commit, which snapshots make possible",
+          "explanation": "Correct. A branch is just a pointer to a commit."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Git's \"killer feature\" is lightweight, fast branching, \"attributed to snapshots\". A branch is just a pointer to one of the commits, so it is cheap to create and destroy.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "For which kind of team does the lecture say the centralized workflow (one central repo with a single main branch) is suitable?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Small-sized teams",
+          "explanation": "Correct. The centralized workflow suits small teams."
+        },
+        {
+          "key": "b",
+          "text": "Teams that need long-lived feature branches",
+          "explanation": "Wrong. Long-lived branches are a risk of the feature branch workflow."
+        },
+        {
+          "key": "c",
+          "text": "Teams that integrate into a trunk several times a day",
+          "explanation": "Wrong. Frequent trunk integration describes trunk-based development."
+        },
+        {
+          "key": "d",
+          "text": "Large open-source projects with many outside contributors",
+          "explanation": "Wrong. The centralized workflow suits small teams."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The centralized workflow is \"suitable for small-sized teams\". Long-lived branches are a risk of the feature branch workflow; frequent trunk integration describes trunk-based development.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Based on the lecture's HTTP methods table, which statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "DELETE is safe, since deleting a resource twice gives the same result",
+          "explanation": "False. DELETE is idempotent but not safe."
+        },
+        {
+          "key": "b",
+          "text": "GET is both safe and idempotent",
+          "explanation": "True. GET is both safe and idempotent."
+        },
+        {
+          "key": "c",
+          "text": "PUT is idempotent but not safe",
+          "explanation": "True. PUT is idempotent but not safe."
+        },
+        {
+          "key": "d",
+          "text": "POST is idempotent, since each call creates the same resource",
+          "explanation": "False. POST is neither safe nor idempotent."
+        },
+        {
+          "key": "e",
+          "text": "A safe method should never change the resource",
+          "explanation": "True. A safe method never changes the resource."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Safe: the method never changes the resource. Idempotent: one call or several in a row give the same result. GET is both; PUT and DELETE are idempotent but not safe; POST is neither.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "`OrderService` uses constructor injection and needs nine dependencies:\n\n```java\n@Service\npublic class OrderService {\n    public OrderService(CartRepository carts, PaymentGateway payments,\n                        EmailSender email, SmsSender sms, PdfWriter pdf,\n                        TaxCalculator tax, LoyaltyService loyalty,\n                        AuditLog audit, ReportExporter reports) { ... }\n}\n```\n\nWhat does the lecture say a constructor like this can reveal?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Field injection should be used instead, to keep the list short",
+          "explanation": "Wrong. Field injection only hides the problem."
+        },
+        {
+          "key": "b",
+          "text": "It indicates too many responsibilities for the class: a code smell",
+          "explanation": "Correct. Many constructor arguments indicate too many responsibilities."
+        },
+        {
+          "key": "c",
+          "text": "Spring will throw an exception, since a constructor can take at most five beans",
+          "explanation": "Wrong. There is no such five-bean limit."
+        },
+        {
+          "key": "d",
+          "text": "The dependencies are optional, so Spring requires setter injection here",
+          "explanation": "Wrong. Nothing marks these as optional; the issue is the number of responsibilities."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Constructor injection \"can identify code smell: large number of constructor arguments indicates too many responsibilities for the class\". Field injection only hides this (\"too easy to add dependencies!\").",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about `@Inject` and `@Autowired` matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`@Autowired` is the JSR-330 standard; `@Inject` works only in Spring",
+          "explanation": "Wrong. This is reversed."
+        },
+        {
+          "key": "b",
+          "text": "Both must be placed together on every constructor that Spring uses",
+          "explanation": "Wrong. Either one tells Spring where injection is needed."
+        },
+        {
+          "key": "c",
+          "text": "`@Inject` is the JSR-330 standard; `@Autowired` is Spring-specific",
+          "explanation": "Correct. `@Inject` is JSR-330; `@Autowired` is Spring-specific."
+        },
+        {
+          "key": "d",
+          "text": "`@Inject` marks a class as a bean, like `@Component` or `@Repository`",
+          "explanation": "Wrong. `@Component`, `@Controller` and `@Repository` mark beans."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "\"@Inject is the standard JSR-330 Java annotation\"; \"@Autowired: specific to Spring, can be used instead of @Inject\". Both tell Spring where injection is needed. `@Component`, `@Controller` and `@Repository` mark the classes that become beans.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A 2024 study assessed the security of the code that GitHub Copilot generates. What did it find?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Newer versions suggested fewer vulnerable snippets, but still suggested insecure code",
+          "explanation": "Correct. Vulnerable suggestions fell from 36.54% to 27.25%, but insecure code remained."
+        },
+        {
+          "key": "b",
+          "text": "Newer versions no longer suggested insecure code, so security review became optional",
+          "explanation": "Wrong. The model still suggests insecure code, so review is still needed."
+        },
+        {
+          "key": "c",
+          "text": "Newer versions suggested more vulnerable snippets than the older versions had",
+          "explanation": "Wrong. Vulnerable suggestions fell, not rose."
+        },
+        {
+          "key": "d",
+          "text": "Only the code suggested in languages other than Java contained vulnerabilities",
+          "explanation": "Wrong. The finding was not limited to some languages."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Vulnerable suggestions fell from 36.54% to 27.25%, \"nonetheless, it remains evident that the model still suggests insecure code\". Frontier models in 2026 emit fewer vulnerabilities, but the risk persists, so AI code must always be reviewed for security.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "In loop engineering, how does the engineer's position change, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The engineer types every prompt faster, using a larger model each turn",
+          "explanation": "Wrong. The engineer designs the loop rather than typing more prompts."
+        },
+        {
+          "key": "b",
+          "text": "The engineer hands all judgement to the loop and stops reviewing output",
+          "explanation": "Wrong. Judgement does not go away; it becomes the scarce resource."
+        },
+        {
+          "key": "c",
+          "text": "The engineer stays inside the loop and approves each line the agent writes",
+          "explanation": "Wrong. The engineer moves outside the loop."
+        },
+        {
+          "key": "d",
+          "text": "The engineer moves outside the loop and designs what prompts the agent",
+          "explanation": "Correct. You stop being the engine and design the engine."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "You move \"from inside the loop (the human clock) to outside it (the person who builds the loop)\": you stop being the engine and design the engine. Judgement does not go away; it becomes the scarce resource.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture describes \"your first loop\" as minimal but complete. Which of these are on its list?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A state file",
+          "explanation": "True. A state file is on the list."
+        },
+        {
+          "key": "b",
+          "text": "A larger model, so that no evaluator is needed",
+          "explanation": "False. Reliability comes from constraints, not a bigger model."
+        },
+        {
+          "key": "c",
+          "text": "Worktree isolation",
+          "explanation": "True. Worktree isolation is on the list."
+        },
+        {
+          "key": "d",
+          "text": "A token cap",
+          "explanation": "True. A token cap is on the list."
+        },
+        {
+          "key": "e",
+          "text": "Letting the generator grade its own output",
+          "explanation": "False. A self-grading generator becomes a nodding loop."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "The minimal but complete first loop has a discovery source, a state file, an evaluator, worktree isolation, a token cap and human review. Reliability comes from constraints, not a bigger model, and a self-grading generator becomes a nodding loop.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team's evaluator agent reads the generator's diff, sees no obvious problem and replies \"looks good\". Which practice from the lecture is it missing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Verifying by acting, e.g. running the tests and clicking through the UI",
+          "explanation": "Correct. A good evaluator verifies by acting, not just reading."
+        },
+        {
+          "key": "b",
+          "text": "Using the same model as the generator, so that it shares the reasoning",
+          "explanation": "Wrong. The evaluator should be different from the generator."
+        },
+        {
+          "key": "c",
+          "text": "Grading more generously, so that the loop finishes each turn sooner",
+          "explanation": "Wrong. A good evaluator defaults to doubt."
+        },
+        {
+          "key": "d",
+          "text": "Writing a longer prompt, since better wording fixes self-grading",
+          "explanation": "Wrong. The fix is structural, not better wording."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "A good evaluator defaults to doubt (\"assume the code is broken until proven otherwise\"), verifies by acting (runs the tests, clicks the UI), not just by reading, and hands the final \"done?\" call to a fresh model. The fix is structural, not better wording.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which pairings of a NoSQL data model with the example database given in the lecture are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Wide-column store: Cassandra",
+          "explanation": "True. Cassandra is the wide-column example."
+        },
+        {
+          "key": "b",
+          "text": "Graph database: Cassandra",
+          "explanation": "False. Cassandra is a wide-column store."
+        },
+        {
+          "key": "c",
+          "text": "Key-value store: Neo4j",
+          "explanation": "False. Neo4j is a graph database; Redis is the key-value example."
+        },
+        {
+          "key": "d",
+          "text": "Wide-column store: Neo4j",
+          "explanation": "False. Neo4j is a graph database."
+        },
+        {
+          "key": "e",
+          "text": "Graph database: Neo4j",
+          "explanation": "True. Neo4j is the graph database example."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "The lecture's common models: document stores (MongoDB), key-value stores (Redis), wide-column stores (Cassandra) and graph databases (Neo4j).",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Given the JPA code below, which statements are correct?\n\n```java\n@Entity\npublic class Patient {\n    @Id @GeneratedValue private Integer id;\n    private String name;\n    @OneToOne(mappedBy = \"patient\", cascade = CascadeType.ALL)\n    private MedicalRecord record;\n}\n\n@Entity\npublic class MedicalRecord {\n    @Id @GeneratedValue\n    @Column(name = \"record_id\") private Integer id;\n    private String bloodType;\n    @OneToOne\n    @JoinColumn(name = \"patient_id\") private Patient patient;\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Patient table has a foreign key column named `record_id`",
+          "explanation": "False. `record_id` is MedicalRecord's primary key column, not a foreign key in Patient."
+        },
+        {
+          "key": "b",
+          "text": "The foreign key column `patient_id` is in the MedicalRecord table",
+          "explanation": "True. `@JoinColumn` on the child names the foreign key `patient_id`."
+        },
+        {
+          "key": "c",
+          "text": "The primary key column of the MedicalRecord table is named `id`",
+          "explanation": "False. `@Column(name = \"record_id\")` renames the primary key column."
+        },
+        {
+          "key": "d",
+          "text": "`mappedBy` marks Patient as the side that holds the foreign key",
+          "explanation": "False. `mappedBy` says the foreign key is on the other side."
+        },
+        {
+          "key": "e",
+          "text": "Deleting a patient also deletes that patient's medical record",
+          "explanation": "True. `CascadeType.ALL` includes removal."
+        }
+      ],
+      "answer": [
+        "b",
+        "e"
+      ],
+      "explanation": "As in the lecture's User/UserProfile example, `mappedBy` on the parent says the foreign key is on the other side; the child's `@JoinColumn` names it (`patient_id`). `@Column(name = \"record_id\")` renames the child's primary key column, and `CascadeType.ALL` applies all cascading effects, including removal.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture gives these simplified 3-dimensional word embeddings:\n\n| Word | Vector |\n|---|---|\n| king | [1.0, 0.8, 0.9] |\n| man | [0.9, 0.7, 0.2] |\n| woman | [0.9, 0.1, 0.2] |\n| queen | [1.0, 0.2, 0.9] |\n\nWhat is vector(\"king\") - vector(\"man\") + vector(\"woman\"), and which word is it?",
+      "options": [
+        {
+          "key": "a",
+          "text": "[0.8, 0.0, 0.5], which is closest to woman",
+          "explanation": "Wrong. The sum is [1.0, 0.2, 0.9], not [0.8, 0.0, 0.5]."
+        },
+        {
+          "key": "b",
+          "text": "[1.0, 0.2, 0.9], which is the vector for queen",
+          "explanation": "Correct. The sum per dimension equals queen's vector."
+        },
+        {
+          "key": "c",
+          "text": "[1.0, 0.8, 0.9], which is the vector for king",
+          "explanation": "Wrong. The second dimension changes: 0.8 - 0.7 + 0.1 = 0.2."
+        },
+        {
+          "key": "d",
+          "text": "[0.9, 0.2, 0.2], which is closest to man",
+          "explanation": "Wrong. The sum is [1.0, 0.2, 0.9], not [0.9, 0.2, 0.2]."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Per dimension: 1.0 - 0.9 + 0.9 = 1.0; 0.8 - 0.7 + 0.1 = 0.2; 0.9 - 0.2 + 0.2 = 0.9, which equals queen. Real embeddings are learned from large corpora, and their dimensions are rarely this easy to interpret.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team wants to keep its embeddings in its existing SQL database instead of a separate vector database. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "SQL databases cannot store embeddings at all, so a separate vector database is required",
+          "explanation": "Wrong. Embeddings can be stored as arrays or binary data."
+        },
+        {
+          "key": "b",
+          "text": "Store them as arrays or binary data; some, e.g. Azure SQL, support vectors",
+          "explanation": "Correct. Embeddings can be stored as arrays or binary data, and some DBs support vectors."
+        },
+        {
+          "key": "c",
+          "text": "They must be converted to text first and stored in VARCHAR columns",
+          "explanation": "Wrong. Embeddings are stored as arrays or binary data, not text."
+        },
+        {
+          "key": "d",
+          "text": "Storing them in SQL makes similarity search faster than in any vector DB",
+          "explanation": "Wrong. Performance can be a concern in SQL."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"Embedding can be stored as arrays, or binary data\", and some databases have special support, e.g. Azure SQL can store and query vector-like data. The benefit is easy integration with existing relational data; performance can be a concern.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "The last activity of sprint planning is creating the initial sprint plan, often a task board: deciding who starts which tasks and confirming that everyone understands how to reach the sprint goal. Who takes part, according to the lecture's table?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Scrum Master, who assigns each task to a developer",
+          "explanation": "Wrong. The entire team takes part."
+        },
+        {
+          "key": "b",
+          "text": "The product owner alone, since the PO owns the backlog",
+          "explanation": "Wrong. The entire team takes part."
+        },
+        {
+          "key": "c",
+          "text": "Only the developers, with the Scrum Master facilitating",
+          "explanation": "Wrong. That is activity 5, decomposing PBIs into tasks."
+        },
+        {
+          "key": "d",
+          "text": "The entire team",
+          "explanation": "Correct. Activity 6 lists the entire team."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Activity 6, \"Create the initial sprint plan\", lists the entire team as participants. \"Developers collaborate; Scrum Master facilitates\" belongs to activity 5, decomposing PBIs into tasks.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "single",
+      "stem": "During backlog refinement, the team agrees on the acceptance criteria and the \"definition of ready\" for its backlog items. Which refinement activity from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Detailing",
+          "explanation": "Wrong. Detailing puts descriptions and acceptance criteria in order."
+        },
+        {
+          "key": "b",
+          "text": "Prioritizing",
+          "explanation": "Wrong. Prioritizing puts the highest value at the top."
+        },
+        {
+          "key": "c",
+          "text": "Defining completion criteria",
+          "explanation": "Correct. Agreeing on acceptance criteria and the definition of ready is defining completion criteria."
+        },
+        {
+          "key": "d",
+          "text": "Identifying dependencies and risks",
+          "explanation": "Wrong. This activity finds dependencies and risks, not completion criteria."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Refinement covers detailing (descriptions and acceptance criteria in order), estimating (relative sizing), prioritizing (highest value at the top), defining completion criteria (agreeing on acceptance criteria and the definition of ready) and identifying dependencies and risks.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which of these does the lecture list as good algorithms for hashing passwords?",
+      "options": [
+        {
+          "key": "a",
+          "text": "bcrypt",
+          "explanation": "True. bcrypt is a listed good algorithm."
+        },
+        {
+          "key": "b",
+          "text": "Base64",
+          "explanation": "False. Base64 is only an encoding."
+        },
+        {
+          "key": "c",
+          "text": "AES with a 256-bit key",
+          "explanation": "False. AES is two-way encryption."
+        },
+        {
+          "key": "d",
+          "text": "argon2",
+          "explanation": "True. argon2 is a listed good algorithm."
+        },
+        {
+          "key": "e",
+          "text": "scrypt",
+          "explanation": "True. scrypt is a listed good algorithm."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "\"Good hashing algorithms: scrypt, bcrypt, argon2, etc.\", used through established libraries. AES is two-way encryption, and Base64 is only an encoding; neither is a one-way hash.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "An app stores a unique salt for each user. Where does the lecture say the salt can be kept?",
+      "options": [
+        {
+          "key": "a",
+          "text": "With the hashed password, since the salt is not a secret",
+          "explanation": "Correct. The salt can be stored with the hashed password."
+        },
+        {
+          "key": "b",
+          "text": "Only in the user's browser, so that the server never sees it",
+          "explanation": "Wrong. The server needs the salt to recompute the hash at login."
+        },
+        {
+          "key": "c",
+          "text": "Nowhere; it is thrown away right after the password is hashed",
+          "explanation": "Wrong. Without the salt, the server could not recompute the hash."
+        },
+        {
+          "key": "d",
+          "text": "In a separate encrypted vault, since leaking it reveals the password",
+          "explanation": "Wrong. The salt is not stored as a secret."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "\"A salt is unique per user: can be stored with the hashed password\"; \"the salt is not stored as a secret\". The salt defeats lookup tables, though brute force is still possible. Without the salt, the server could not recompute the hash at login.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what is the underlying principle of security?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Obscurity",
+          "explanation": "Wrong. Obscurity is not the principle the lecture names."
+        },
+        {
+          "key": "b",
+          "text": "Encryption",
+          "explanation": "Wrong. Encryption is not the principle the lecture names."
+        },
+        {
+          "key": "c",
+          "text": "Availability",
+          "explanation": "Wrong. Availability is not the principle the lecture names."
+        },
+        {
+          "key": "d",
+          "text": "Trust",
+          "explanation": "Correct. Trust is the underlying principle of security."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"Trust: the underlying principle of security.\" Security is hard to quantify, so we ask: do we trust the integrity of incoming requests, other apps to keep our data clean, the network to be tamper-proof?",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "Following the lecture's syntax for the HTTP authorization header, which line correctly sends a JWT?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`Bearer: Authorization eyJhbGciOiJIUzI1NiJ9...`",
+          "explanation": "Wrong. The header name comes first."
+        },
+        {
+          "key": "b",
+          "text": "`Authorization: Bearer eyJhbGciOiJIUzI1NiJ9...`",
+          "explanation": "Correct. The syntax is `Authorization: <type> <credentials>`."
+        },
+        {
+          "key": "c",
+          "text": "`WWW-Authenticate: Bearer eyJhbGciOiJIUzI1NiJ9...`",
+          "explanation": "Wrong. `WWW-Authenticate` is sent by the server with a 401."
+        },
+        {
+          "key": "d",
+          "text": "`Authorization: eyJhbGciOiJIUzI1NiJ9... Bearer`",
+          "explanation": "Wrong. The type comes before the credentials."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The syntax is `Authorization: <type> <credentials>`, e.g. `Authorization: Basic XXXX` or `Authorization: Bearer XXXX`. `WWW-Authenticate` is the header the server sends back with a 401.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Given the Spring Security configuration below, which statements are correct? Users are stored with roles such as STAFF and CUSTOMER.\n\n```java\nhttp\n  .authorizeHttpRequests((authz) -> authz\n    .requestMatchers(HttpMethod.GET, \"/menu\", \"/menu/**\").permitAll()\n    .requestMatchers(HttpMethod.POST, \"/menu\").authenticated()\n    .requestMatchers(HttpMethod.DELETE, \"/menu/*\").authenticated())\n  .httpBasic(Customizer.withDefaults());\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "A logged-in CUSTOMER who sends DELETE to `/menu/12` gets 403, since only STAFF may delete",
+          "explanation": "False. `authenticated()` accepts a logged-in user of any role."
+        },
+        {
+          "key": "b",
+          "text": "A client that is not logged in can send GET to `/menu/12/allergens`",
+          "explanation": "True. `**` matches zero or more segments, so the path is public."
+        },
+        {
+          "key": "c",
+          "text": "A logged-in CUSTOMER can send POST to `/menu`",
+          "explanation": "True. Any logged-in user may POST to `/menu`."
+        },
+        {
+          "key": "d",
+          "text": "A client that is not logged in gets 401 when it sends DELETE to `/menu/12`",
+          "explanation": "True. No credentials to a protected URL gives 401."
+        },
+        {
+          "key": "e",
+          "text": "`authenticated()` marks the URLs to protect; `permitAll()` marks the ones to ignore",
+          "explanation": "True. `authenticated()` protects URLs; `permitAll()` leaves them open."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "`authenticated()` only needs a logged-in user of any role; roles are checked only with `hasRole` or `hasAnyRole`. `**` matches zero or more path segments, so `/menu/12/allergens` is public. A request with no credentials to a protected URL gets 401.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "An AI feature recommends an action for each change notice. Its evaluation test passes on all five runs:\n\n```java\n@RepeatedTest(5)\nvoid recommend_ShouldNotify_WhenBusRouteChanges() {\n    Change c = refSet.get(\"bus-route-2026\");\n    Recommendation r = parseJson(advisor.recommend(c));\n    assertEquals(Action.NOTIFY, r.action());\n    assertTrue(docs.exists(r.source()));\n}\n```\n\nWhich risk does the lecture point out that these assertions still leave open?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The action in the recommendation might not be NOTIFY",
+          "explanation": "Wrong. The action is checked by `assertEquals`."
+        },
+        {
+          "key": "b",
+          "text": "The cited source might not be a real document in the store",
+          "explanation": "Wrong. Existence is checked by `docs.exists`."
+        },
+        {
+          "key": "c",
+          "text": "The cited source might not support the recommendation",
+          "explanation": "Correct. Existence does not show the source backs up the answer."
+        },
+        {
+          "key": "d",
+          "text": "The model's output might not be valid, parseable JSON",
+          "explanation": "Wrong. Parsing is checked by `parseJson`."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture's example has the comment \"Citation exists, but does it support the claim?\" Checking that a document exists does not check that it backs up the answer. The action, the existence of the source and JSON parsing are all checked.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A developer writes all the unit tests after the code is finished. According to the lecture, what is the problem with this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The tests will always fail, since they never went through a red phase",
+          "explanation": "Wrong. Tests written later do not always fail."
+        },
+        {
+          "key": "b",
+          "text": "JUnit cannot run tests that are written after the code is finished",
+          "explanation": "Wrong. JUnit runs tests whenever they are written."
+        },
+        {
+          "key": "c",
+          "text": "Coverage tools such as JaCoCo cannot measure tests that are added later",
+          "explanation": "Wrong. Coverage tools measure any tests."
+        },
+        {
+          "key": "d",
+          "text": "You cannot be sure that the tests are able to catch errors",
+          "explanation": "Correct. Tests written after code may not be able to catch errors."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"Writing tests after code: not sure if the tests can catch errors.\" Test-first gives you more confidence in your tests and exposes spec problems before coding.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team's JaCoCo report shows 72% branch coverage. How does the lecture say coverage should be used?",
+      "options": [
+        {
+          "key": "a",
+          "text": "As a release gate: ship only when the coverage reaches 100%",
+          "explanation": "Wrong. Coverage is not a good adequacy criterion, so it is not a release gate."
+        },
+        {
+          "key": "b",
+          "text": "To find the places where the testing is inadequate",
+          "explanation": "Correct. Use coverage to find where testing is inadequate."
+        },
+        {
+          "key": "c",
+          "text": "As proof that the covered code meets the customer requirements",
+          "explanation": "Wrong. High coverage can still miss requirement problems."
+        },
+        {
+          "key": "d",
+          "text": "As the main adequacy criterion for judging the test suite",
+          "explanation": "Wrong. Coverage is not a good adequacy criterion."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"Coverage is not a good adequacy criterion. Instead, use coverage to find places where testing is inadequate.\" Tools such as JaCoCo compute coverage automatically, but high coverage can still miss requirement, configuration and usability problems.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "Specification: a member gets free delivery when the order total is from $50 to $200, inclusive. The code is:\n\n```java\nboolean freeDelivery(int total) {\n    return total > 50 && total <= 200;\n}\n```\n\nWhich single test input reveals the bug?",
+      "options": [
+        {
+          "key": "a",
+          "text": "200",
+          "explanation": "Wrong. 200 gives the expected result."
+        },
+        {
+          "key": "b",
+          "text": "201",
+          "explanation": "Wrong. 201 gives the expected result."
+        },
+        {
+          "key": "c",
+          "text": "49",
+          "explanation": "Wrong. 49 gives the expected result."
+        },
+        {
+          "key": "d",
+          "text": "50",
+          "explanation": "Correct. At 50 the spec says true but the code returns false."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "This is the lecture's \"off-by-one\" mistake: writing `<` (here `>`) instead of `<=` (`>=`). At 50 the spec says true but the code returns false. 49, 200 and 201 all give the expected result, so only the boundary value 50 catches it.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team runs its AI feature 5 times on one input: 3 runs pass and 2 fail. It tells management that \"the feature is 60% reliable\". What does the lecture say about this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The claim is fine, as long as the two failures are of the same type",
+          "explanation": "Wrong. Five runs cannot estimate reliability."
+        },
+        {
+          "key": "b",
+          "text": "The input should be rerun until all 5 runs pass, then reported as 100%",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        },
+        {
+          "key": "c",
+          "text": "Five runs illustrate the idea; estimating reliability needs far more runs",
+          "explanation": "Correct. Five runs illustrate the idea; reliability needs far more runs."
+        },
+        {
+          "key": "d",
+          "text": "The rate should be raised to 80% by dropping the run that failed last",
+          "explanation": "Wrong. The threshold is fixed before the run; failures are not dropped."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture's table gives a 3-of-5 (60%) pass rate, then warns: \"Five runs illustrate the idea. Estimating reliability needs far more.\" Rerunning until green is not a testing strategy, and the threshold is fixed before the run.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what style does REST Assured promote for integration tests of REST APIs?",
+      "options": [
+        {
+          "key": "a",
+          "text": "BDD, using keywords like `given()`, `when()` and `then()`",
+          "explanation": "Correct. REST Assured promotes BDD with `given()`, `when()`, `then()`."
+        },
+        {
+          "key": "b",
+          "text": "Mock-only tests that never start a real HTTP server",
+          "explanation": "Wrong. It is used with a real server via `@SpringBootTest(webEnvironment = RANDOM_PORT)`."
+        },
+        {
+          "key": "c",
+          "text": "Path-coverage testing of every branch in each controller method",
+          "explanation": "Wrong. It is a BDD-style HTTP test library, not a coverage tool."
+        },
+        {
+          "key": "d",
+          "text": "Ping-pong pairing between a tester and a developer",
+          "explanation": "Wrong. Ping-pong is a pairing style, not a test style."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "REST Assured is a Java library that simplifies testing REST APIs, with an intuitive syntax for HTTP requests and responses; it \"promotes BDD using keywords like given(), when(), and then()\". It is used with `@SpringBootTest(webEnvironment = RANDOM_PORT)`, which starts a real server.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "Martin Fowler: \"If you can get today's work done today, but you do it in such a way that you can't possibly get tomorrow's work done tomorrow, then you lose.\" Which benefit of code review does the lecture use this quote to support?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Insurance against the author's disappearance",
+          "explanation": "Wrong. This quote is about speed through code quality."
+        },
+        {
+          "key": "b",
+          "text": "Spreading knowledge to newcomers in the team",
+          "explanation": "Wrong. This quote is about speed through code quality."
+        },
+        {
+          "key": "c",
+          "text": "Forcing authors to articulate their decisions",
+          "explanation": "Wrong. This quote is about speed through code quality."
+        },
+        {
+          "key": "d",
+          "text": "Improving development speed via code quality",
+          "explanation": "Correct. The quote sits under \"Improve development speed\"."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Under \"Improve development speed\", the slide asks what the goal of software development is: better code quality, which is easier to change and extend. Fowler's quote sits under that point.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The lecture splits the goals of code review into \"improving the code\" and \"improving the coder\". Which of these are goals under \"improving the coder\"?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Finding bugs, or possible bugs",
+          "explanation": "False. Finding bugs improves the code."
+        },
+        {
+          "key": "b",
+          "text": "Ensuring consistency across the project",
+          "explanation": "False. Consistency improves the code."
+        },
+        {
+          "key": "c",
+          "text": "Learning and teaching new techniques, design and coding standards",
+          "explanation": "True. Learning and teaching is about the coder."
+        },
+        {
+          "key": "d",
+          "text": "Ensuring that the work performed matches the work that was requested",
+          "explanation": "False. Matching the requested work improves the code."
+        },
+        {
+          "key": "e",
+          "text": "Enhancing code clarity",
+          "explanation": "False. Clarity improves the code."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Learning and teaching new techniques, design and coding standards is about the coder. Finding bugs, enhancing clarity, ensuring consistency, following best practices and matching the work requested all improve the code.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which refactoring does the lecture recommend for the code below?\n\n```java\ndouble tankVolume(double radius, double height) {\n    double pi = 3.14159;\n    double baseArea = pi * Math.pow(radius, 2);\n    return baseArea * height;\n}\n\ndouble coneVolume(double radius, double height) {\n    double pi = 3.14159;\n    double baseArea = pi * Math.pow(radius, 2);\n    return baseArea * height / 3.0;\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Replace a conditional with polymorphism, with one Shape subclass per volume",
+          "explanation": "Wrong. There is no conditional to replace."
+        },
+        {
+          "key": "b",
+          "text": "Move both methods to the class whose data they use the most",
+          "explanation": "Wrong. The problem is duplicated code, not feature envy."
+        },
+        {
+          "key": "c",
+          "text": "Extract the repeated area code into one method, e.g. `circleArea()`",
+          "explanation": "Correct. Extract the duplicated code into another method (DRY)."
+        },
+        {
+          "key": "d",
+          "text": "Split the class's interface into smaller, client-specific interfaces",
+          "explanation": "Wrong. There is no interface here."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "This mirrors the lecture's cylinder/hemisphere example of duplicated code (violating SRP and OCP). The fix is to extract the duplicated code into another method (DRY), as in `calculateCircleArea`, which also uses `Math.PI` instead of a hand-typed constant.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "The lecture's employee pay code was refactored by replacing the conditional with polymorphism:\n\n```java\nabstract class Employee {\n    abstract int payAmount();\n}\nclass Engineer extends Employee {\n    int payAmount() { return monthlySalary; }\n}\nclass Salesman extends Employee {\n    int payAmount() { return monthlySalary + commission; }\n}\n\nint calculateTotalPay(List<Employee> employees) {\n    int total = 0;\n    for (Employee e : employees) total += e.payAmount();\n    return total;\n}\n```\n\nThe company adds a new employee type, Intern, who is paid a fixed stipend. What change does this design need?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add an Intern case to the type switch in every method that checks the type",
+          "explanation": "Wrong. Polymorphism removes the type switch."
+        },
+        {
+          "key": "b",
+          "text": "Add an Intern subclass that overrides `payAmount()`; nothing else changes",
+          "explanation": "Correct. To support a new type, just add a new subclass."
+        },
+        {
+          "key": "c",
+          "text": "Add an `instanceof Intern` check inside the `calculateTotalPay` loop",
+          "explanation": "Wrong. Clients do not need to know about the subclasses."
+        },
+        {
+          "key": "d",
+          "text": "Make `payAmount()` concrete in Employee and return 0 for interns",
+          "explanation": "Wrong. Each subclass overrides `payAmount()`; no special case is needed."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "\"Clients of the class don't need to know about the subclasses... to support a new type of object, just add a new subclass.\" The client loop keeps calling `payAmount()`, so it is closed for modification and open for extension (OCP).",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "`Square extends Rectangle` and overrides `setWidth` and `setHeight` so that both sides stay equal. Which refactorings does the lecture suggest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Make Square's `setWidth` throw `UnsupportedOperationException` instead",
+          "explanation": "False. Throwing exceptions still breaks substitution."
+        },
+        {
+          "key": "b",
+          "text": "Make Square a separate class with its own `setSide`, not a subclass of Rectangle",
+          "explanation": "True. Separate classes fix the refused bequest."
+        },
+        {
+          "key": "c",
+          "text": "Add `if (r instanceof Square)` checks to all code that uses rectangles",
+          "explanation": "False. Type checks still break substitution."
+        },
+        {
+          "key": "d",
+          "text": "Let Rectangle and Square both implement a `Shape` interface with `getArea()`",
+          "explanation": "True. A shared `Shape` interface fixes the refused bequest."
+        },
+        {
+          "key": "e",
+          "text": "Reverse the inheritance, so that Rectangle extends Square",
+          "explanation": "False. This is not in the lecture, and a Rectangle with independent sides cannot honour a Square's contract."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "The refused bequest (an LSP violation) is fixed by \"using separate classes or interfaces for behaviors\": separate Rectangle and Square classes, or both implementing `Shape`. Throwing exceptions or type checks still break substitution.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "\"For an idea to go from your head into the computer, it must go through someone else's hands.\" Which pairing style is built on this rule?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Strong-style pairing, developed by Llewellyn Falco",
+          "explanation": "Correct. Strong-style pairing (Llewellyn Falco) is built on this rule."
+        },
+        {
+          "key": "b",
+          "text": "Ping-pong pairing, built around a red-green-refactor cycle",
+          "explanation": "Wrong. Ping-pong is about alternating tests and code."
+        },
+        {
+          "key": "c",
+          "text": "Driver-navigator pairing between two experts",
+          "explanation": "Wrong. This rule is the basis of strong-style pairing."
+        },
+        {
+          "key": "d",
+          "text": "Pair rotation, where one partner leaves the story for a new one",
+          "explanation": "Wrong. This rule is the basis of strong-style pairing."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Strong-style pairing (Llewellyn Falco) is used for knowledge transfer: an expert navigates and a novice drives. A driver with an idea of their own switches roles and becomes the navigator.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "This is the refactored code at the end of the lecture's ping-pong pairing example:\n\n```java\nprivate final Map<Character, Integer> romanSymbols =\n    Map.of('I', 1, 'V', 5, 'X', 10, 'L', 50,\n           'C', 100, 'D', 500, 'M', 1000);\n\npublic int convertRomanToArabicNumber(String roman) {\n    int sum = 0;\n    for (char ch : roman.toCharArray())\n        sum += romanSymbols.get(ch);\n    return sum;\n}\n```\n\nIn the next \"ping\", A writes a test that expects `convertRomanToArabicNumber(\"IV\")` to return 4. What happens?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The test passes, since the Map already holds both of the symbols",
+          "explanation": "Wrong. The loop adds 1 + 5 = 6, not 4."
+        },
+        {
+          "key": "b",
+          "text": "The test fails with an exception, since \"IV\" is not a key in the Map",
+          "explanation": "Wrong. The loop looks up each character, and 'I' and 'V' are keys."
+        },
+        {
+          "key": "c",
+          "text": "The test fails, as the method returns 6; B must handle subtraction next",
+          "explanation": "Correct. The loop adds 1 + 5 = 6."
+        },
+        {
+          "key": "d",
+          "text": "The test does not compile, since a Map cannot hold `char` keys",
+          "explanation": "Wrong. A Map can hold `Character` keys."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The loop looks up each character on its own and adds it: 1 + 5 = 6. This red test drives B (\"pong\") to write the minimum code for subtraction, then the pair refactors and reruns the tests. (The result is worked out from the lecture's code.)",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which of these does the lecture list as an advantage of cloud-based infrastructure over on-premises infrastructure?",
+      "options": [
+        {
+          "key": "a",
+          "text": "More control over the infrastructure",
+          "explanation": "Wrong. More control is an on-premises advantage."
+        },
+        {
+          "key": "b",
+          "text": "Dedicated resources that give better performance",
+          "explanation": "Wrong. Dedicated resources are an on-premises advantage."
+        },
+        {
+          "key": "c",
+          "text": "Best practices in infrastructure management",
+          "explanation": "Correct. Best practices in infrastructure management is a cloud advantage."
+        },
+        {
+          "key": "d",
+          "text": "Easier budget planning, accounting and regulation",
+          "explanation": "Wrong. Easier budget planning is an on-premises advantage."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Cloud-based infrastructure offers pay-as-you-go, elastic provisioning and best practices in infrastructure management. More control, dedicated resources and easier budget planning, accounting and regulation are the on-premises advantages.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    }
+  ]
+}

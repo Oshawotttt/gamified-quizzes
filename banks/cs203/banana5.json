@@ -1,0 +1,713 @@
+{
+  "version": 1,
+  "title": "banana5",
+  "questions": [
+    {
+      "type": "multi",
+      "stem": "A community badminton hall has the story: \"As a club member, I want to pay the court booking fee by credit card, so that I don't need to bring cash.\" Which of the items below are acceptance criteria for this story, rather than technical tasks?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Design the database table that stores card payments",
+          "explanation": "False. Designing a table describes how to build the story, so it is a task."
+        },
+        {
+          "key": "b",
+          "text": "A Visa or Mastercard payment confirms the court booking",
+          "explanation": "True. This says what the story must do to be accepted."
+        },
+        {
+          "key": "c",
+          "text": "An expired card is rejected and the booking stays unpaid",
+          "explanation": "True. This says what the story must do to be accepted."
+        },
+        {
+          "key": "d",
+          "text": "Evaluate and choose a payment gateway library",
+          "explanation": "False. Choosing a library describes how to build the story, so it is a task."
+        },
+        {
+          "key": "e",
+          "text": "A receipt for the amount paid is emailed to the member",
+          "explanation": "True. This says what the story must do to be accepted."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Mike Cohn: acceptance criteria are \"notes about what the story must do in order for the product owner to accept it as complete\" (like \"Can log in through Facebook\"). Designing tables and choosing libraries are tasks: they describe how the story will be implemented, are defined by the people doing the technical work and are estimated in hours.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A coastal-weather app has this class and unit test:\n\n```java\n@Component\npublic class TideAlertService {\n    @Autowired\n    private TideFeedClient feedClient;\n    @Autowired\n    private PushSender pushSender;\n\n    public void alertIfHighTide(String beach) {\n        if (feedClient.heightAt(beach) > 3.5) {\n            pushSender.send(beach + \": high tide warning\");\n        }\n    }\n}\n```\n\n```java\n@Test\nvoid sendsWarningForHighTide() {\n    TideAlertService service = new TideAlertService();\n    service.alertIfHighTide(\"Changi\");   // throws NullPointerException\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The test fails because field injection cannot be used without the container: `new` leaves both fields null",
+          "explanation": "True. Field injection cannot be used without the container, so `new` leaves the fields null."
+        },
+        {
+          "key": "b",
+          "text": "Replacing each `@Autowired` with `@Inject` on the fields lets the test hand mock objects to the service",
+          "explanation": "False. `@Inject` is only the JSR-330 equivalent; it is still field injection."
+        },
+        {
+          "key": "c",
+          "text": "With constructor injection, the test could create the service with mock `TideFeedClient` and `PushSender` objects",
+          "explanation": "True. Constructor injection makes testing with mocks easy."
+        },
+        {
+          "key": "d",
+          "text": "With constructor injection, both fields could be declared `final`, so the object is immutable",
+          "explanation": "True. Constructor injection allows final fields."
+        },
+        {
+          "key": "e",
+          "text": "Field injection protects the class from collecting too many dependencies, since each one needs its own annotation",
+          "explanation": "False. The lecture warns that field injection makes it too easy to add dependencies."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Field injection has no way of instantiating the class with all its required dependencies, so it can't be used without the container. `@Inject` is only the JSR-330 equivalent of `@Autowired`; it is still field injection. Constructor injection makes unit testing with mocks easy (the `Car(mockedDriver)` example) and allows final fields. The lecture warns that field injection makes it \"too easy to add dependencies\" (single responsibility violation).",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A marathon organiser's backlog has this story: \"As a runner, I want to register for the race using a React form that calls a stored procedure to write to the `registrations` table in PostgreSQL.\" The developers complain that the story already fixes how it must be built. Which INVEST property does it break most clearly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Negotiable",
+          "explanation": "Correct. The story fixes the implementation, so it is not open to conversation."
+        },
+        {
+          "key": "b",
+          "text": "Independent",
+          "explanation": "Wrong. Nothing says the story depends on other stories."
+        },
+        {
+          "key": "c",
+          "text": "Estimable",
+          "explanation": "Wrong. The team can still size the story."
+        },
+        {
+          "key": "d",
+          "text": "Valuable",
+          "explanation": "Wrong. The story still has value to runners."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Negotiable: a story is \"not a contract, it's a reminder to have conversations\", with flexible implementation choices. The lecture also warns that giving too much implementation detail early causes a loss of creativity. The story still has value to runners and can be sized.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A hawker centre's food-ordering app is a monolith: menus, payments, the order queue and the user interface are in one code base on one server with one database. During the lunch peak, only the order queue is overloaded. Which statement matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Only the order queue needs scaling, and a monolith lets you scale one of its functions on its own",
+          "explanation": "Wrong. A monolith cannot scale one function; the entire app has to be scaled."
+        },
+        {
+          "key": "b",
+          "text": "Scaling is a deployment matter only, so moving to microservices would not change how the app scales",
+          "explanation": "Wrong. Microservices can be scaled independently, so the architecture does change scaling."
+        },
+        {
+          "key": "c",
+          "text": "The entire app has to be scaled; as its own microservice, the order queue could be scaled independently",
+          "explanation": "Correct. A microservice can be scaled on its own."
+        },
+        {
+          "key": "d",
+          "text": "The order queue could become a microservice, but all microservices must share one database to stay consistent",
+          "explanation": "Wrong. In the lecture's diagram each microservice has its own database."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "In a monolith it is \"not possible to scale a function: the entire app has to be scaled\". A microservice implements one functionality and, being loosely coupled, can be implemented, changed, deployed and scaled independently. In the lecture's diagram each microservice has its own database.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A laundromat app is already live, with real customers checking which washers are free. The team adds this backlog item:\n\n> WHAT: set up an alert when more than 5% of washer-status requests fail within 10 minutes.\n>\n> WHY: to spot outages before customers report them.\n\nWhich statements are **incorrect**?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is not a proper backlog item, because every PBI must use the \"As a ..., I want ..., so that ...\" form",
+          "explanation": "True. This is incorrect: the story structure is not mandatory for Ops items."
+        },
+        {
+          "key": "b",
+          "text": "It is a valid backlog item even though it has no user perspective",
+          "explanation": "False. This is correct: Ops items can use \"what, and why\" with no user perspective."
+        },
+        {
+          "key": "c",
+          "text": "The same need could instead be added as a technical task inside a user story",
+          "explanation": "False. This is correct: Ops needs can be technical tasks inside user stories."
+        },
+        {
+          "key": "d",
+          "text": "Since the app is already live with real users, the backlog may hold more Ops stories like this one",
+          "explanation": "False. This is correct: a live product may have more Ops stories."
+        },
+        {
+          "key": "e",
+          "text": "Ops items should wait until a product is in production, so a new project's first sprints need none",
+          "explanation": "True. This is incorrect: Ops requirements belong in the backlog from the very first phases."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "Ops requirements can be stories on their own in a \"what, and why\" format with no user perspective, or technical tasks inside user stories; the story structure is not mandatory. Ops requirements belong in the backlog \"from the very first phases\", and a product already live with actual users may have more Ops stories. Monitoring and alerts are on the lecture's list.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A yoga studio is designing its public booking API. Which endpoint designs follow the lecture's REST best practices?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`GET /v1/classes/{classId}/bookings` to list the bookings of one class",
+          "explanation": "True. Logical nesting for a child resource, with nouns and a version."
+        },
+        {
+          "key": "b",
+          "text": "`POST /v1/createBooking` to create a new booking",
+          "explanation": "False. `createBooking` puts a verb in the path; use `POST /v1/bookings`."
+        },
+        {
+          "key": "c",
+          "text": "`GET /v1/bookings/{bookingId}/cancel` to cancel a booking",
+          "explanation": "False. `cancel` is a verb, and a GET must never change the resource."
+        },
+        {
+          "key": "d",
+          "text": "`PUT /v1/bookings/{bookingId}` to update an existing booking",
+          "explanation": "True. PUT is the right verb to update a resource."
+        },
+        {
+          "key": "e",
+          "text": "`GET /v1/studios/{studioId}/classes/{classId}/bookings/{bookingId}/instructor` to get the instructor of a booking",
+          "explanation": "False. Two or more levels of nesting is too much."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Use nouns for resources, logical nesting for child resources (like `/books/{bookId}/reviews`), the correct verb for each action (PUT updates, DELETE removes) and the major version at the start of the path. `createBooking` and `cancel` put verbs in the path, and a GET that cancels breaks \"safe\" (GET should never change the resource). Two or more levels of nesting is too much; return the instructor's id in the JSON instead.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "During planning poker for a ferry-ticket app, the story \"Refund a cancelled trip\" comes up. Mei, the senior developer, says: \"If I take it, it's 3 points. If one of our new hires takes it, it's 8. Let's wait until we know who will do it.\" What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Wait, because story points should reflect the speed of the person who will do the story",
+          "explanation": "Wrong. Story points are relative and estimated as a team, not for one person."
+        },
+        {
+          "key": "b",
+          "text": "Let the product owner choose the number, because she is the one who accepts the story",
+          "explanation": "Wrong. The product owner should not estimate."
+        },
+        {
+          "key": "c",
+          "text": "Size it in hours for the new hires, because story points work only for experienced developers",
+          "explanation": "Wrong. Story points do not depend on experience; tasks are sized in hours later."
+        },
+        {
+          "key": "d",
+          "text": "Estimate it now as a team, since no one knows yet who will do it and points are relative",
+          "explanation": "Correct. No one knows yet who will do it, and points are relative."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Story points are relative units, estimated as a team against other stories. \"We don't know who will work on the story yet\"; the story can later be divided into tasks owned by individuals. The customer or product owner should not estimate.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A school canteen's e-wallet app runs on a REST API. When a response is slow, the mobile client times out and automatically sends the same request again. Based on the lecture's HTTP methods table, which requests give the same result whether they are sent once or several times in a row?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`POST /v1/wallets/88/topups` with the body `{\"amount\": 20}`",
+          "explanation": "False. POST is not idempotent; each resend adds another top-up."
+        },
+        {
+          "key": "b",
+          "text": "`GET /v1/wallets/88`",
+          "explanation": "True. GET is idempotent."
+        },
+        {
+          "key": "c",
+          "text": "`PUT /v1/wallets/88/limit` with the body `{\"daily\": 15}`",
+          "explanation": "True. PUT is idempotent."
+        },
+        {
+          "key": "d",
+          "text": "`DELETE /v1/wallets/88/cards/2`",
+          "explanation": "True. DELETE is idempotent."
+        },
+        {
+          "key": "e",
+          "text": "`POST /v1/wallets` with the body `{\"studentId\": \"S1234\"}`",
+          "explanation": "False. POST is not idempotent; each resend could add another wallet."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "Idempotent means \"a method call can be made once or several times in a row with the same result\". GET, PUT and DELETE are idempotent; POST (create resource) is not, so each resent POST could add another top-up or another wallet.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A hostel-booking team first estimated the epic \"A traveller can book a hostel bed\" at 20 points. It then split the epic into five stories (search beds by date and area, view room photos, pay a deposit, cancel a booking, receive a confirmation email), which were estimated at 29 points in total. Which statements match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The split must be wrong, because the stories of an epic must add up to the epic's estimate",
+          "explanation": "False. The sum of the stories need not equal the epic's estimate."
+        },
+        {
+          "key": "b",
+          "text": "The team should re-estimate the smaller stories until they total 20 points again",
+          "explanation": "False. There is no need to force the totals to match."
+        },
+        {
+          "key": "c",
+          "text": "The totals need not match; the larger an estimate, the less the team knew about the story",
+          "explanation": "True. Larger estimates mean the team knew less."
+        },
+        {
+          "key": "d",
+          "text": "Splitting further into stories such as \"A traveller can view the bed's locker number\" would improve the backlog",
+          "explanation": "False. This is the lecture's example of a story split too small."
+        },
+        {
+          "key": "e",
+          "text": "The epic is kept in the backlog after it is split, not deleted",
+          "explanation": "True. Do not delete the epic after splitting."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "\"The sum of estimates for individual stories doesn't need to equal the estimate of the initial (large) story or epic\", and \"the estimates get larger -> we know less about them\". \"Do not delete the epic after splitting.\" A story like \"A user can view the salary\" is the lecture's example of a story split too small.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "After a client posts a trail review, a hiking app's API returns this response:\n\n```\nHTTP/1.1 201 Created\nContent-Type: application/json\n\n{\n  \"id\": 57,\n  \"trail\": \"MacRitchie\",\n  \"rating\": 4,\n  \"tags\": [\"shady\", \"muddy\"],\n  \"photo\": null\n}\n```\n\nWhich statements are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The first line is the status line: HTTP version, status code and status text",
+          "explanation": "True. A response starts with the status line."
+        },
+        {
+          "key": "b",
+          "text": "`201 Created` shows that the request was a `GET` that retrieved an existing review",
+          "explanation": "False. 201 means a resource was created, as with `POST`."
+        },
+        {
+          "key": "c",
+          "text": "`\"photo\": null` is valid JSON, because null is an allowed value",
+          "explanation": "True. null is an allowed JSON value."
+        },
+        {
+          "key": "d",
+          "text": "The order of `\"shady\"` and `\"muddy\"` carries no meaning, because square brackets hold an unordered set",
+          "explanation": "False. Square brackets hold an ordered list."
+        },
+        {
+          "key": "e",
+          "text": "The blank line separates the headers from the body",
+          "explanation": "True. A blank line separates the headers from the body."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "A response has a status line (HTTP-version status-code status-text), headers and an optional body after a blank line. 201 means a resource was created, as in the lecture's `POST /books` example. JSON values can be a number, string, Boolean, array, object or null; square brackets hold an ordered list of values.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "On day 4 of a two-week sprint, the product owner of a bubble-tea loyalty app asks the team to add a \"free drink on your birthday\" feature right away, because marketing wants it. What does the lecture say?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Keep it out of this sprint: the sprint goal does not change, so it goes to the product backlog for later",
+          "explanation": "Correct. No features are added during a sprint; new items go to the product backlog."
+        },
+        {
+          "key": "b",
+          "text": "Add it now, since the product owner owns the backlog and can change the sprint's scope at any time",
+          "explanation": "Wrong. The product owner cannot force the sprint's scope."
+        },
+        {
+          "key": "c",
+          "text": "Add it now, and skip the sprint review so that the extra work still fits within the time-box",
+          "explanation": "Wrong. The sprint goal does not change, and skipping the review does not fix that."
+        },
+        {
+          "key": "d",
+          "text": "Add it now, and let the team work overtime so the sprint's other stories are not affected",
+          "explanation": "Wrong. No features are added during a sprint, overtime or not."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Sprint planning slide: \"Sprint goal does not change: no features added during a sprint.\" The team decides how much to do in each sprint, not forced by the product owner. New items go to the product backlog and can be picked at the next sprint planning.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "`StepGoalTracker` counts steps from the phone's sensor. If a `WearableSync` bean is available, it also merges in data from a smartwatch, but it must work fully when there is none. Which dependency injection variant fits `WearableSync` best, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Constructor-based, since every dependency must be provided (not null) when the class is created",
+          "explanation": "Wrong. Constructor injection is for required dependencies."
+        },
+        {
+          "key": "b",
+          "text": "Setter-based, since it allows optional dependencies and the class still works without them",
+          "explanation": "Correct. Setter injection allows optional dependencies."
+        },
+        {
+          "key": "c",
+          "text": "Field injection, since it is the only variant in which a dependency is allowed to be missing",
+          "explanation": "Wrong. Setter injection, not field injection, is the variant for optional dependencies."
+        },
+        {
+          "key": "d",
+          "text": "No injection: the tracker should call `new WearableSync()` itself, so that the field is never null",
+          "explanation": "Wrong. Creating the dependency with `new` is the tight coupling DI replaces."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Setter-based injection \"allow[s] optional dependencies: the class should be able to function even when dependencies are not provided\". Constructor injection is for required dependencies, which must all be provided. Creating the dependency with `new` is the tightly coupled code that DI replaces.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which of these belong to the sprint review, rather than to the sprint retrospective?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Asking \"What could have been better?\"",
+          "explanation": "False. This is a retrospective question."
+        },
+        {
+          "key": "b",
+          "text": "Listing issues to escalate",
+          "explanation": "False. This is a retrospective question."
+        },
+        {
+          "key": "c",
+          "text": "A functional demo with invited users, followed by a discussion of backlog priorities",
+          "explanation": "True. The sprint review is a functional demo, then backlog discussion."
+        },
+        {
+          "key": "d",
+          "text": "A slide presentation that summarizes the sprint's progress",
+          "explanation": "False. The sprint review has no slides or presentation."
+        },
+        {
+          "key": "e",
+          "text": "Asking \"What went well?\"",
+          "explanation": "False. This is a retrospective question."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The sprint review at the end of each sprint can invite users for a functional demo, \"no slide/presentation\", and the discussion that follows considers needs for backlog prioritization. \"What went well?\", \"What could have been better?\", \"Things to try?\" and \"Issues to escalate?\" are the retrospective questions.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Spring and Spring Boot match the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Spring Core is a DI (IoC) container, the app context, which creates and manages components (beans)",
+          "explanation": "True. Spring Core's app context creates and manages beans."
+        },
+        {
+          "key": "b",
+          "text": "Spring Boot starter dependencies are grouped by capability, such as web or security, not by specific library versions",
+          "explanation": "True. Starters are grouped by capability, so you don't worry about versions."
+        },
+        {
+          "key": "c",
+          "text": "`@Repository` marks a servlet controller, while `@Controller` marks a data-access class",
+          "explanation": "False. It is the other way round: `@Controller` is a servlet controller and `@Repository` is for data access."
+        },
+        {
+          "key": "d",
+          "text": "Spring's DI can be configured with XML files or Java annotations, though auto-configuration is usually used",
+          "explanation": "True. DI can be configured with XML or annotations; auto-config is usual."
+        },
+        {
+          "key": "e",
+          "text": "If a library is on the classpath, Spring Boot will normally auto-configure a corresponding bean",
+          "explanation": "True. Spring Boot auto-configures beans for libraries on the classpath."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "The Spring app context creates and manages beans; DI is configured through XML files or Java annotations, and auto-config is usually used. Starters give transitive dependency resolution, grouped by capability, so you don't need to worry about versions. `@Controller` is a servlet controller and `@Repository` is for data access.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A product owner plans the MVP of a night-market stall finder app and sorts its features with the MoSCoW rules. Which pairings match the lecture's definitions?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Showing stalls on a map, which the app cannot work without → Must have",
+          "explanation": "True. Must have: fundamental to the system."
+        },
+        {
+          "key": "b",
+          "text": "A dark-mode theme, to be left out if there is not enough time → Should have",
+          "explanation": "False. Leave it out if there is not enough time is Could have."
+        },
+        {
+          "key": "c",
+          "text": "Saving favourite stalls: important, but users can take screenshots as a workaround for now → Should have",
+          "explanation": "True. Should have: important, but with short-term workarounds."
+        },
+        {
+          "key": "d",
+          "text": "In-app ordering, agreed to be left for a later release → Won't have this time",
+          "explanation": "True. Won't have this time: can be included later."
+        },
+        {
+          "key": "e",
+          "text": "Push notifications, dropped for good and never to be built → Won't have this time",
+          "explanation": "False. Won't have this time does not mean never."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Must have: fundamental to the system. Should have: important, but can have short-term workarounds. Could have: leave them out if not enough time (the dark-mode theme). Won't have this time: can be included later, so it does not mean \"never\".",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team's coding-agent loop is triggered by a cloud schedule every night. A skill scans failing CI runs and open issues for work, each fix is handed to an agent in its own worktree, and a separate evaluator runs the tests and rejects bad fixes. Yet every night the loop starts from zero: it re-diagnoses the same flaky test it already analysed the night before, and opens a duplicate pull request. Which failure from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Blind loop: the discovery move is missing",
+          "explanation": "Wrong. Discovery is present: a skill scans for work."
+        },
+        {
+          "key": "b",
+          "text": "Amnesiac loop: the persistence move is missing",
+          "explanation": "Correct. The loop forgets its work and redoes it, so persistence is missing."
+        },
+        {
+          "key": "c",
+          "text": "Nodding loop: the verification move is missing",
+          "explanation": "Wrong. Verification is present: an evaluator runs the tests."
+        },
+        {
+          "key": "d",
+          "text": "Manual loop: the scheduling move is missing",
+          "explanation": "Wrong. Scheduling is present: a cloud trigger runs it nightly."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Persistence means writing state outside the conversation (memory: state on disk; \"the agent forgets, the repo doesn't\"). Without it you get the amnesiac loop, which \"forgets its work and redoes it each morning\". Discovery (the skill), handoff (worktrees), verification (evaluator) and scheduling (cloud trigger) are all present.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which sequence matches the lecture's Wideband Delphi estimation process for one story?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Select a story → each writes an estimate → Q&A with the customer → estimates shown → take the average",
+          "explanation": "Wrong. The Q&A comes before the estimates, and estimates are not averaged."
+        },
+        {
+          "key": "b",
+          "text": "Select a story → customer states an estimate → Q&A with developers → each adjusts it → keep the majority",
+          "explanation": "Wrong. The customer does not estimate, and there is no majority vote."
+        },
+        {
+          "key": "c",
+          "text": "Select a story → Q&A with the customer → each writes an estimate → all shown → high and low explain → re-estimate",
+          "explanation": "Correct. This is the lecture's Wideband Delphi sequence."
+        },
+        {
+          "key": "d",
+          "text": "Select a story → Q&A with the customer → estimates given aloud one by one → repeat for as many rounds as needed",
+          "explanation": "Wrong. Estimates are written down and shown together, with no more than 3 rounds."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Customer and developers gather; a story is selected; developers ask questions and the customer answers; after the Q&A each estimator writes down an estimate, then shows it to all. The high and low estimators explain, the group discusses, and another round follows, with no more than 3 rounds, until consensus.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A team adds an evaluator to its coding-agent loop. Which evaluator designs follow the lecture's \"Generator vs. Evaluator\" advice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The generator re-reads its own diff with a stricter prompt: \"be very critical of your own work\"",
+          "explanation": "False. An agent grading its own work praises it; the fix is structural, not better wording."
+        },
+        {
+          "key": "b",
+          "text": "A separate agent, told to assume the code is broken until proven otherwise",
+          "explanation": "True. A separate evaluator defaults to doubt."
+        },
+        {
+          "key": "c",
+          "text": "An evaluator whose approval merges the change straight to production, so no human has to look",
+          "explanation": "False. The evaluator verifies by acting."
+        },
+        {
+          "key": "d",
+          "text": "An evaluator that runs the tests and clicks through the UI, instead of only reading the code",
+          "explanation": "True. The final call goes to a fresh model."
+        },
+        {
+          "key": "e",
+          "text": "The final \"done?\" call is handed to a fresh model",
+          "explanation": "True. A human still owns the final call."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "An agent grading its own work praises it, and \"the fix is structural, not better wording\": a separate evaluator that defaults to doubt, verifies by acting, and hands the final \"done?\" call to a fresh model. The maker and the checker must differ, and a human still owns the final call.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "The product owner of a plant nursery's delivery app uses an AI assistant to draft 30 user stories in an hour. Which statements are **incorrect**, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The AI can help split epics and suggest acceptance criteria and edge cases for the stories",
+          "explanation": "False. This is correct: AI can help draft and refine stories."
+        },
+        {
+          "key": "b",
+          "text": "Since the AI wrote the stories in INVEST form, they can go into a sprint without checking with the PO",
+          "explanation": "True. This is incorrect: each story must be validated with the product owner."
+        },
+        {
+          "key": "c",
+          "text": "The AI may invent plausible but wrong needs, because it does not know the nursery's context",
+          "explanation": "False. This is correct: AI does not know the context and can invent wrong needs."
+        },
+        {
+          "key": "d",
+          "text": "The AI's suggested story points can replace planning poker, since points are the same for every team",
+          "explanation": "True. This is incorrect: story points encode the team's context."
+        },
+        {
+          "key": "e",
+          "text": "With AI drafts available, conversations with real customers and nursery staff become optional",
+          "explanation": "True. This is incorrect: the value is in the conversation with real users."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "AI helps draft and refine (draft stories, split epics, suggest acceptance criteria and edge cases, rewrite into INVEST form), but not elicit. The value is in the conversation with real users and stakeholders, and each story must be validated with the product owner. Story points encode the team's context: \"don't outsource the conversation\". Otherwise \"AI makes it easier to build the wrong thing faster\".",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A property website adds an LLM feature that summarizes each listing, using a third-party model. Which pairings of problem and response follow the lecture's trade-offs for shipping an AI feature?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The monthly bill grew after whole listing histories went into every prompt → trim prompts and cache",
+          "explanation": "True. You pay per token, so trim prompts and cache."
+        },
+        {
+          "key": "b",
+          "text": "Prompts include owners' NRIC and phone numbers → redact the personal data, or self-host for sensitive data",
+          "explanation": "True. Never send personal data to third-party models."
+        },
+        {
+          "key": "c",
+          "text": "Summaries sometimes come back as plain text instead of JSON → no fix needed, since the same prompt gives the same format",
+          "explanation": "False. Outputs vary run to run, so validate and parse them."
+        },
+        {
+          "key": "d",
+          "text": "The LLM API is down for an hour → degrade gracefully, e.g. show the listing without its summary",
+          "explanation": "True. Degrade gracefully when the API fails."
+        },
+        {
+          "key": "e",
+          "text": "Users wait several seconds for each summary → remove the timeout, so that slow calls can never fail",
+          "explanation": "False. Use timeouts, retries and fallbacks for latency."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Cost: you pay per token, so trim prompts and cache. Privacy: never send personal data (PII) to third-party models; redact or self-host. Reliability: outputs vary run to run, so validate and parse them, and degrade gracefully when the API fails. Latency: use streaming, timeouts, retries and fallbacks.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    }
+  ]
+}

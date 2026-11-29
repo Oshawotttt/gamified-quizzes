@@ -1,0 +1,3295 @@
+{
+  "version": 1,
+  "title": "potato_monkey1",
+  "questions": [
+    {
+      "type": "single",
+      "stem": "A team follows a detailed waterfall plan exactly. Every phase is signed off on time, yet the released system does not meet the business need. Which problem from the lecture does this illustrate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Story points slowly changing meaning during estimation",
+          "explanation": "Wrong. Story-point drift is an estimation issue, not a well-run plan that misses the business need."
+        },
+        {
+          "key": "b",
+          "text": "Divergent code styles caused by independent prompting",
+          "explanation": "Wrong. Divergent code styles come from independent AI prompting, not from following a waterfall plan."
+        },
+        {
+          "key": "c",
+          "text": "Achieving failure: a plan executed well that leads to nowhere",
+          "explanation": "Correct. Every phase was done on plan, yet the result misses the need: this is \"achieving failure\"."
+        },
+        {
+          "key": "d",
+          "text": "Operations becoming the bottleneck once development is streamlined",
+          "explanation": "Wrong. The operations bottleneck appears when development speeds up, not when a plan misses the need."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The lecture calls this \"the lethal problem of achieving failure\". Waterfall's strength is following a plan; its weakness is that people cannot predict every need up front.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about iterative and incremental processes are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each iteration produces an executable release",
+          "explanation": "True. Each iteration runs its own plan, code, build, test and release steps and ends in a release."
+        },
+        {
+          "key": "b",
+          "text": "They handle uncertainty better than waterfall, which assumes the plan is clear from the start",
+          "explanation": "True. Iterative processes break requirements into subsets, while waterfall assumes everything can be planned up front."
+        },
+        {
+          "key": "c",
+          "text": "All requirements must be fixed before the first iteration starts",
+          "explanation": "False. Fixing all requirements first is the waterfall assumption."
+        },
+        {
+          "key": "d",
+          "text": "Testing is done once, after the final iteration",
+          "explanation": "False. Every iteration runs its own test step."
+        },
+        {
+          "key": "e",
+          "text": "Each iteration adds an increment of the system, building only as much as is needed right now",
+          "explanation": "True. Each iteration builds one increment from a subset of the requirements."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "Requirements are broken into subsets, and every iteration runs its own plan, code, build, test and release steps. Fixing all requirements first is the waterfall assumption.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which value is written correctly in the Agile Manifesto's \"X over Y\" form?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Individuals and interactions over processes and tools",
+          "explanation": "Correct. This is one of the manifesto's values, in the right order."
+        },
+        {
+          "key": "b",
+          "text": "Contract negotiation over customer collaboration",
+          "explanation": "Wrong. The manifesto values customer collaboration over contract negotiation; this reverses the pair."
+        },
+        {
+          "key": "c",
+          "text": "Comprehensive documentation over working software",
+          "explanation": "Wrong. The manifesto values working software over comprehensive documentation; this reverses the pair."
+        },
+        {
+          "key": "d",
+          "text": "Following a plan over responding to change in requirements",
+          "explanation": "Wrong. The manifesto values responding to change over following a plan; this reverses the pair."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The manifesto values individuals and interactions, working software, customer collaboration and responding to change more. The other options reverse the pairs.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about Extreme Programming (XP) is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It is the most used agile method in the State of Agile report",
+          "explanation": "Wrong. The State of Agile chart shows XP at 1%; Scrum is the most used at 66%."
+        },
+        {
+          "key": "b",
+          "text": "It takes known, good practices to extreme levels and needs a high level of discipline",
+          "explanation": "Correct. XP takes good practices such as TDD, pairing, refactoring and CI to extreme levels."
+        },
+        {
+          "key": "c",
+          "text": "It replaces continuous integration with one integration at the end of each release",
+          "explanation": "Wrong. CI is one of the practices XP takes to the extreme."
+        },
+        {
+          "key": "d",
+          "text": "It focuses mainly on project management, while Scrum focuses on engineering practices",
+          "explanation": "Wrong. This is reversed: Scrum is the project-management flavour and XP is practice-heavy."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "XP is programmer-centric and practice-heavy (TDD, pairing, refactoring, CI). Scrum is the project-management flavour. The State of Agile chart shows Scrum at 66% and XP at 1%.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "An on-call engineer restores a crashed payment service within minutes. The following week, the team runs a root cause analysis so that the crash does not happen again. How does the lecture classify these two activities?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Both are development tasks that belong in sprint planning",
+          "explanation": "Wrong. Incident management and root cause analysis are operations activities, not sprint-planning tasks."
+        },
+        {
+          "key": "b",
+          "text": "Restoring the service is proactive; the root cause analysis is reactive",
+          "explanation": "Wrong. This is reversed: restoring service is reactive and finding causes is proactive."
+        },
+        {
+          "key": "c",
+          "text": "Both are proactive defences against data theft and DDoS attacks",
+          "explanation": "Wrong. Neither activity is about data theft or DDoS defence; they are incident management."
+        },
+        {
+          "key": "d",
+          "text": "Restoring the service is reactive; the root cause analysis is proactive",
+          "explanation": "Correct. Restoring normal service fast is reactive; preventing future incidents through root cause analysis is proactive."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Incident management restores normal service as fast as possible (reactive) and identifies actual and potential causes to prevent future incidents (proactive), using root cause analysis.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what happened as development teams became more streamlined with agile processes?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Manual deployment became less error-prone",
+          "explanation": "Wrong. Manual deployment still led to human errors in production."
+        },
+        {
+          "key": "b",
+          "text": "Security engineers began to outnumber developers",
+          "explanation": "Wrong. The lecture does not say this; security staff are outnumbered by developers."
+        },
+        {
+          "key": "c",
+          "text": "Testing moved entirely into the operations team",
+          "explanation": "Wrong. The lecture does not say this; Dev and Ops worked in isolation and Ops became the bottleneck."
+        },
+        {
+          "key": "d",
+          "text": "Operations became the bottleneck",
+          "explanation": "Correct. As Dev sped up, Ops, working on a separate timeline, became the bottleneck."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Dev and Ops worked in isolation with separate timelines; as Dev sped up, Ops became the bottleneck. Manual deployment still led to human errors in production.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "On the DevSecOps \"shift left\" slide, which pairings of SDLC phase and tool are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Build: OWASP Dependency-Check and SonarQube for component and static analysis",
+          "explanation": "True. OWASP Dependency-Check and SonarQube are the Build-phase tools."
+        },
+        {
+          "key": "b",
+          "text": "Release: Gerrit and PMD for code reviews and static code analysis",
+          "explanation": "False. Gerrit and PMD belong to Code, not Release."
+        },
+        {
+          "key": "c",
+          "text": "Plan: Imperva RASP to monitor live applications for attacks",
+          "explanation": "False. Imperva RASP belongs to Operate, not Plan."
+        },
+        {
+          "key": "d",
+          "text": "Test: OWASP ZAP for dynamic application security testing",
+          "explanation": "True. OWASP ZAP is the Test-phase tool for dynamic security testing."
+        },
+        {
+          "key": "e",
+          "text": "Deploy: Chaos Monkey to simulate real-world events such as crashed servers",
+          "explanation": "True. Chaos Monkey is the Deploy-phase tool."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "Imperva RASP belongs to Operate (monitoring live apps). Gerrit and PMD belong to Code. Release is about proper configuration values such as API keys, with tools like Ansible, Chef and Docker.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Security staff are outnumbered by developers at a ratio of about 100 to 1. According to the lecture, what happens if security is not part of a DevOps team?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The operations team writes all security tests in the Plan phase",
+          "explanation": "Wrong. The lecture does not say Ops writes all security tests; the risk is a sign-off gate at the end."
+        },
+        {
+          "key": "b",
+          "text": "Each team must hire a security engineer before it may release",
+          "explanation": "Wrong. Hiring rules are not the issue; with security outside the team it becomes a sign-off gate."
+        },
+        {
+          "key": "c",
+          "text": "Security plays a gateway role, signing off work after the team is done",
+          "explanation": "Correct. Without security in the team, security becomes a gate that signs off work at the end."
+        },
+        {
+          "key": "d",
+          "text": "Security testing can be skipped, because shift left already covered it",
+          "explanation": "Wrong. Shift left does not let security be skipped; it brings security into the team's own process."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "A sign-off gate at the end is not in line with DevOps principles. A DevSecOps team should integrate security practices into its own process.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement matches the lecture's view of AI across the SDLC?",
+      "options": [
+        {
+          "key": "a",
+          "text": "AI speeds up the Plan phase the most, so planning becomes the new bottleneck",
+          "explanation": "Wrong. The Code phase gets the biggest speedup, not Plan."
+        },
+        {
+          "key": "b",
+          "text": "AI does not remove phases or hand-offs; a weak process just fails faster",
+          "explanation": "Correct. AI keeps the phases and hand-offs; a weak process just gives a faster mess."
+        },
+        {
+          "key": "c",
+          "text": "With AI, coordination and operations stop being constraints",
+          "explanation": "Wrong. The bottleneck moves downstream to review, integration, security and deployment."
+        },
+        {
+          "key": "d",
+          "text": "AI can take over the validation of requirements from humans",
+          "explanation": "Wrong. Validation stays human."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The Code phase gets the biggest speedup, so the bottleneck moves downstream to review, integration, security and deployment. \"Automating a mess only gives you a faster mess.\" Validation stays human.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which mappings from familiar practices to AI-DLC terms are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sprint (2-4 weeks) → bolt, a cycle of hours or days",
+          "explanation": "True. A bolt is the AI-DLC cycle that maps to a sprint."
+        },
+        {
+          "key": "b",
+          "text": "Requirements workshop → Mob Construction",
+          "explanation": "False. A requirements workshop maps to Mob Elaboration."
+        },
+        {
+          "key": "c",
+          "text": "Definition of done → post-conditions that the output must pass",
+          "explanation": "True. Post-conditions play the role of the definition of done."
+        },
+        {
+          "key": "d",
+          "text": "Pair programming → Mob Elaboration",
+          "explanation": "False. Pair programming maps to Mob Construction."
+        },
+        {
+          "key": "e",
+          "text": "Daily standup → halting conditions",
+          "explanation": "False. Halting conditions are iteration and token limits inside a stage, not a meeting."
+        }
+      ],
+      "answer": [
+        "a",
+        "c"
+      ],
+      "explanation": "Requirements workshop maps to Mob Elaboration and pair programming maps to Mob Construction. Halting conditions are iteration and token limits inside a stage, not a meeting.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "single",
+      "stem": "Inside an AI-DLC stage, the generate → verify → fix loop reaches its iteration or token limit without passing its post-conditions. What should happen next?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The loop restarts automatically with a higher token limit",
+          "explanation": "Wrong. Halting conditions stop the loop; they do not restart it with a bigger budget."
+        },
+        {
+          "key": "b",
+          "text": "The output is released anyway, since the limit shows enough effort",
+          "explanation": "Wrong. Output that fails its post-conditions is escalated, not released."
+        },
+        {
+          "key": "c",
+          "text": "The post-conditions are relaxed until the output passes",
+          "explanation": "Wrong. The post-conditions are not relaxed; the work goes to a human."
+        },
+        {
+          "key": "d",
+          "text": "The loop stops and the problem is escalated to a human",
+          "explanation": "Correct. Halting conditions stop runaway loops and the work is escalated to a human."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Halting conditions stop runaway loops, then the work is escalated to a human. Where checks cannot be automated, humans still validate.",
+      "source": "from course: indexed-mds/quiz1/01-Software Processes.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A product owner is building the product backlog for a gym-booking app. Which items belong in it, based on the lecture's examples?",
+      "options": [
+        {
+          "key": "a",
+          "text": "\"As a member, I want to book a spin class so that I get a spot\"",
+          "explanation": "True. A feature written as a user story is a backlog item."
+        },
+        {
+          "key": "b",
+          "text": "\"The software will be written in Java\"",
+          "explanation": "False. The programming language is an implementation decision, not a backlog item."
+        },
+        {
+          "key": "c",
+          "text": "\"The booking service will talk to PostgreSQL through a connection pool\"",
+          "explanation": "False. Talking to a database through a connection pool is an implementation decision."
+        },
+        {
+          "key": "d",
+          "text": "\"Investigate algorithms to forecast peak gym hours\"",
+          "explanation": "True. Research work is a backlog item."
+        },
+        {
+          "key": "e",
+          "text": "\"Fix the error where a cancelled class still shows as bookable\"",
+          "explanation": "True. A known defect is a backlog item."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "Features, known defects and research work are backlog items. Implementation decisions such as the language or \"talk to a database via a connection pool\" are not.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about operation (Ops) requirements in the product backlog are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "They should be added only after the first production release",
+          "explanation": "False. Ops requirements should be in the backlog from the very first phases."
+        },
+        {
+          "key": "b",
+          "text": "They can also appear as technical tasks inside user stories",
+          "explanation": "True. Ops requirements can be technical tasks inside user stories."
+        },
+        {
+          "key": "c",
+          "text": "They can be stories of their own in a \"what and why\" format, with no user perspective",
+          "explanation": "True. Ops requirements can be their own stories in a \"what and why\" format."
+        },
+        {
+          "key": "d",
+          "text": "Logging and monitoring needs are handled by operations and kept out of the backlog",
+          "explanation": "False. Monitoring and logging needs are listed as backlog material."
+        },
+        {
+          "key": "e",
+          "text": "A product that is already live with real users may have more Ops stories",
+          "explanation": "True. A live product with real users may have more Ops stories."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Ops requirements should be in the backlog from the very first phases. Monitoring, logging, availability, scaling and security needs are all listed as backlog material.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A story card reads: \"As a clinic receptionist, I want to reschedule appointments.\" The team adds the note: \"A receptionist can move an appointment to any free slot; a patient cannot.\" Which user story component is this note?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Confirmation",
+          "explanation": "Correct. The note is an acceptance criterion used to confirm the story is done."
+        },
+        {
+          "key": "b",
+          "text": "Conversation",
+          "explanation": "Wrong. The conversation is the detailed discussion behind the story, not its acceptance criteria."
+        },
+        {
+          "key": "c",
+          "text": "Card",
+          "explanation": "Wrong. The card is the story itself."
+        },
+        {
+          "key": "d",
+          "text": "Epic",
+          "explanation": "Wrong. An epic is a large story, not an acceptance criterion."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Confirmation holds the acceptance criteria used to confirm the story is done, like \"Seller can add books; viewer can't add\". The card is the story itself; the conversation is the detailed discussion behind it.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about when to add details to a user story are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "All questions about the story must be addressed before the story is completed",
+          "explanation": "True. Questions must be answered before the story is completed."
+        },
+        {
+          "key": "b",
+          "text": "Details should be added as early as possible so that estimates become exact",
+          "explanation": "False. Early details risk rework and loss of creativity."
+        },
+        {
+          "key": "c",
+          "text": "Every question about the story must be answered before work on it starts",
+          "explanation": "False. Not all questions need answers before a story starts, only before it is completed."
+        },
+        {
+          "key": "d",
+          "text": "Waiting until every answer is known is preferred, because it avoids rework",
+          "explanation": "False. Waiting for all answers causes delays."
+        },
+        {
+          "key": "e",
+          "text": "Details added far ahead of implementation have a high chance of being inaccurate",
+          "explanation": "True. Details added too early risk being inaccurate and causing rework."
+        }
+      ],
+      "answer": [
+        "a",
+        "e"
+      ],
+      "explanation": "Not all questions need answers before a story starts, only before it is completed. Waiting for all answers causes delays, and early details risk rework and loss of creativity.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A story reads \"As a shopper, I want to pay with any payment method.\" In planning poker nobody can size it, because no one knows which payment methods are meant. Which INVEST property is the story most clearly missing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Independent",
+          "explanation": "Wrong. The problem is that nobody can size the story, not that it depends on another story."
+        },
+        {
+          "key": "b",
+          "text": "Negotiable",
+          "explanation": "Wrong. The problem is that nobody can size the story, not that its details cannot be negotiated."
+        },
+        {
+          "key": "c",
+          "text": "Estimable",
+          "explanation": "Correct. Estimable means enough information is provided to size the story; here nobody can size it."
+        },
+        {
+          "key": "d",
+          "text": "Valuable",
+          "explanation": "Wrong. The problem is that nobody can size the story, not that it has no value to the shopper."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Estimable means enough information is provided to do sizing. The fix is to clarify (or split) the story so the team knows what it covers.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about story points are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Story counting means adding up the points of all stories",
+          "explanation": "False. Story counting totals the number of stories, not their points."
+        },
+        {
+          "key": "b",
+          "text": "They can measure a story's complexity, amount of work, risk and uncertainty",
+          "explanation": "True. Story points can cover complexity, amount of work, risk and uncertainty."
+        },
+        {
+          "key": "c",
+          "text": "The customer or product owner should not estimate them",
+          "explanation": "True. The customer or product owner should not estimate the points."
+        },
+        {
+          "key": "d",
+          "text": "Story points from two different teams can be compared directly",
+          "explanation": "False. Points are relative and team-dependent, so two teams' points cannot be compared."
+        },
+        {
+          "key": "e",
+          "text": "Points depend on which developer will work on the story",
+          "explanation": "False. We do not yet know who will work on a story, so points do not depend on the developer."
+        }
+      ],
+      "answer": [
+        "b",
+        "c"
+      ],
+      "explanation": "Points are relative and team-dependent (\"your team's story point is not my team's\"). We don't know who will work on a story yet. Story counting totals the number of stories, not points.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "Stories P and Q were estimated at 8 and 2 points. A new story R is estimated at 5 points. What should story triangulation check?",
+      "options": [
+        {
+          "key": "a",
+          "text": "That the points of P, Q and R add up to the epic's estimate",
+          "explanation": "Wrong. Split stories need not add up to the epic's estimate."
+        },
+        {
+          "key": "b",
+          "text": "That R is roughly larger than Q and smaller than P",
+          "explanation": "Correct. Triangulation compares R with P and Q to keep the meaning of a point stable."
+        },
+        {
+          "key": "c",
+          "text": "That R will take exactly 5 developer-days",
+          "explanation": "Wrong. Points are not days."
+        },
+        {
+          "key": "d",
+          "text": "That the product owner re-estimates R alone",
+          "explanation": "Wrong. Triangulation is a comparison between stories, not a product-owner re-estimate."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Triangulation compares a story with others to keep the meaning of a point stable. Split stories need not add up to the epic, and points are not days.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "The release backlog totals 120 story points. The team's historical velocity is 20 points per 2-week sprint. Which statement fits the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "About 6 sprints, stated as a range such as \"5-7 sprints\"",
+          "explanation": "Correct. 120 / 20 = 6 sprints, stated as a range because velocity changes."
+        },
+        {
+          "key": "b",
+          "text": "About 24 sprints, after dividing velocity by the number of developers",
+          "explanation": "Wrong. Iterations = total points / velocity; velocity is not divided by the number of developers."
+        },
+        {
+          "key": "c",
+          "text": "Exactly 6 weeks, announced as a fixed release date",
+          "explanation": "Wrong. The answer is in sprints, not weeks, and the plan should be a range, not a fixed date."
+        },
+        {
+          "key": "d",
+          "text": "Exactly 6 sprints, guaranteed, since a measured velocity does not change",
+          "explanation": "Wrong. Velocity changes with new technology or members, so 6 sprints is not guaranteed."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Number of iterations = total points / velocity = 6. The plan is an approximation: velocity changes with new technology or members, so say \"ready after 5-7 iterations\", not a fixed date.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "A release starts an iteration with 90 story points remaining. During the iteration, the team completes 30 points, changed estimates add 5 points, and new stories add 10 points. How many story points remain at the end of the iteration?",
+      "options": [
+        {
+          "key": "a",
+          "text": "45",
+          "explanation": "Wrong. 90 - 30 + 5 + 10 = 75, not 45; changes and new stories are added, not subtracted."
+        },
+        {
+          "key": "b",
+          "text": "60",
+          "explanation": "Wrong. 90 - 30 = 60 ignores the 5 points of changed estimates and the 10 points of new stories."
+        },
+        {
+          "key": "c",
+          "text": "75",
+          "explanation": "Correct. 90 - 30 + 5 + 10 = 75."
+        },
+        {
+          "key": "d",
+          "text": "85",
+          "explanation": "Wrong. 90 - 30 + 5 + 10 = 75, not 85."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "End = start - completed + changed estimates + new stories = 90 - 30 + 5 + 10 = 75. This is why a project burndown may not show the true speed of the team.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about release planning are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The development team alone decides which stories go into the release",
+          "explanation": "False. The product owner prioritizes, with the dev team's help."
+        },
+        {
+          "key": "b",
+          "text": "An MVP should contain every feature the stakeholders asked for",
+          "explanation": "False. An MVP has just enough features for early customers to give feedback."
+        },
+        {
+          "key": "c",
+          "text": "Backbone items (epics) usually do not need to be prioritized",
+          "explanation": "True. Backbone items (epics) usually do not need to be prioritized."
+        },
+        {
+          "key": "d",
+          "text": "The top-level walking-skeleton stories describe an MVP with end-to-end functionality",
+          "explanation": "True. The walking skeleton describes an MVP with end-to-end functionality."
+        },
+        {
+          "key": "e",
+          "text": "\"Won't have this time\" items are removed from the product for good",
+          "explanation": "False. \"Won't have this time\" items can be included later."
+        }
+      ],
+      "answer": [
+        "c",
+        "d"
+      ],
+      "explanation": "The product owner must prioritize, with the dev team's help. \"Won't have this time\" items can be included later. An MVP has just enough features for early customers to give feedback.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which description matches the sprint review in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A meeting where the product owner assigns tasks to developers for the next sprint",
+          "explanation": "Wrong. The team, not the product owner, decides how much to do."
+        },
+        {
+          "key": "b",
+          "text": "A 15-minute daily meeting where each member answers the same three questions about progress",
+          "explanation": "Wrong. This describes the daily standup."
+        },
+        {
+          "key": "c",
+          "text": "A meeting where the team asks what went well, what could be better and what to try",
+          "explanation": "Wrong. This describes the retrospective."
+        },
+        {
+          "key": "d",
+          "text": "A working demo to users at the end of the sprint, with no slides",
+          "explanation": "Correct. The sprint review is a working demo to users, with no slides."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The daily standup has the three questions; the retrospective asks what went well and what to try. The team, not the product owner, decides how much to do.",
+      "source": "from course: indexed-mds/quiz1/02-User Stories, Estimation, Planning.md"
+    },
+    {
+      "type": "single",
+      "stem": "Compared with a centralized system such as Subversion, which statement describes distributed version control such as Git?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Each commit stores only the changes (deltas) made to each file",
+          "explanation": "Wrong. Git stores snapshots, not deltas."
+        },
+        {
+          "key": "b",
+          "text": "All repositories have the same role, though a team can designate one as \"central\"",
+          "explanation": "Correct. Every Git repository has the same role, but a team can choose one to act as the \"central\" one."
+        },
+        {
+          "key": "c",
+          "text": "A single master server stores the only repository, and every copy must talk to it",
+          "explanation": "Wrong. A single master server describes centralized versioning."
+        },
+        {
+          "key": "d",
+          "text": "Most operations need a network connection to the server",
+          "explanation": "Wrong. In Git the entire history is local, so most operations are local."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "In Git the entire history is local, so most operations are local. Git stores snapshots, not deltas. The single master server describes centralized versioning.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A project has files A, B and C. In a new commit, only A was changed. How does Git record B and C in that commit's snapshot?",
+      "options": [
+        {
+          "key": "a",
+          "text": "As links to the previous identical copies",
+          "explanation": "Correct. Unchanged files are links to the previous identical copy."
+        },
+        {
+          "key": "b",
+          "text": "They are left out, and the commit lists only file A",
+          "explanation": "Wrong. The snapshot covers all files, not only the changed one."
+        },
+        {
+          "key": "c",
+          "text": "As deltas against the very first commit",
+          "explanation": "Wrong. Git stores snapshots, not deltas."
+        },
+        {
+          "key": "d",
+          "text": "As fresh full copies, so that each snapshot stays fully self-contained",
+          "explanation": "Wrong. Unchanged files are not stored again; they are links."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Git takes a snapshot of all files at each commit, but unchanged files are links to the previous identical copy, so they are not stored again.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Git's working directory, staging area and commands are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`git commit -a` also commits new files that have never been added",
+          "explanation": "False. `commit -a` only covers tracked files, so new files still need `git add`."
+        },
+        {
+          "key": "b",
+          "text": "`git commit -a` includes all tracked files automatically and skips the staging step",
+          "explanation": "True. `commit -a` stages all tracked files automatically."
+        },
+        {
+          "key": "c",
+          "text": "Editing a tracked file stages the change automatically",
+          "explanation": "False. Edits make a file modified; you must stage them yourself."
+        },
+        {
+          "key": "d",
+          "text": "The staging area (index) is a file that stores what will go into the next commit",
+          "explanation": "True. The index is the file that stores what goes into the next commit."
+        },
+        {
+          "key": "e",
+          "text": "`git add <dir>` stages only the directory entry, not the files inside it",
+          "explanation": "False. `git add <dir>` adds all files in the directory."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "`commit -a` only covers tracked files, so new files still need `git add`. `git add <dir>` adds all files in the directory. Edits make a file modified; you must stage them yourself.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A file is staged and you run `git commit`. Following the Git file status lifecycle, which state is the file in right after the commit?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Modified",
+          "explanation": "Wrong. The file becomes Modified only when it is edited later."
+        },
+        {
+          "key": "b",
+          "text": "Staged",
+          "explanation": "Wrong. Commit moves the file out of Staged."
+        },
+        {
+          "key": "c",
+          "text": "Untracked",
+          "explanation": "Wrong. The file becomes Untracked only when it is removed from tracking."
+        },
+        {
+          "key": "d",
+          "text": "Unmodified",
+          "explanation": "Correct. Commit moves a file from Staged to Unmodified."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Commit moves a file from Staged to Unmodified. Editing it later makes it Modified; removing it from tracking makes it Untracked.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A repository has four commits. `README.md` was created in commit 1, changed in commit 3, and left unchanged in commits 2 and 4. How many blob objects for `README.md` does Git store?",
+      "options": [
+        {
+          "key": "a",
+          "text": "1",
+          "explanation": "Wrong. The file has two versions, so one blob is not enough."
+        },
+        {
+          "key": "b",
+          "text": "2",
+          "explanation": "Correct. There are two versions: from commit 1 (shared by commit 2) and from commit 3 (shared by commit 4)."
+        },
+        {
+          "key": "c",
+          "text": "3",
+          "explanation": "Wrong. Only commits 1 and 3 create new versions; unchanged commits share the blob."
+        },
+        {
+          "key": "d",
+          "text": "4",
+          "explanation": "Wrong. Commits 2 and 4 share existing blobs; each version is stored only once."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Each version of a file is stored only once as a blob, and commits share it. There are two versions: one from commit 1 (shared by commit 2) and one from commit 3 (shared by commit 4).",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about undoing changes and cleaning up branches in Git are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "After merging `hotfix` into `master`, `git branch -d hotfix` deletes the hotfix branch",
+          "explanation": "True. `git branch -d` deletes the merged branch."
+        },
+        {
+          "key": "b",
+          "text": "`git revert HEAD` undoes the last commit by creating a new commit that inverts it",
+          "explanation": "True. `git revert` makes a new commit that inverts the last one."
+        },
+        {
+          "key": "c",
+          "text": "`git rm --cached <file>` followed by `git commit` deletes the file from your folder",
+          "explanation": "False. `git rm --cached` removes the file from Git tracking but leaves it in your folder."
+        },
+        {
+          "key": "d",
+          "text": "`git checkout -b feature` works only if a branch named `feature` already exists",
+          "explanation": "False. `git checkout -b <name>` creates a new branch and switches to it."
+        },
+        {
+          "key": "e",
+          "text": "`git checkout <file>` discards working-directory changes and restores the last committed version",
+          "explanation": "True. `git checkout <file>` restores the last committed version of the file."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "e"
+      ],
+      "explanation": "`git rm --cached` removes the file from Git tracking but leaves it in your folder. `git checkout -b <name>` creates a new branch and switches to it.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "`master` points to commit C2. You create `hotfix` from C2 and commit C4 on it. No other commits are made on `master`. What happens when you run `git checkout master` and then `git merge hotfix`?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Git refuses the merge until hotfix is pushed to origin",
+          "explanation": "Wrong. Merging locally does not need hotfix to be pushed."
+        },
+        {
+          "key": "b",
+          "text": "A three-way merge that creates a new merge commit with two parents",
+          "explanation": "Wrong. A three-way merge is needed only when the branches have diverged."
+        },
+        {
+          "key": "c",
+          "text": "A fast-forward merge: the master pointer just moves forward to C4",
+          "explanation": "Correct. C4 is directly ahead of master, so Git just moves the pointer."
+        },
+        {
+          "key": "d",
+          "text": "A merge conflict, because both branches started from C2",
+          "explanation": "Wrong. Nothing needs combining, so there is no conflict."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "C4 is directly ahead of master, so nothing needs combining; Git moves the pointer. A three-way merge is needed only when the branches have diverged.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "`master` and `iss53` have diverged since commit C2: master is at C4 and iss53 is at C5. In the basic three-way merge of iss53 into master, which snapshots does Git use?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The common ancestor C2 and the tips C4 and C5",
+          "explanation": "Correct. The three-way merge uses the common ancestor C2 and the two tips C4 and C5."
+        },
+        {
+          "key": "b",
+          "text": "C2, C4 and the remote-tracking branch origin/master",
+          "explanation": "Wrong. The remote-tracking branch is not part of the merge; the tip C5 is."
+        },
+        {
+          "key": "c",
+          "text": "Only C4 and C5; the ancestor is not needed",
+          "explanation": "Wrong. The common ancestor is one of the three snapshots."
+        },
+        {
+          "key": "d",
+          "text": "C4, C5 and the first commit of the repository",
+          "explanation": "Wrong. The ancestor used is the common ancestor C2, not the first commit."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The three-way merge uses the common ancestor plus the snapshot to merge into (C4) and the snapshot to merge in (C5). A new snapshot (C6) is created and committed.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "`git merge` stops with \"CONFLICT (content): Merge conflict in menu.html\". Which steps finish the merge as shown in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Run `git commit -a` at once, since Git keeps both versions of the file automatically",
+          "explanation": "Wrong. The conflict markers must be resolved first; Git does not keep both versions for you."
+        },
+        {
+          "key": "b",
+          "text": "Run `git revert HEAD`, then run `git merge` again",
+          "explanation": "Wrong. Reverting is not part of resolving a conflict."
+        },
+        {
+          "key": "c",
+          "text": "Delete the `.git` folder and clone the repository again",
+          "explanation": "Wrong. Deleting `.git` throws away the repository; you just resolve the files."
+        },
+        {
+          "key": "d",
+          "text": "Resolve the markers in the file, `git add` it, then `git commit`",
+          "explanation": "Correct. Edit the files, `git add` each to mark it resolved, then `git commit`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Git pauses the merge and adds conflict markers. Edit the files, `git add` each one to mark it resolved, check with `git status`, then `git commit`.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Git collaboration workflows are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "In trunk-based development, developers integrate changes into the trunk at least once a day",
+          "explanation": "True. Trunk-based development integrates into the trunk at least daily."
+        },
+        {
+          "key": "b",
+          "text": "In the feature branch workflow, developers commit directly to master to save time",
+          "explanation": "False. In the feature branch workflow you never commit directly to master; changes come through pull requests."
+        },
+        {
+          "key": "c",
+          "text": "Trunk-based development requires strong testing and CI/CD practices",
+          "explanation": "True. Trunk-based development needs strong testing and CI/CD."
+        },
+        {
+          "key": "d",
+          "text": "The feature branch workflow can lead to long-lived branches and complex merges",
+          "explanation": "True. Feature branches can live long and lead to complex merges."
+        },
+        {
+          "key": "e",
+          "text": "In the centralized workflow, each member has a copy of the entire project in a local repo",
+          "explanation": "True. In the centralized workflow each member still has the entire project in a local repo."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "In the feature branch workflow, master holds stable production code and you never commit to it directly; changes come in through pull requests.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about pull requests and AI in team collaboration are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Because AI makes each developer faster, team throughput rises by the same amount",
+          "explanation": "False. Team throughput is still gated by coordination and review."
+        },
+        {
+          "key": "b",
+          "text": "A pull request merges the branch as soon as it is opened",
+          "explanation": "False. Others review and approve before the merge."
+        },
+        {
+          "key": "c",
+          "text": "Discussion and follow-up commits on a pull request are all tracked inside it",
+          "explanation": "True. All discussion and follow-up commits are tracked in the pull request."
+        },
+        {
+          "key": "d",
+          "text": "AI-generated changes never cause merge conflicts",
+          "explanation": "False. AI changes still cause merge conflicts."
+        },
+        {
+          "key": "e",
+          "text": "Copilot can generate commit messages and PR summaries, but they must be reviewed for correctness",
+          "explanation": "True. AI-made messages and summaries must be reviewed for correctness."
+        }
+      ],
+      "answer": [
+        "c",
+        "e"
+      ],
+      "explanation": "Others review and approve before the merge. AI changes still cause merge conflicts, and team throughput is still gated by coordination and review.",
+      "source": "from course: indexed-mds/quiz1/03-Collaboration Methods.md"
+    },
+    {
+      "type": "single",
+      "stem": "A weather app calls a government data API over the web. The app's developers have no control over that API. In the lecture's terms, what is the API?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A service, usually used remotely, e.g. via web services or RPC",
+          "explanation": "Correct. A service is used remotely, e.g. via web services or RPC."
+        },
+        {
+          "key": "b",
+          "text": "A bean: an object created and managed in the Spring app context",
+          "explanation": "Wrong. A bean is an object managed by the app's own Spring context, not a remote API."
+        },
+        {
+          "key": "c",
+          "text": "A component: a JAR or DLL that other apps use locally without changing its code",
+          "explanation": "Wrong. A component is usually used locally; this API is called over the web."
+        },
+        {
+          "key": "d",
+          "text": "A monolith: one code base implementing all the functions",
+          "explanation": "Wrong. A monolith is one code base for all functions, not a remote API."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Components and services are both used by apps outside the developer's control. A component is usually used locally (classes, JARs, DLLs); a service is usually used remotely.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which problem does the lecture point out with the code below?\n\n```java\npublic class Thermostat {\n    private TemperatureSensor sensor;\n    public Thermostat() {\n        this.sensor = new TemperatureSensor();\n    }\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "It has a circular dependency that the DI container will detect at runtime",
+          "explanation": "Wrong. There is no cycle; the class only creates its own sensor."
+        },
+        {
+          "key": "b",
+          "text": "It breaks REST best practices by using a noun for the class name",
+          "explanation": "Wrong. The class name is not the issue; the hard-coded dependency is."
+        },
+        {
+          "key": "c",
+          "text": "It is tightly coupled: the hard-coded sensor makes testing with a mock hard",
+          "explanation": "Correct. The class creates its own dependency, so no mock can be passed in."
+        },
+        {
+          "key": "d",
+          "text": "It uses field injection, so it cannot be used without the container",
+          "explanation": "Wrong. There is no injection here at all; the class calls `new` itself."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The class creates its own dependency, like the Car/Driver example. If TemperatureSensor's constructor changes, the code breaks, and there is no way to pass in a mock. Constructor injection fixes this.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about dependency injection variants are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "With several constructors, @Autowired should be added to every one of them",
+          "explanation": "False. @Autowired goes on one of several constructors."
+        },
+        {
+          "key": "b",
+          "text": "Constructor injection is meant mainly for optional dependencies",
+          "explanation": "False. Constructor injection is for required dependencies."
+        },
+        {
+          "key": "c",
+          "text": "Setter injection makes the object immutable once it is created",
+          "explanation": "False. Setter injection gives no immutability."
+        },
+        {
+          "key": "d",
+          "text": "Setter injection allows optional dependencies; the class should still work when they are not provided",
+          "explanation": "True. Setter injection suits optional dependencies."
+        },
+        {
+          "key": "e",
+          "text": "Field injection lets you create the object with all its required dependencies outside the container",
+          "explanation": "False. Field injection cannot be used without the container."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Setter and field injection give no immutability. Field injection cannot be used without the container. Constructor injection is for required dependencies, and @Autowired goes on one of several constructors.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Class `Scheduler` needs `Notifier` through constructor injection, and `Notifier` needs `Scheduler` through constructor injection. What happens when both are configured as beans?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Spring creates the beans in alphabetical order of class name, so the cycle never matters",
+          "explanation": "Wrong. Bean creation order does not break a constructor cycle."
+        },
+        {
+          "key": "b",
+          "text": "The DI container detects the cycle at runtime and throws an exception",
+          "explanation": "Correct. The container detects the cycle at runtime and throws an exception."
+        },
+        {
+          "key": "c",
+          "text": "Spring injects null into one of them and logs a warning",
+          "explanation": "Wrong. Spring does not inject null; the cycle causes an exception."
+        },
+        {
+          "key": "d",
+          "text": "The code fails to compile because of the constructor cycle",
+          "explanation": "Wrong. The cycle is a runtime problem in the container, not a compile error."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "This is the chicken-and-egg case: one bean would have to be injected before it is fully initialized. The fix in the lecture is setter injection.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about monolithic and microservice architectures are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A monolith uses one language and platform, which gives better compatibility between components",
+          "explanation": "True. A monolith uses one language and platform, which helps compatibility."
+        },
+        {
+          "key": "b",
+          "text": "A monolith is easy and fast to develop, but difficult to maintain over time",
+          "explanation": "True. A monolith is quick to build but hard to maintain over time."
+        },
+        {
+          "key": "c",
+          "text": "In a monolith, scaling one function means scaling the entire app",
+          "explanation": "True. Scaling one function means scaling the whole monolith."
+        },
+        {
+          "key": "d",
+          "text": "A monolith makes it easy to deploy only part of the app",
+          "explanation": "False. It is hard to deploy only part of a monolith."
+        },
+        {
+          "key": "e",
+          "text": "A microservice can be invoked through a standard interface that is independent of languages and platforms",
+          "explanation": "True. Microservices use a standard interface that does not depend on language or platform."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "It is hard to deploy only part of a monolith. Microservices are loosely coupled and can be changed, deployed and scaled independently.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture's HTTP methods table, which method is NOT idempotent?",
+      "options": [
+        {
+          "key": "a",
+          "text": "GET",
+          "explanation": "Wrong. GET is safe and idempotent."
+        },
+        {
+          "key": "b",
+          "text": "POST",
+          "explanation": "Correct. POST creates a resource, so repeating it does not give the same result."
+        },
+        {
+          "key": "c",
+          "text": "PUT",
+          "explanation": "Wrong. PUT is idempotent."
+        },
+        {
+          "key": "d",
+          "text": "DELETE",
+          "explanation": "Wrong. DELETE is idempotent."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "POST creates a resource, so repeating it does not give the same result. GET is safe and idempotent; PUT and DELETE are idempotent but not safe.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Following the lecture's REST best practices, which status code should your code NOT return explicitly?",
+      "options": [
+        {
+          "key": "a",
+          "text": "400 Bad Request",
+          "explanation": "Wrong. 400 is the right code for bad input."
+        },
+        {
+          "key": "b",
+          "text": "401 Unauthorized",
+          "explanation": "Wrong. 401 is the right code for missing authentication."
+        },
+        {
+          "key": "c",
+          "text": "404 Not Found",
+          "explanation": "Wrong. 404 is the right code for a missing resource."
+        },
+        {
+          "key": "d",
+          "text": "500 Internal Server Error",
+          "explanation": "Correct. 500 means a server problem and should not be returned explicitly."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "500 means a problem at the server, and the lecture says you should not use it explicitly. 400, 401 and 404 are the appropriate codes for bad input, missing authentication and missing resources.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A public API is at version 2.4.1 and served under `/v2/`. The team removes an endpoint that clients still use. Under semantic versioning, what should the new version and path prefix be?",
+      "options": [
+        {
+          "key": "a",
+          "text": "3.0.0, served under `/v3/`",
+          "explanation": "Correct. Removing an endpoint is incompatible, so MAJOR goes up, and the path uses the new major version."
+        },
+        {
+          "key": "b",
+          "text": "3.0.0, still served under `/v2/`",
+          "explanation": "Wrong. The major version is placed in the path, so it must change to `/v3/`."
+        },
+        {
+          "key": "c",
+          "text": "2.5.0, still served under `/v2/`",
+          "explanation": "Wrong. Removing an endpoint is incompatible, so MAJOR goes up, not MINOR."
+        },
+        {
+          "key": "d",
+          "text": "2.4.2, still served under `/v2/`",
+          "explanation": "Wrong. Removing an endpoint is incompatible, so MAJOR goes up, not PATCH."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Removing an endpoint is an incompatible change, so MAJOR goes up. The major version is placed at the start of the public API path.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A recipe-sharing API is being designed. Which endpoint designs follow the lecture's REST best practices?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`PUT /v1/recipes` to create a new recipe",
+          "explanation": "False. POST creates; PUT updates."
+        },
+        {
+          "key": "b",
+          "text": "`DELETE /v1/recipes/{recipeId}` to remove a recipe",
+          "explanation": "True. DELETE on a resource path with a noun is correct."
+        },
+        {
+          "key": "c",
+          "text": "`POST /v1/getRecipes` to retrieve all recipes",
+          "explanation": "False. Use nouns, not verbs, in paths, and GET to retrieve."
+        },
+        {
+          "key": "d",
+          "text": "`GET /v1/recipes/{recipeId}/reviews` to list the reviews of a recipe",
+          "explanation": "True. This is a noun path with GET, nested only two levels."
+        },
+        {
+          "key": "e",
+          "text": "`GET /v1/recipes/{recipeId}/reviews/{reviewId}/author/address` to get a reviewer's address",
+          "explanation": "False. Avoid nesting beyond two levels; return the author id in the JSON instead."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "Use nouns, not verbs, in paths, and the correct verbs: GET retrieves, POST creates, PUT updates. Avoid nesting beyond two levels; return the author id in the JSON instead.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Your app adds an LLM feature through a cloud REST API. Which engineering points from the lecture are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The model returns the same output for the same prompt, so its output need not be parsed or validated",
+          "explanation": "False. LLMs are stochastic, so outputs must be validated and parsed."
+        },
+        {
+          "key": "b",
+          "text": "Secrets and personal data (PII) should not be sent to third-party models",
+          "explanation": "True. Secrets and PII should not go to third-party models."
+        },
+        {
+          "key": "c",
+          "text": "An LLM always fails loudly with an error when it misunderstands a prompt",
+          "explanation": "False. LLMs may fail silently."
+        },
+        {
+          "key": "d",
+          "text": "You pay per token for input and output, so long contexts and RAG raise the cost",
+          "explanation": "True. You pay per token, so long contexts and RAG cost more."
+        },
+        {
+          "key": "e",
+          "text": "Calls can take seconds, so use streaming, timeouts, retries and fallbacks",
+          "explanation": "True. LLM calls are slow, so use streaming, timeouts, retries and fallbacks."
+        }
+      ],
+      "answer": [
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "LLMs are stochastic and may fail silently, so outputs must be validated and parsed, and the app should degrade gracefully when the API fails.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "In loop engineering's four-layer stack, which order runs from the lowest layer to the highest?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Prompt, harness, context, loop",
+          "explanation": "Wrong. Context comes before harness."
+        },
+        {
+          "key": "b",
+          "text": "Harness, prompt, context, loop",
+          "explanation": "Wrong. Prompt is the lowest layer."
+        },
+        {
+          "key": "c",
+          "text": "Prompt, context, harness, loop",
+          "explanation": "Correct. The order is prompt, context, harness, loop."
+        },
+        {
+          "key": "d",
+          "text": "Context, prompt, loop, harness",
+          "explanation": "Wrong. Prompt is the lowest layer and loop is the highest."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Prompt (the words), context (what is in the window), harness (arming a single run), loop (making it run itself). The higher the layer, the longer a mistake survives before you catch it.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team runs three coding agents in parallel in the same directory, and they keep overwriting each other's edits. Which loop failure is this, and which move was skipped?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Blind loop: no discovery",
+          "explanation": "Wrong. The problem is agents overwriting each other, not missing discovery."
+        },
+        {
+          "key": "b",
+          "text": "Nodding loop: no verification",
+          "explanation": "Wrong. The problem is agents overwriting each other, not missing verification."
+        },
+        {
+          "key": "c",
+          "text": "Tangled loop: no handoff",
+          "explanation": "Correct. Without handoff to isolated agents, parallel agents tangle each other's edits."
+        },
+        {
+          "key": "d",
+          "text": "Amnesiac loop: no persistence",
+          "explanation": "Wrong. The problem is agents overwriting each other, not missing persistence."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Handoff gives each task to an isolated agent; the part that supports it is worktrees, one isolated git directory per parallel agent.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Why does the lecture recommend a separate evaluator agent instead of letting the generating agent grade its own work?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A separate evaluator is cheaper, because it uses fewer tokens",
+          "explanation": "Wrong. Cost is not the reason; the self-grader is biased towards its own reasoning."
+        },
+        {
+          "key": "b",
+          "text": "The generator cannot run any tests, so only the evaluator is allowed to write code",
+          "explanation": "Wrong. The generator can run tests; the issue is self-grading bias."
+        },
+        {
+          "key": "c",
+          "text": "Better prompt wording cannot be given to a single agent",
+          "explanation": "Wrong. Wording is not the reason; the fix is structural."
+        },
+        {
+          "key": "d",
+          "text": "A self-grading agent sees its reasoning, not the result, and praises it",
+          "explanation": "Correct. A self-grading agent sees its reasoning, not the result, so maker and checker must differ."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "The fix is structural: a different evaluator that assumes the code is broken and verifies by acting (running tests, clicking the UI). Maker and checker must differ, and a human owns the final call.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which of the following are among the \"four silent costs\" of a loop that runs itself?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Token blowout",
+          "explanation": "True. Token blowout is one of the silent costs."
+        },
+        {
+          "key": "b",
+          "text": "Cognitive surrender",
+          "explanation": "True. Cognitive surrender is one of the silent costs."
+        },
+        {
+          "key": "c",
+          "text": "Comprehension rot",
+          "explanation": "True. Comprehension rot is one of the silent costs."
+        },
+        {
+          "key": "d",
+          "text": "Nodding loop",
+          "explanation": "False. The nodding loop is a failure mode (no verification), not a silent cost."
+        },
+        {
+          "key": "e",
+          "text": "Verification debt",
+          "explanation": "True. Verification debt is one of the silent costs."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "The nodding loop is one of the five failure modes (no verification), not a silent cost. The silent costs feed each other and none of them sounds an alarm while the loop runs.",
+      "source": "from course: indexed-mds/quiz1/04-Software Design.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which of these is NOT one of the steps for working with plain JDBC listed in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Get the JDBC driver on the classpath",
+          "explanation": "Wrong. Getting the driver on the classpath is a JDBC step."
+        },
+        {
+          "key": "b",
+          "text": "Annotate the class with @Entity",
+          "explanation": "Correct. @Entity is a JPA annotation, not a JDBC step."
+        },
+        {
+          "key": "c",
+          "text": "Close the connection",
+          "explanation": "Wrong. Closing the connection is a JDBC step."
+        },
+        {
+          "key": "d",
+          "text": "Connect to the database and issue SQL commands",
+          "explanation": "Wrong. Connecting and issuing SQL is a JDBC step."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "@Entity is a JPA annotation. With JDBC you write the code for connections, SQL, result sets and exceptions yourself.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about object-relational mapping (ORM) are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An ORM removes the mismatch between the object world and the relational world",
+          "explanation": "False. The object-relational mismatch still causes complications."
+        },
+        {
+          "key": "b",
+          "text": "An ORM makes the code depend on one specific database vendor",
+          "explanation": "False. ORMs give DB independence."
+        },
+        {
+          "key": "c",
+          "text": "An ORM needs more JDBC boilerplate for repetitive CRUD operations",
+          "explanation": "False. ORMs mean less JDBC boilerplate."
+        },
+        {
+          "key": "d",
+          "text": "An ORM means less work keeping the code and database changes in sync",
+          "explanation": "True. ORMs mean less work keeping code and database in sync."
+        },
+        {
+          "key": "e",
+          "text": "With an ORM you map JDBC result sets to objects by hand",
+          "explanation": "False. ORMs remove the manual mapping."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "ORMs mean less SQL, less JDBC boilerplate, no manual mapping, less sync work and DB independence. The object-relational mismatch still causes complications.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lecture's inheritance figure, Player, Footballer, Cricketer and Bowler each map to their own table that holds only the fields declared in that class. Which challenge does this create?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Linking matching rows across tables and loading them back efficiently",
+          "explanation": "Correct. One object's data is spread over several tables that must be linked and loaded back."
+        },
+        {
+          "key": "b",
+          "text": "The ORM must convert each row into a JSON document",
+          "explanation": "Wrong. JSON documents are not part of this mapping problem."
+        },
+        {
+          "key": "c",
+          "text": "Every table must use the JVM's own primary key generator instead of the database's",
+          "explanation": "Wrong. Key generation is not the challenge here."
+        },
+        {
+          "key": "d",
+          "text": "Relational databases cannot store string columns such as name or club",
+          "explanation": "Wrong. Relational databases store strings fine; the challenge is inheritance."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Relational DBs don't support inheritance, so one object's data is spread over several tables. This is part of the object-relational mismatch.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "With default JPA mapping, which statement about the entity below is correct?\n\n```java\n@Entity\npublic class Plant {\n    @Id @GeneratedValue\n    private Integer id;\n    private String species;\n    private int waterEveryDays;\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "It maps to a table named Plant, and id values are generated",
+          "explanation": "Correct. @Entity maps to a table with the same name and @GeneratedValue generates the id."
+        },
+        {
+          "key": "b",
+          "text": "It maps to a table named plants, and the app must set id before saving",
+          "explanation": "Wrong. The default table name is the class name, and @GeneratedValue generates the id."
+        },
+        {
+          "key": "c",
+          "text": "The class must extend CrudRepository<Plant, Integer> to be stored",
+          "explanation": "Wrong. The repository interface, not the entity, extends CrudRepository."
+        },
+        {
+          "key": "d",
+          "text": "Only the id column is created; the other fields each need a @Column annotation to be stored",
+          "explanation": "Wrong. By default columns are created to match the field names, without @Column."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "@Entity maps the class to a table with the same name by default, with columns matching the field names. @GeneratedValue generates the id. The repository interface, not the entity, extends CrudRepository.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Given the Spring JDBC code below, which statements are correct?\n\n```java\n@Repository\npublic class JdbcPlantRepository {\n    private JdbcTemplate jdbcTemplate;\n\n    public JdbcPlantRepository(JdbcTemplate template) {\n        this.jdbcTemplate = template;\n    }\n\n    public int deleteBySpecies(String species) {\n        return jdbcTemplate.update(\n            \"delete from plant where species = ?\", species);\n    }\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "JdbcTemplate handles connections and exceptions, but cannot take part in transactions",
+          "explanation": "False. JdbcTemplate handles transactions too."
+        },
+        {
+          "key": "b",
+          "text": "Spring Boot creates the JdbcTemplate and supplies it through constructor injection",
+          "explanation": "True. Spring Boot auto-creates the JdbcTemplate and makes it available via autowiring."
+        },
+        {
+          "key": "c",
+          "text": "The class must implement CrudRepository for Spring to use it",
+          "explanation": "False. A JDBC repository does not need CrudRepository; you write the SQL yourself."
+        },
+        {
+          "key": "d",
+          "text": "The `?` marks an argument of the query, which is passed in separately",
+          "explanation": "True. The `?` is a query argument, passed in as `species`."
+        },
+        {
+          "key": "e",
+          "text": "The developer must still write code to open and close the database connection",
+          "explanation": "False. JdbcTemplate handles connections, so little boilerplate is needed."
+        }
+      ],
+      "answer": [
+        "b",
+        "d"
+      ],
+      "explanation": "JdbcTemplate handles connections, exceptions and transactions, so little boilerplate is needed, but you still write the SQL. Spring Boot auto-creates it and makes it available via autowiring.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A hospital's Wards cannot exist without their Hospital, while Doctors keep existing when the Clinic they work at closes. How does the lecture classify these two relationships?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Both are many-to-many relationships that need a junction table",
+          "explanation": "Wrong. Neither relationship is described as many-to-many."
+        },
+        {
+          "key": "b",
+          "text": "Hospital-wards is an aggregation; clinic-doctors is a composition",
+          "explanation": "Wrong. This is reversed: wards cannot exist without the hospital, so that one is a composition."
+        },
+        {
+          "key": "c",
+          "text": "Both are compositions, because each child has one parent",
+          "explanation": "Wrong. Doctors keep existing when the clinic closes, so that one is an aggregation."
+        },
+        {
+          "key": "d",
+          "text": "Hospital-wards is a composition; clinic-doctors is an aggregation",
+          "explanation": "Correct. Wards cannot exist without the hospital (composition); doctors can exist without the clinic (aggregation)."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "In a composition the child can't exist without the parent (house and rooms); in an aggregation it can (course and students). JPA assumes aggregation by default.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "A transaction tries to insert a delivery row whose `driver_id` refers to a driver that does not exist, and the database rejects it. Which ACID property is being protected?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Durability",
+          "explanation": "Wrong. Durability is about committed data surviving, not constraint checks."
+        },
+        {
+          "key": "b",
+          "text": "Isolation",
+          "explanation": "Wrong. Isolation is about concurrent transactions, not constraint checks."
+        },
+        {
+          "key": "c",
+          "text": "Consistency",
+          "explanation": "Correct. Modified data must pass all constraint checks, including foreign keys."
+        },
+        {
+          "key": "d",
+          "text": "Atomicity",
+          "explanation": "Wrong. Atomicity is all-or-nothing, not constraint checks."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Consistency: a transaction leaves the system in a consistent state, so modified data must pass all constraint checks (unique, foreign key, etc.).",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "With Spring Data query derivation, which group of prefixes does the lecture say a method name can start with to read data?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`query`, `search` and `list`",
+          "explanation": "Wrong. These are not the prefixes the lecture lists."
+        },
+        {
+          "key": "b",
+          "text": "`read`, `get` and `find`",
+          "explanation": "Correct. `read`, `get` and `find` are the allowed read prefixes."
+        },
+        {
+          "key": "c",
+          "text": "Only `find`; other prefixes need @Query",
+          "explanation": "Wrong. `read` and `get` are also allowed."
+        },
+        {
+          "key": "d",
+          "text": "`select`, `fetch` and `load`",
+          "explanation": "Wrong. These are not the prefixes the lecture lists."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "In `readOrdersByDeliveryZipAndPlacedAtBetween`, `read` means the method reads data (\"get\" and \"find\" also allowed), and `By` starts the properties to match.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "An app uses plain JDBC with MySQL and must move to Oracle. Based on the lecture's JDBC diagram, what changes in the JDBC setup?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Every JDBC call in the app must be rewritten for an Oracle-only API",
+          "explanation": "Wrong. The app keeps calling the same generic JDBC API."
+        },
+        {
+          "key": "b",
+          "text": "Nothing at all, because JDBC needs no driver",
+          "explanation": "Wrong. JDBC needs one driver per database."
+        },
+        {
+          "key": "c",
+          "text": "Only the database driver; the app keeps calling the same generic JDBC API",
+          "explanation": "Correct. Only the driver changes; the generic API stays the same."
+        },
+        {
+          "key": "d",
+          "text": "The app must switch from JDBC to JPA, because JDBC supports one database",
+          "explanation": "Wrong. JDBC supports many databases through drivers."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "JDBC is a layer of abstraction: one generic API on top, one driver per database below, hiding the DB implementation details.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "multi",
+      "stem": "A computer-vision team is planning storage for its growing image dataset. Which of these are key storage considerations listed in the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Storage tuned only for model training, since inference needs no data retrieval",
+          "explanation": "False. The lecture lists efficient retrieval for both training and inference."
+        },
+        {
+          "key": "b",
+          "text": "Data security and compliance with relevant regulations",
+          "explanation": "True. Security and compliance is a listed consideration."
+        },
+        {
+          "key": "c",
+          "text": "Scalability to handle growing datasets",
+          "explanation": "True. Scalability for growing datasets is a listed consideration."
+        },
+        {
+          "key": "d",
+          "text": "Backup and disaster recovery planning",
+          "explanation": "True. Backup and disaster recovery is a listed consideration."
+        },
+        {
+          "key": "e",
+          "text": "Keeping every file in a single local disk so access is always fast",
+          "explanation": "False. A single local disk is not a consideration the lecture lists; it works against scalability and backup."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "d"
+      ],
+      "explanation": "The lecture also lists cost-effective storage, efficient retrieval for both training and inference, and version control of documents over time.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, which of these is NOT a reason why application data needs to be persisted?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Objects in memory load faster than records",
+          "explanation": "Correct. Faster loading is not a reason to persist."
+        },
+        {
+          "key": "b",
+          "text": "There may be a power outage",
+          "explanation": "Wrong. A power outage would lose data held in memory."
+        },
+        {
+          "key": "c",
+          "text": "The application process may shut down",
+          "explanation": "Wrong. A process shutdown would lose data held in memory."
+        },
+        {
+          "key": "d",
+          "text": "The machine running the app may run out of memory",
+          "explanation": "Wrong. Memory exhaustion would lose data held in memory."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Data needs to outlive the process of the application: process shutdown, memory exhaustion and power outages would otherwise lose it. Faster loading is not a reason to persist.",
+      "source": "from course: indexed-mds/quiz2/05-Persistence.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which item is NOT part of the typical \"Definition of Ready\" for a backlog item?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The item is small enough to be completed within one sprint",
+          "explanation": "Wrong. Being small enough for one sprint is part of Ready."
+        },
+        {
+          "key": "b",
+          "text": "Acceptance criteria are defined and verified as testable",
+          "explanation": "Wrong. Testable acceptance criteria are part of Ready."
+        },
+        {
+          "key": "c",
+          "text": "Potential risks or assumptions are identified",
+          "explanation": "Wrong. Identified risks are part of Ready."
+        },
+        {
+          "key": "d",
+          "text": "Each task of the item has been assigned to a named developer",
+          "explanation": "Correct. Who does which task is decided later, in the sprint plan."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Ready items are clear, testable, estimated, small enough for one sprint, with dependencies, designs and risks identified. Who starts which task is decided later, when the team creates the sprint plan.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team's average velocity is 30 story points per sprint. Following the goal of backlog refinement, how many points of ready items should it bring to sprint planning?",
+      "options": [
+        {
+          "key": "a",
+          "text": "15 to 30 points",
+          "explanation": "Wrong. This is less than average velocity; the goal is 110-150%."
+        },
+        {
+          "key": "b",
+          "text": "Exactly 30 points",
+          "explanation": "Wrong. The goal is 110-150% of velocity, not exactly 100%."
+        },
+        {
+          "key": "c",
+          "text": "33 to 45 points",
+          "explanation": "Correct. 1.1 × 30 = 33 and 1.5 × 30 = 45."
+        },
+        {
+          "key": "d",
+          "text": "60 to 90 points",
+          "explanation": "Wrong. This is 200-300% of velocity, far above the 110-150% goal."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The goal is 110-150% of average velocity in ready items: 1.1 × 30 = 33 to 1.5 × 30 = 45. Then choosing work is about priority, not last-minute grooming.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which activity comes first in the lecture's list of sprint planning activities?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Decompose PBIs into executable tasks",
+          "explanation": "Wrong. Decomposing into tasks comes after selecting PBIs."
+        },
+        {
+          "key": "b",
+          "text": "Set or confirm the sprint goal",
+          "explanation": "Correct. Setting the sprint goal comes first."
+        },
+        {
+          "key": "c",
+          "text": "Select PBIs for the sprint",
+          "explanation": "Wrong. Selecting PBIs comes after presenting the ready items."
+        },
+        {
+          "key": "d",
+          "text": "Present the ready backlog items",
+          "explanation": "Wrong. Presenting ready items comes after setting the goal."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Order: set the sprint goal, present ready items, select PBIs, quick (re-)estimation if needed, decompose into tasks, create the initial sprint plan.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "single",
+      "stem": "During sprint planning, a backlog item that was missed in refinement must enter the sprint. What does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It enters the sprint unestimated and is sized later, at the sprint review",
+          "explanation": "Wrong. New PBIs are sized during sprint planning, not later."
+        },
+        {
+          "key": "b",
+          "text": "The Scrum Master gives it a default size of 8 points",
+          "explanation": "Wrong. There is no default size; developers estimate it."
+        },
+        {
+          "key": "c",
+          "text": "The product owner estimates it alone to save time",
+          "explanation": "Wrong. Developers do the sizing; the PO clarifies scope."
+        },
+        {
+          "key": "d",
+          "text": "Developers size it quickly, with the PO clarifying scope",
+          "explanation": "Correct. Quick estimation sizes new or changed PBIs, e.g. with planning poker."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Step 4 (quick estimation or re-estimation) sizes new or significantly changed PBIs with techniques like planning poker and Fibonacci sizes.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which activities does the lecture list as part of backlog refinement?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Identifying technical, resource or business dependencies and risks",
+          "explanation": "True. Identifying dependencies and risks is part of refinement."
+        },
+        {
+          "key": "b",
+          "text": "Detailing items so that their descriptions and acceptance criteria are in order",
+          "explanation": "True. Detailing items is part of refinement."
+        },
+        {
+          "key": "c",
+          "text": "Sizing items with relative estimation techniques",
+          "explanation": "True. Estimating is part of refinement."
+        },
+        {
+          "key": "d",
+          "text": "Assigning each task to an individual developer with hour estimates",
+          "explanation": "False. Hour-estimated tasks are created in sprint planning."
+        },
+        {
+          "key": "e",
+          "text": "Ordering items so that the highest-value items are at the top",
+          "explanation": "True. Prioritizing is part of refinement."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Refinement covers detailing, estimating, prioritizing, defining completion criteria and identifying dependencies and risks. Hour-estimated tasks are created in sprint planning.",
+      "source": "from course: indexed-mds/quiz2/06-Sprint Planning and Execution.md"
+    },
+    {
+      "type": "single",
+      "stem": "Alice wants Bob to be able to check that a message really came from her and was not altered. Following the lecture's digital signature figure, what happens?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Alice signs it with Bob's public key; Bob verifies it with his private key",
+          "explanation": "Wrong. Signing uses the sender's own private key, not the receiver's keys."
+        },
+        {
+          "key": "b",
+          "text": "Alice signs it with her private key; Bob verifies the signature with Alice's public key",
+          "explanation": "Correct. Only Alice holds her private key, so verifying with her public key proves the sender."
+        },
+        {
+          "key": "c",
+          "text": "Alice Base64-encodes it; Bob decodes it to check it",
+          "explanation": "Wrong. Base64 is encoding, not a signature."
+        },
+        {
+          "key": "d",
+          "text": "Alice signs it with her public key; Bob verifies it with Alice's private key",
+          "explanation": "Wrong. This is reversed: sign with the private key, verify with the public key."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Only Alice holds her private key, so a signature that verifies with her public key proves the sender and that the message was not changed.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A client posts `{\"name\": \"K\"}` to the endpoint below. What happens?\n\n```java\n@Entity\npublic class Pet {\n    @Id @GeneratedValue private Long id;\n    @NotNull\n    @Size(min = 2, max = 30)\n    private String name;\n}\n\n@PostMapping(\"/pets\")\npublic Pet addPet(@Valid @RequestBody Pet pet) {\n    return petService.add(pet);\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Validation fails and Spring returns HTTP 400 (Bad Request)",
+          "explanation": "Correct. \"K\" is shorter than 2 characters, so @Valid fails and Spring returns 400."
+        },
+        {
+          "key": "b",
+          "text": "Spring returns HTTP 401, because the input is not trusted",
+          "explanation": "Wrong. 401 is for missing authentication, not invalid input."
+        },
+        {
+          "key": "c",
+          "text": "Spring returns HTTP 500, because the name is null",
+          "explanation": "Wrong. The name is not null, and failed validation gives 400."
+        },
+        {
+          "key": "d",
+          "text": "The pet is saved, because @Size is only checked later by the database when the row is inserted",
+          "explanation": "Wrong. @Valid checks the constraints before the method runs."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "@Valid checks the constraints on the entity. \"K\" is shorter than 2 characters, so validation fails and Spring returns 400 (Bad Request).",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A request carries the header `Authorization: Basic Ym9iOnNlY3JldA==`. What does the value after `Basic` contain once it is decoded?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A signed JWT made of a header, a payload and a signature",
+          "explanation": "Wrong. A JWT is a different token format; Basic carries username:password."
+        },
+        {
+          "key": "b",
+          "text": "An AES key that the server uses to decrypt the body",
+          "explanation": "Wrong. Basic auth carries credentials, not keys."
+        },
+        {
+          "key": "c",
+          "text": "The text `bob:secret` (username:password)",
+          "explanation": "Correct. Basic auth sends username:password, Base64-encoded."
+        },
+        {
+          "key": "d",
+          "text": "A bcrypt hash of the user's password",
+          "explanation": "Wrong. Basic auth sends the plain username:password, not a hash."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The sender places username:password in the header, Base64-encoded. Base64 is encoding, not encryption, so it converts straight back to plaintext.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which of the following does the lecture give as an example of encoding rather than encryption?",
+      "options": [
+        {
+          "key": "a",
+          "text": "RSA public-key encryption",
+          "explanation": "Wrong. RSA is an encryption algorithm."
+        },
+        {
+          "key": "b",
+          "text": "Base64",
+          "explanation": "Correct. Base64 is encoding and converts straight back to plaintext."
+        },
+        {
+          "key": "c",
+          "text": "Symmetric encryption",
+          "explanation": "Wrong. Symmetric encryption is encryption, not encoding."
+        },
+        {
+          "key": "d",
+          "text": "AES with a 256-bit key",
+          "explanation": "Wrong. AES is an encryption algorithm."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Encoding is for data representation and transmission and can be easily converted back to plaintext. AES (symmetric) and RSA (asymmetric) are encryption algorithms that need the right key.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "Bob wants to send Alice a message that only Alice can read. Using public-key encryption, what should he do?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Encrypt it with Alice's public key; Alice decrypts it with her private key",
+          "explanation": "Correct. Only Alice's private key can read a message encrypted with her public key."
+        },
+        {
+          "key": "b",
+          "text": "Base64-encode it; Alice decodes it with her private key",
+          "explanation": "Wrong. Base64 is encoding, not encryption."
+        },
+        {
+          "key": "c",
+          "text": "Encrypt it with Bob's public key; Alice decrypts it with Bob's private key",
+          "explanation": "Wrong. Alice does not have Bob's private key."
+        },
+        {
+          "key": "d",
+          "text": "Encrypt it with Alice's private key; Alice decrypts it with her public key",
+          "explanation": "Wrong. This is how signing works, not secret messaging."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Only the private-key holder can read a message encrypted with the matching public key. Signing works the other way: Alice signs with her private key and Bob verifies with her public key.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about Basic HTTP authentication are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "When a request has no credentials, the server replies 401 with a `WWW-Authenticate: Basic` header",
+          "explanation": "True. The server challenges with 401 and `WWW-Authenticate: Basic`."
+        },
+        {
+          "key": "b",
+          "text": "Logging out is done by deleting the user's token on the server",
+          "explanation": "False. Basic has no tokens; logout is by closing the browser."
+        },
+        {
+          "key": "c",
+          "text": "It is acceptable over plain HTTP, because Base64 hides the password",
+          "explanation": "False. Basic needs HTTPS to be acceptable."
+        },
+        {
+          "key": "d",
+          "text": "The client then resends the request with an `Authorization: Basic` header holding username:password",
+          "explanation": "True. The client resends with the `Authorization: Basic` header."
+        },
+        {
+          "key": "e",
+          "text": "The credentials are sent only once, after which a signed token is used",
+          "explanation": "False. Basic sends credentials on every request and has no tokens."
+        }
+      ],
+      "answer": [
+        "a",
+        "d"
+      ],
+      "explanation": "Basic sends the credentials on every request, has no tokens, and logout is by closing the browser. It needs HTTPS to be considered acceptable.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "An API issues JWTs that expire after one week. A user logs in, then comes back 9 days later with the same token. What happens?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The server renews the token silently from the user's HttpSession",
+          "explanation": "Wrong. JWTs are stateless; no server session is involved."
+        },
+        {
+          "key": "b",
+          "text": "The user is still logged in, because a signed JWT never expires",
+          "explanation": "Wrong. A JWT is valid only during its validity period."
+        },
+        {
+          "key": "c",
+          "text": "The token stays valid until the user closes the browser",
+          "explanation": "Wrong. A JWT's lifetime is its validity period, not the browser session."
+        },
+        {
+          "key": "d",
+          "text": "The token has expired, so the user must sign in again",
+          "explanation": "Correct. After expiry the user must sign in again."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "A user stays logged in during the validity period; after expiry they must sign in again. JWTs are stateless, so no server session is involved.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A banking app keeps users signed in for months without asking for the password again, even though each access token expires within hours. In OAuth2 terms, what makes this possible?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sending the Base64 password with every request",
+          "explanation": "Wrong. Sending the password on every request is Basic auth, not OAuth2."
+        },
+        {
+          "key": "b",
+          "text": "A short-lived access token that never needs renewing",
+          "explanation": "Wrong. Access tokens are short-lived and do need renewing."
+        },
+        {
+          "key": "c",
+          "text": "A long-lived refresh token",
+          "explanation": "Correct. A long-lived refresh token gets new access tokens without user interaction."
+        },
+        {
+          "key": "d",
+          "text": "An HttpSession that is stored on every resource server",
+          "explanation": "Wrong. OAuth2 tokens are not server sessions."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Access tokens are short-lived and sent with each request to the resource server. Refresh tokens are long-lived and let the app get new access tokens without user interaction.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A page is loaded from `https://shop.example.com/cart`, and its JavaScript calls `https://shop.example.com/api/orders`. Are these the same origin?",
+      "options": [
+        {
+          "key": "a",
+          "text": "No, because the paths are different",
+          "explanation": "Wrong. The path is not part of the origin."
+        },
+        {
+          "key": "b",
+          "text": "Yes, because protocol, host and port are all the same",
+          "explanation": "Correct. The origin is the scheme/host/port tuple, and all three match."
+        },
+        {
+          "key": "c",
+          "text": "Yes, but only if CORS is enabled on the back end",
+          "explanation": "Wrong. CORS is needed only for cross-origin requests."
+        },
+        {
+          "key": "d",
+          "text": "No, because `/api` marks a different server",
+          "explanation": "Wrong. The path does not change the origin."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "An origin is the scheme/host/port tuple; the path is not part of it. CORS is needed only for cross-origin requests.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "An AI coding assistant generated the controller below. Which statements are correct?\n\n```java\n@RestController\npublic class ReportController {\n    private static final String API_KEY = \"abc123-secret\";\n\n    @DeleteMapping(\"/admin/reports/{id}\")\n    public void delete(@PathVariable String id) throws SQLException {\n        conn.createStatement()\n            .execute(\"DELETE FROM reports WHERE id = \" + id);\n    }\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "The developer who submits it is accountable for it and should review it like a stranger's pull request",
+          "explanation": "True. The submitter is accountable for AI code and must review it."
+        },
+        {
+          "key": "b",
+          "text": "It uses weak or outdated cryptography",
+          "explanation": "False. No cryptography appears in this code."
+        },
+        {
+          "key": "c",
+          "text": "It builds SQL from user input without validation, so it is open to SQL injection",
+          "explanation": "True. Concatenating `id` into SQL is missing input validation, which allows SQL injection."
+        },
+        {
+          "key": "d",
+          "text": "Since the code compiles and looks idiomatic, it can be merged without review",
+          "explanation": "False. AI mimics public code, including insecure patterns, so it needs review."
+        },
+        {
+          "key": "e",
+          "text": "It hard-codes a secret in the source code",
+          "explanation": "True. `API_KEY` is a hard-coded secret."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "e"
+      ],
+      "explanation": "The lecture's common AI weaknesses: missing input validation, hard-coded secrets, weak crypto, outdated dependencies and missing auth checks. No cryptography appears here. AI mimics public code, including insecure patterns.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about session management are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Sessions cause scaling problems, because session data must be managed across many servers",
+          "explanation": "True. Session data must be managed across many servers."
+        },
+        {
+          "key": "b",
+          "text": "JWT-based authentication needs a server-side HttpSession to verify each token",
+          "explanation": "False. A JWT is self-contained, so no server session is needed."
+        },
+        {
+          "key": "c",
+          "text": "An HTTP session maintains state about a user's interactions with a web app",
+          "explanation": "True. A session keeps state about the user's interactions."
+        },
+        {
+          "key": "d",
+          "text": "Sessions can be used to give each user a personalized experience",
+          "explanation": "True. Sessions allow personalization."
+        },
+        {
+          "key": "e",
+          "text": "REST API services should be stateless",
+          "explanation": "True. REST services should be stateless."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "A JWT is self-contained and stateless, so servers don't need to store session information to verify it.",
+      "source": "from course: indexed-mds/quiz2/09-Security.md"
+    },
+    {
+      "type": "single",
+      "stem": "A field \"number of guests\" is valid from 1 to 8. Using input space partitioning, which test set covers every partition with the fewest tests?",
+      "options": [
+        {
+          "key": "a",
+          "text": "1, 2, 3, 4, 5, 6, 7, 8",
+          "explanation": "Wrong. This tests only the valid partition, with many redundant tests."
+        },
+        {
+          "key": "b",
+          "text": "1, 8",
+          "explanation": "Wrong. Both values are in the valid partition."
+        },
+        {
+          "key": "c",
+          "text": "2, 4, 6",
+          "explanation": "Wrong. All values are in the valid partition."
+        },
+        {
+          "key": "d",
+          "text": "0, 4, 9",
+          "explanation": "Correct. One test each for below 1, 1 to 8, and above 8."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "There are three partitions: below 1, 1 to 8, above 8. One test per partition is enough. The other sets stay inside the valid partition only.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, which coverage criterion is needed at 100% for safety-critical applications?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Branch coverage",
+          "explanation": "Correct. 100% branch coverage is needed for safety-critical apps."
+        },
+        {
+          "key": "b",
+          "text": "Statement coverage",
+          "explanation": "Wrong. 100% statement coverage is common, not the safety-critical requirement."
+        },
+        {
+          "key": "c",
+          "text": "Assertion coverage",
+          "explanation": "Wrong. Assertion coverage is not the criterion the lecture names for safety-critical apps."
+        },
+        {
+          "key": "d",
+          "text": "Path coverage",
+          "explanation": "Wrong. 100% path coverage is not feasible."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "100% statement coverage is common; 100% branch coverage is needed for safety-critical apps; 100% path coverage is not feasible.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Even with high statement and branch coverage, which kinds of problems can tests still miss, according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Configuration issues",
+          "explanation": "True. Coverage is not a good adequacy criterion for configuration issues."
+        },
+        {
+          "key": "b",
+          "text": "Data or memory corruption bugs",
+          "explanation": "True. Coverage is not a good adequacy criterion for corruption bugs."
+        },
+        {
+          "key": "c",
+          "text": "Statements that no test ever executes",
+          "explanation": "False. Unexecuted statements are exactly what coverage reveals."
+        },
+        {
+          "key": "d",
+          "text": "Usability problems",
+          "explanation": "True. Coverage is not a good adequacy criterion for usability."
+        },
+        {
+          "key": "e",
+          "text": "Customer requirement issues",
+          "explanation": "True. Coverage is not a good adequacy criterion for requirement issues."
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Coverage shows where testing is inadequate (code never run), so unexecuted statements are exactly what it reveals. It is not a good adequacy criterion for the other problem types.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the AAA pattern, which line of the test below is the Act section?\n\n```java\n@Test\nvoid charge_ShouldReturnFee_WhenHoursPositive() {\n    ParkingMeter meter = new ParkingMeter(2.5);\n    double fee = meter.charge(3);\n    assertEquals(7.5, fee, 0.001);\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "`ParkingMeter meter = new ParkingMeter(2.5);`",
+          "explanation": "Wrong. Creating the object is Arrange."
+        },
+        {
+          "key": "b",
+          "text": "`double fee = meter.charge(3);`",
+          "explanation": "Correct. Invoking the method under test is Act."
+        },
+        {
+          "key": "c",
+          "text": "`assertEquals(7.5, fee, 0.001);`",
+          "explanation": "Wrong. Checking the result is Assert."
+        },
+        {
+          "key": "d",
+          "text": "`void charge_ShouldReturnFee_WhenHoursPositive()`",
+          "explanation": "Wrong. This is the test's name, not a section."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Arrange creates the objects, Act invokes the method under test, Assert checks the expectations.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the test below, what is the line `when(stock.findQuantity(\"SKU-7\")).thenReturn(0);` an example of?\n\n```java\n@Mock private StockRepository stock;\n@InjectMocks private ReorderService reorderService;\n\n@Test\nvoid needsReorder_ShouldReturnTrue_WhenOutOfStock() {\n    when(stock.findQuantity(\"SKU-7\")).thenReturn(0);\n    assertTrue(reorderService.needsReorder(\"SKU-7\"));\n    verify(stock).findQuantity(\"SKU-7\");\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "Asserting: checking the result of the method under test",
+          "explanation": "Wrong. `assertTrue` is the assertion line."
+        },
+        {
+          "key": "b",
+          "text": "Injecting: creating the class under test with its mocks",
+          "explanation": "Wrong. `@InjectMocks` does the injection."
+        },
+        {
+          "key": "c",
+          "text": "Verifying: checking that an interaction with the mock happened",
+          "explanation": "Wrong. `verify(...)` is the verifying line."
+        },
+        {
+          "key": "d",
+          "text": "Stubbing: defining what the mock does when a method is called",
+          "explanation": "Correct. `when(...).thenReturn(...)` defines what the mock returns."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "when(...).thenReturn(...) is stubbing (\"when this method is called, then do something\"). verify(...) is the verifying line, @InjectMocks does the injection, and assertTrue is the assertion.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A `PriceCalculator` and a `CurrencyConverter` each pass all their unit tests, but the total is wrong when the two work together. Which kind of test is designed to catch this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An integration test",
+          "explanation": "Correct. Integration tests check how components interact."
+        },
+        {
+          "key": "b",
+          "text": "More unit tests that mock each class",
+          "explanation": "Wrong. Mocked unit tests still test each class alone."
+        },
+        {
+          "key": "c",
+          "text": "A path-coverage report",
+          "explanation": "Wrong. A coverage report does not test interactions."
+        },
+        {
+          "key": "d",
+          "text": "A test with no assertions",
+          "explanation": "Wrong. A test with no assertions checks nothing."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Integration tests check the interactions between components; units can each work alone yet fail when connected.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A Gherkin scenario reads: \"Given the locker is free, And the member's card is valid, When the member taps the card, Then the locker opens.\" Which part describes the event that occurs?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Given the locker is free",
+          "explanation": "Wrong. Given sets the initial context."
+        },
+        {
+          "key": "b",
+          "text": "And the member's card is valid",
+          "explanation": "Wrong. And extends the Given context."
+        },
+        {
+          "key": "c",
+          "text": "When the member taps the card",
+          "explanation": "Correct. When is the event."
+        },
+        {
+          "key": "d",
+          "text": "Then the locker opens",
+          "explanation": "Wrong. Then is the expected outcome."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Given sets the initial context, When is the event, Then states the expected outcomes.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which of these testing tasks does the lecture say AI is good at?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Test scaffolding and AAA structure",
+          "explanation": "True. AI is good at test scaffolding and AAA structure."
+        },
+        {
+          "key": "b",
+          "text": "Deciding what the code should do when the spec is missing",
+          "explanation": "False. You supply the spec; AI tests what the code does, not what it should do."
+        },
+        {
+          "key": "c",
+          "text": "Supplying the skepticism that tries to make the code fail",
+          "explanation": "False. You supply the skepticism; AI's instinct is to make tests pass."
+        },
+        {
+          "key": "d",
+          "text": "Suggesting boundary values and partitions",
+          "explanation": "True. AI is good at suggesting boundaries and partitions."
+        },
+        {
+          "key": "e",
+          "text": "Creating mocks, stubs and test data",
+          "explanation": "True. AI is good at creating mocks, stubs and test data."
+        }
+      ],
+      "answer": [
+        "a",
+        "d",
+        "e"
+      ],
+      "explanation": "AI's instinct is to make tests pass and to test what the code does, not what it should; you supply the skepticism and the spec. Other traps: brittle, over-fitted tests.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "An AI feature must return valid JSON whose action is one of NOTIFY, IGNORE or ESCALATE, and must cite a source. Which evaluation dimension do these checks belong to?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Consistency across runs",
+          "explanation": "Wrong. Consistency is about runs agreeing, not format or allowed values."
+        },
+        {
+          "key": "b",
+          "text": "Quality",
+          "explanation": "Wrong. Quality is not where format and citation checks belong."
+        },
+        {
+          "key": "c",
+          "text": "Relevance of the answer",
+          "explanation": "Wrong. Relevance is not where format and citation checks belong."
+        },
+        {
+          "key": "d",
+          "text": "Constraint compliance",
+          "explanation": "Correct. Format, allowed values and citations are constraint compliance."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Constraint compliance covers format, allowed values, citations, no personal data and length limits. These can be checked with deterministic assertions.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "An AI feature is evaluated on one input over 8 runs. Six runs give the correct group with a source, one names the wrong group, and one gives the correct group without a source. What should be reported?",
+      "options": [
+        {
+          "key": "a",
+          "text": "A fail, then a rerun of the evaluation until all runs are green",
+          "explanation": "Wrong. Rerunning until green is not a testing strategy."
+        },
+        {
+          "key": "b",
+          "text": "An 87.5% pass rate, because only one of the runs had a wrong fact",
+          "explanation": "Wrong. The missing source is a failed constraint, so only 6 of 8 pass."
+        },
+        {
+          "key": "c",
+          "text": "A 75% pass rate, with two failure types",
+          "explanation": "Correct. 6 of 8 = 75%, with a wrong fact and a missing source."
+        },
+        {
+          "key": "d",
+          "text": "A pass, because most of the runs were correct",
+          "explanation": "Wrong. Two of the 8 runs failed, so the result is a 75% pass rate, not a plain pass."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "6 of 8 = 75%. The missing source is a failed constraint, so it counts as a failure. Rerunning until green is not a testing strategy.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A test passes when run alone but fails in the full suite, because an earlier test leaves data in a shared list. What does the lecture recommend?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Fix the cause by isolating the setup, e.g. with @BeforeEach",
+          "explanation": "Correct. Fix the cause: isolate the setup with @BeforeEach."
+        },
+        {
+          "key": "b",
+          "text": "Add a sleep before the test and rerun it until it passes",
+          "explanation": "Wrong. Never sleep and hope."
+        },
+        {
+          "key": "c",
+          "text": "Treat it as a model regression and re-run the evaluation",
+          "explanation": "Wrong. This is traditional flakiness from shared state, not a model regression."
+        },
+        {
+          "key": "d",
+          "text": "Delete the earlier test so that the order no longer matters",
+          "explanation": "Wrong. The fix is isolation, not deleting tests."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Shared state and test order cause traditional flakiness. Fix the cause: isolate with @BeforeEach, mock the dependency, never sleep and hope.",
+      "source": "from course: indexed-mds/quiz2/10-Software Testing.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team does regular change-based reviews on pull requests. According to the lecture, when is a good time to review a pull request?",
+      "options": [
+        {
+          "key": "a",
+          "text": "After the change has been deployed to production",
+          "explanation": "Wrong. Review should happen before deployment, once CI has passed."
+        },
+        {
+          "key": "b",
+          "text": "After automated checks such as CI have passed",
+          "explanation": "Correct. Review can happen after automated checks such as CI pass."
+        },
+        {
+          "key": "c",
+          "text": "Before any tests have been written, so that reviewers can see the raw, untested code",
+          "explanation": "Wrong. Review can happen after automated checks pass, not before tests exist."
+        },
+        {
+          "key": "d",
+          "text": "Only once a month, when all pull requests are batched together",
+          "explanation": "Wrong. Change-based review follows each change, not a monthly batch."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "In change-based review the scope follows the changes (ticket, user story, commit, pull request), and review can happen after automated checks such as CI pass.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "In a code review session, the author explains the code to the group. Which review variation is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Walkthrough",
+          "explanation": "Wrong. A walkthrough plays computer with sample data."
+        },
+        {
+          "key": "b",
+          "text": "Group reading",
+          "explanation": "Wrong. Group reading reads the code line by line together."
+        },
+        {
+          "key": "c",
+          "text": "Offline review",
+          "explanation": "Wrong. Offline reviewers look at the code by themselves."
+        },
+        {
+          "key": "d",
+          "text": "Presentation",
+          "explanation": "Correct. In a presentation the author explains the code."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "A walkthrough plays computer with sample data; group reading reads the code line by line together; offline reviewers look at the code by themselves.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "A `ReportExporter` class formats report data, writes files to disk and emails the files to managers. Which SOLID principle does it most clearly violate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Interface Segregation Principle",
+          "explanation": "Wrong. The class has three responsibilities; ISP is about client-specific interfaces."
+        },
+        {
+          "key": "b",
+          "text": "Single Responsibility Principle",
+          "explanation": "Correct. Formatting, file storage and email are three reasons to change."
+        },
+        {
+          "key": "c",
+          "text": "Open/Closed Principle",
+          "explanation": "Wrong. The main problem is three responsibilities in one class, not extension."
+        },
+        {
+          "key": "d",
+          "text": "Liskov Substitution Principle",
+          "explanation": "Wrong. The main problem is three responsibilities in one class, not substitution."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "SRP: each class should have only one reason to change. Formatting, file storage and email are three separate responsibilities.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "`CheckoutService` creates `new MySqlOrderDao()` directly instead of depending on an `OrderDao` interface. Which SOLID principle does this violate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Single Responsibility Principle",
+          "explanation": "Wrong. The problem is depending on a concrete class, not doing too much."
+        },
+        {
+          "key": "b",
+          "text": "Interface Segregation Principle",
+          "explanation": "Wrong. The problem is depending on a concrete class, not a fat interface."
+        },
+        {
+          "key": "c",
+          "text": "Dependency Inversion Principle",
+          "explanation": "Correct. DIP: depend on abstractions, not concrete implementations."
+        },
+        {
+          "key": "d",
+          "text": "Liskov Substitution Principle",
+          "explanation": "Wrong. The problem is depending on a concrete class, not substitution."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "DIP: depend on abstractions, not concrete implementations. High-level modules should not rely on low-level details; injecting an OrderDao fixes it.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Given the code below, which statements are correct?\n\n```java\nint parseTimeoutSeconds(String raw) {\n    if (raw == null || raw.isBlank()) {\n        return 30;\n    }\n    return Integer.parseInt(raw);\n}\n\nbyte[] loadTemplate(Path path) {\n    try {\n        return Files.readAllBytes(path);\n    } catch (Exception e) {\n        LOGGER.info(\"could not load template\");\n        return null;\n    }\n}\n```",
+      "options": [
+        {
+          "key": "a",
+          "text": "A better version catches IOException and rethrows `new UncheckedIOException(\"Reading \" + path + \" failed\", e)`",
+          "explanation": "True. Catching the specific exception and passing it forward keeps the cause."
+        },
+        {
+          "key": "b",
+          "text": "Returning null from `loadTemplate` makes the method fail fast",
+          "explanation": "False. Returning null hides the error instead of revealing it early."
+        },
+        {
+          "key": "c",
+          "text": "`parseTimeoutSeconds` does not fail fast: a missing setting is silently replaced by 30",
+          "explanation": "True. A missing setting should be revealed, not silently defaulted."
+        },
+        {
+          "key": "d",
+          "text": "`catch (Exception e)` is too generic and may mask distinct errors",
+          "explanation": "True. A generic catch may mask distinct errors."
+        },
+        {
+          "key": "e",
+          "text": "Logging the fixed message keeps the original exception's stack trace for diagnosis",
+          "explanation": "False. Logging only a message loses the exception."
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Code should reveal bugs as early as possible by validating inputs up front. Logging only a message loses the exception; pass the original exception forward or log it.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "Which statement about code smells matches the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Judging them is subjective",
+          "explanation": "Correct. Judging smells is subjective."
+        },
+        {
+          "key": "b",
+          "text": "Code smells can only be found by automated tools, not by people",
+          "explanation": "Wrong. Smells can be spotted quickly by people."
+        },
+        {
+          "key": "c",
+          "text": "Every code smell is a bug that makes the program technically incorrect and must be fixed",
+          "explanation": "Wrong. Smells don't always indicate a problem."
+        },
+        {
+          "key": "d",
+          "text": "Code smells are unrelated to technical debt",
+          "explanation": "Wrong. Smells can be indicators of technical debt."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Smells can be spotted quickly, don't always indicate a problem, and indicate design weaknesses. They can be indicators of technical debt and are a driver for refactoring.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "A pair agrees to work in 25-minute blocks, each followed by a short break, so the session stays sustainable. Which technique from the lecture is this?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The Pomodoro technique",
+          "explanation": "Correct. Pomodoro uses fixed time chunks with short breaks."
+        },
+        {
+          "key": "b",
+          "text": "Ping-pong pairing",
+          "explanation": "Wrong. Ping-pong pairing is a different technique, not fixed time blocks with breaks."
+        },
+        {
+          "key": "c",
+          "text": "The 5-second rule",
+          "explanation": "Wrong. The 5-second rule is not about time blocks with breaks."
+        },
+        {
+          "key": "d",
+          "text": "Pair rotation between stories",
+          "explanation": "Wrong. Pair rotation changes partners, not time blocks."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Pomodoro breaks work into chunks of time (e.g. 25 minutes, then a short break). It helps with time management, since pairing for too long is exhausting.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "multi",
+      "stem": "Which statements about the two hats of refactoring are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The refactoring hat is for getting new tests to pass",
+          "explanation": "False. Getting tests working belongs to the adding-function hat."
+        },
+        {
+          "key": "b",
+          "text": "While refactoring, you do not add new tests, but you may change some",
+          "explanation": "True. The refactoring hat adds no new tests."
+        },
+        {
+          "key": "c",
+          "text": "While wearing the \"adding function\" hat, you add new features and new tests",
+          "explanation": "True. The adding-function hat adds features and tests."
+        },
+        {
+          "key": "d",
+          "text": "You should wear both hats at once to save time",
+          "explanation": "False. Wear only one hat at a time."
+        },
+        {
+          "key": "e",
+          "text": "While wearing the refactoring hat, you restructure code without adding features",
+          "explanation": "True. The refactoring hat restructures without adding features."
+        }
+      ],
+      "answer": [
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Swap hats frequently, but wear only one at a time. Getting the tests working belongs to the adding-function hat; removing redundancy belongs to the refactoring hat.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "In driver-navigator pairing between an expert and a novice, who should navigate?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Whoever types faster",
+          "explanation": "Wrong. Typing speed does not decide the roles."
+        },
+        {
+          "key": "b",
+          "text": "The novice",
+          "explanation": "Wrong. The expert should navigate."
+        },
+        {
+          "key": "c",
+          "text": "An AI assistant",
+          "explanation": "Wrong. The question is about an expert-novice human pair."
+        },
+        {
+          "key": "d",
+          "text": "The expert",
+          "explanation": "Correct. In expert-novice pairs, the expert navigates."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Driver-navigator suits expert-expert pairs and also expert-novice pairs, where the expert should navigate.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to \"To Pair or Not To Pair\", which is a problem of relying on code review instead of pairing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Code review cannot find any bugs",
+          "explanation": "Wrong. Review does find bugs; the problem is the waiting."
+        },
+        {
+          "key": "b",
+          "text": "Review can become a bottleneck to deployment",
+          "explanation": "Correct. Waiting for review can bottleneck deployment."
+        },
+        {
+          "key": "c",
+          "text": "Reviewers are never accountable for the code",
+          "explanation": "Wrong. Reviewer accountability is not the problem named."
+        },
+        {
+          "key": "d",
+          "text": "Code review needs two people sitting at one keyboard for the whole day",
+          "explanation": "Wrong. This describes pairing, not code review."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Waiting for review adds time pressure, which can lead to less effective reviews; sloppy reviews and the sunk cost fallacy are other risks.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "When an AI assistant acts as the navigator in a pairing session, what is its main limitation according to the lecture?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It cannot suggest approaches or spot bugs",
+          "explanation": "Wrong. As navigator, AI does suggest approaches and spot bugs."
+        },
+        {
+          "key": "b",
+          "text": "It can only type code, not review it",
+          "explanation": "Wrong. AI does review code as navigator."
+        },
+        {
+          "key": "c",
+          "text": "It lacks your project and team context",
+          "explanation": "Correct. AI lacks your project and team context."
+        },
+        {
+          "key": "d",
+          "text": "It gives the same shared ownership as a human partner",
+          "explanation": "Wrong. Shared ownership comes from human pairing."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "As navigator, AI suggests approaches and spots bugs but lacks context. Human pairing still gives shared ownership, accountability and onboarding.",
+      "source": "from course: indexed-mds/quiz2/11-Code Review, Refactoring, Pair Programming.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, why is hardware virtualization the foundation of cloud computing?",
+      "options": [
+        {
+          "key": "a",
+          "text": "It lets all apps share one host OS kernel without any hypervisor layer",
+          "explanation": "Wrong. Sharing one kernel describes containers."
+        },
+        {
+          "key": "b",
+          "text": "It removes the need for any operating system on the servers",
+          "explanation": "Wrong. Each VM still runs a guest OS."
+        },
+        {
+          "key": "c",
+          "text": "It packages Java classes into JAR, WAR and EAR files",
+          "explanation": "Wrong. Packaging into JAR/WAR/EAR is unrelated to virtualization."
+        },
+        {
+          "key": "d",
+          "text": "It uses hardware more efficiently",
+          "explanation": "Correct. A hypervisor shares one host's hardware among several guest OSes."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "A hypervisor abstracts and allocates the host's physical resources so several guest OSes run concurrently in isolation. Sharing one kernel describes containers.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "In the lecture's sample GitHub Actions workflow, the repository secret `SNYK_TOKEN` was deleted by mistake. Which step is the first to be directly affected?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Checkout code",
+          "explanation": "Wrong. Checkout does not use `SNYK_TOKEN`."
+        },
+        {
+          "key": "b",
+          "text": "Security scan with Snyk",
+          "explanation": "Correct. The Snyk step reads `SNYK_TOKEN` and runs right after checkout."
+        },
+        {
+          "key": "c",
+          "text": "Set up JDK 21",
+          "explanation": "Wrong. JDK setup does not use `SNYK_TOKEN`."
+        },
+        {
+          "key": "d",
+          "text": "Log in to Azure",
+          "explanation": "Wrong. The Azure login uses AZURE_CREDENTIALS."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The Snyk step reads `SNYK_TOKEN` from GitHub secrets and runs right after checkout. Checkout and JDK setup do not use it; the Azure login uses AZURE_CREDENTIALS.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "A team adds a DAST scan (e.g. ZAP) to its pipeline: commit, build and test, deploy to staging, deploy to production. Where is the earliest point the DAST scan can run?",
+      "options": [
+        {
+          "key": "a",
+          "text": "During the build, because DAST needs only the compiled classes",
+          "explanation": "Wrong. DAST needs a running app, not compiled classes."
+        },
+        {
+          "key": "b",
+          "text": "Right after the commit, because DAST reads the source code",
+          "explanation": "Wrong. Reading source code is SAST; DAST is blackbox."
+        },
+        {
+          "key": "c",
+          "text": "After the deploy to staging, since DAST needs a running app",
+          "explanation": "Correct. DAST needs running software, and staging is the first deployed app."
+        },
+        {
+          "key": "d",
+          "text": "Only after production, because DAST needs real customer data",
+          "explanation": "Wrong. Staging, not production, is where test data lives."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "DAST is blackbox and uses the inputs and outputs of running software, so it comes later than SAST. Staging, not production, is where test data lives.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    },
+    {
+      "type": "single",
+      "stem": "According to the lecture, what is a running container in relation to a container image?",
+      "options": [
+        {
+          "key": "a",
+          "text": "An instance of the image",
+          "explanation": "Correct. `docker run` starts a container, an instance of the image."
+        },
+        {
+          "key": "b",
+          "text": "A registry that stores the image",
+          "explanation": "Wrong. A registry stores images; it is not a container."
+        },
+        {
+          "key": "c",
+          "text": "The Dockerfile used to build the image",
+          "explanation": "Wrong. The Dockerfile builds the image."
+        },
+        {
+          "key": "d",
+          "text": "A compressed archive of the image's source code",
+          "explanation": "Wrong. A container is a running instance, not a compressed archive."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "`docker build` makes an image from a Dockerfile; `docker run` starts a container, an instance of the image, and one image can start many containers.",
+      "source": "from course: indexed-mds/finals/12-Automation and Deployment.md"
+    }
+  ]
+}
