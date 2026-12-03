@@ -8,6 +8,10 @@
     {
       "id": "cs203-deployment",
       "name": "CS203-Deployment"
+    },
+    {
+      "id": "cs203-hard",
+      "name": "CS203-Hard"
     }
   ]
 }

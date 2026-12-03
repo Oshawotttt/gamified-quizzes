@@ -1,0 +1,427 @@
+{
+  "version": 1,
+  "title": "hard-banana",
+  "questions": [
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "A team runs penetration tests three months after each release. In the latest test, the testers find that the app uses an old version of a JSON library that has a published vulnerability. The team wants to apply DevSecOps \"shift left\". Which change would catch this kind of issue earliest in the pipeline?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Add dynamic application security testing with OWASP ZAP in the Test phase",
+          "explanation": "Wrong. ZAP probes the running app for flaws such as broken authentication and SQL injection, and the Test phase comes after Build."
+        },
+        {
+          "key": "b",
+          "text": "Monitor the live application for attacks with a RASP tool in the Operate phase",
+          "explanation": "Wrong. RASP monitors live production apps for attacks; that is the latest phase, not the earliest."
+        },
+        {
+          "key": "c",
+          "text": "Add software component analysis, such as OWASP Dependency-Check or Snyk, in the Build phase",
+          "explanation": "Correct. Software component analysis checks third-party libraries for known vulnerabilities, and the slide maps it to the Build phase."
+        },
+        {
+          "key": "d",
+          "text": "Simulate crashed servers and other real-world events with Chaos Monkey in the Deploy phase",
+          "explanation": "Wrong. Chaos Monkey tests resilience to failures such as crashed servers, not vulnerable dependencies, and it runs later."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The DevSecOps shift-left slide maps software component analysis (OWASP Dependency-Check, Snyk) to the Build phase. It checks third-party libraries for known vulnerabilities, so a vulnerable JSON library is caught at build time instead of months later.",
+      "source": "from course: 01-Software Processes.md, Page 23 \"DevSecOps: Shift Left\""
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "At 2 a.m. the checkout service of an online store stops responding. The on-call engineer restarts the service, and checkout works again within 10 minutes. The next morning, the team studies the logs, finds a memory leak in a caching module, and schedules a fix. How do these two activities map to the operational concern of incident and recovery?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The restart is reactive (restore normal service quickly); the log study is proactive (find the root cause to prevent future incidents)",
+          "explanation": "Correct. Restoring service fast is the reactive goal; finding the root cause to prevent future incidents is the proactive goal."
+        },
+        {
+          "key": "b",
+          "text": "The restart is proactive, because it prevents further failed orders; the log study is reactive, because it happens after the incident",
+          "explanation": "Wrong. The labels are swapped. \"Proactive\" means preventing future incidents through root cause analysis, not when the work happens."
+        },
+        {
+          "key": "c",
+          "text": "Both are reactive, because both happen only after the incident has occurred",
+          "explanation": "Wrong. Root cause analysis that prevents future incidents is proactive, even though it starts after an incident."
+        },
+        {
+          "key": "d",
+          "text": "Only the log study counts as incident handling; the restart is a routine system-cleaning task",
+          "explanation": "Wrong. Restoring normal service as quickly as possible is the reactive part of incident handling, not routine cleaning."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "The slide defines two goals of incident and recovery: restore normal service as quickly as possible to minimise impact (reactive), and identify actual and potential causes to prevent future incidents (proactive, root cause analysis).",
+      "source": "from course: 01-Software Processes.md, Page 18 \"Key Operational Concerns\""
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "A team uses AI-DLC. In the Construction phase, the AI agent runs the self-correcting loop: generate, verify against post-conditions, fix, repeat. One post-condition, \"every endpoint requires authentication\", still fails after many iterations, and the token count keeps rising. What does AI-DLC prescribe here?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Remove the failing post-condition, so that the bolt can finish on time",
+          "explanation": "Wrong. Dropping the post-condition removes the safety net; the judgement lives in writing sound post-conditions."
+        },
+        {
+          "key": "b",
+          "text": "Let the loop keep running, because the self-correcting loop will eventually converge",
+          "explanation": "Wrong. A runaway loop keeps burning tokens; AI-DLC uses halting conditions to stop it."
+        },
+        {
+          "key": "c",
+          "text": "Turn the bolt into a 2-week sprint, so that the team has time to estimate the remaining work in story points",
+          "explanation": "Wrong. A bolt replaces the sprint with a cycle of hours or days; going back to sprints and story points does not fix a non-converging loop."
+        },
+        {
+          "key": "d",
+          "text": "Halting conditions (iteration and token limits) stop the loop, and the problem is escalated to a human",
+          "explanation": "Correct. Halting conditions stop runaway loops, then the problem is escalated to a human."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "\"Halting conditions (iteration and token limits) stop runaway loops — then escalate to a human.\" Where checks cannot converge or be automated, humans still validate.",
+      "source": "from course: 01-Software Processes.md, Page 28 \"Inside an AI-DLC Stage\""
+    },
+    {
+      "type": "written",
+      "points": 2,
+      "stem": "A team adopted AI coding assistants. Developers now open three times as many pull requests per week, but the number of releases per month has not changed, and reviewers complain about a growing review queue. Using the course's view of AI across the SDLC, explain why releases did not speed up, and suggest one change to the team's process. (4 lines max)",
+      "modelAnswer": "AI speeds up the code phase most, so the bottleneck moves downstream: more code must now be reviewed, integrated, secured and deployed, and review and coordination become the constraint. AI does not remove these hand-offs.\nChange: keep pull requests small and frequent, and automate build, test and security scans in CI/CD, so reviewers only judge design and correctness.",
+      "wordLimit": 70,
+      "explanation": "Marking idea: 1 mark for \"bottleneck moves downstream to review/integration/deployment\", 1 mark for a sensible process change (smaller PRs, CI/CD automation, DevOps practices). Any reasonable change is fine (own answer).",
+      "source": "from course: 01-Software Processes.md, Page 25; 03-Collaboration Methods.md, Page 34"
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "A release starts with 120 story points. During iteration 1, the team completes 40 points. The team also raises the estimates of some remaining stories by a total of 6 points, and the product owner adds new stories worth 10 points. How many story points remain at the end of iteration 1 on the project burndown chart?",
+      "options": [
+        {
+          "key": "a",
+          "text": "80",
+          "explanation": "Wrong. 120 − 40 = 80 ignores both the raised estimates and the new stories."
+        },
+        {
+          "key": "b",
+          "text": "96",
+          "explanation": "Correct. 120 − 40 + 6 + 10 = 96."
+        },
+        {
+          "key": "c",
+          "text": "86",
+          "explanation": "Wrong. 120 − 40 + 6 = 86 ignores the 10 points of new stories."
+        },
+        {
+          "key": "d",
+          "text": "74",
+          "explanation": "Wrong. 120 − 40 − 6 = 74 subtracts the raised estimates instead of adding them, and ignores the new stories."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "End = start − completed + changed estimates + new stories = 120 − 40 + 6 + 10 = 96. The project burndown reflects changes to the total number of story points, not only completed work.",
+      "source": "from course: 02-User Stories, Estimation, Planning.md, Page 40 \"Project Burndown Chart\""
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "The backlog for release 1.0 totals 150 story points. Over the last three 2-week sprints, the team's velocity was 27, 33 and 30 points. A stakeholder asks when release 1.0 will be ready. Which reply best follows the course's release planning advice?",
+      "options": [
+        {
+          "key": "a",
+          "text": "\"Release 1.0 will be ready on 12 May, which is exactly 10 weeks from today.\"",
+          "explanation": "Wrong. The slide contrasts an approximate \"after 5-7 iterations\" with \"We will be done on May 1st\"; a fixed date is the wrong way to communicate the plan."
+        },
+        {
+          "key": "b",
+          "text": "\"Our velocity is 30, so we will finish in exactly 5 sprints, and adding two developers next sprint will make it even faster.\"",
+          "explanation": "Wrong. Velocity is not a perfect predictor; it can change with new members, so neither \"exactly\" nor \"faster with more developers\" is reliable."
+        },
+        {
+          "key": "c",
+          "text": "\"We cannot give any estimate until every story in the backlog has been fully detailed.\"",
+          "explanation": "Wrong. Details are added just in time; release plans use story points and velocity without full details."
+        },
+        {
+          "key": "d",
+          "text": "\"We expect release 1.0 to be ready after about 5-6 sprints, and we will update this as our velocity changes.\"",
+          "explanation": "Correct. 150 / 30 = 5 sprints, communicated as an approximation and updated as velocity changes."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Number of iterations = total points / velocity = 150 / 30 = 5. The slide says to communicate this as an approximation (\"ready after 5-7 iterations\"), not a fixed date.",
+      "source": "from course: 02-User Stories, Estimation, Planning.md, Page 34 \"Planning Project Duration\""
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "It is day 6 of a 10-day sprint. The sprint burndown chart has stayed almost flat since day 2, because the shared test database keeps going down. The product owner also asks the team to add an urgent new feature to this sprint. Which response follows the course?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Remove the impediment or get help, reduce scope if needed, and put the new feature in the product backlog",
+          "explanation": "Correct. A flat burndown mid-sprint calls for removing impediments, getting help or reducing scope; new features wait for a later sprint."
+        },
+        {
+          "key": "b",
+          "text": "Add the new feature to this sprint, because the product owner decides what the team builds in each sprint and can change the sprint goal",
+          "explanation": "Wrong. The sprint goal does not change and no features are added during a sprint; the team decides how much to do, not the product owner."
+        },
+        {
+          "key": "c",
+          "text": "Extend the sprint to 14 days, so that the team can finish both the planned stories and the new feature without reducing scope",
+          "explanation": "Wrong. Sprints are time-boxed, so their length does not change."
+        },
+        {
+          "key": "d",
+          "text": "Keep working as planned and add nothing, because a sprint burndown line normally stays flat until the last few days of a sprint",
+          "explanation": "Wrong. A line not tracking down by mid-sprint is a warning sign that needs action, not a normal pattern."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "If the burndown line is not tracking down by mid-sprint: remove impediments, get help, reduce scope or abort the sprint. The sprint goal does not change and no features are added during a sprint.",
+      "source": "from course: 02-User Stories, Estimation, Planning.md, Pages 36 and 39"
+    },
+    {
+      "type": "written",
+      "points": 3,
+      "stem": "The product owner of a clinic booking app writes this backlog item:\n\n\"As a patient, I want to manage my appointments so that I spend less time on the phone.\"\n\n(a) State which INVEST property this item most clearly fails, and why. (b) Split it into three smaller user stories. (c) Write one testable acceptance criterion for one of your stories. (6 lines max)",
+      "modelAnswer": "(a) Small: \"manage\" covers booking, rescheduling, cancelling and more, so it is an epic that cannot be completed within one sprint (also hard to estimate).\n(b) As a patient, I want to book an appointment with a chosen doctor so that I don't need to call the clinic.\nAs a patient, I want to reschedule an appointment so that I can fit it around my work.\nAs a patient, I want to cancel an appointment so that the slot is freed for others.\n(c) Cancel: a patient cannot cancel online less than 24 hours before the appointment; the app shows a message to call the clinic.",
+      "wordLimit": 100,
+      "explanation": "Marking idea: 1 mark each for (a), (b), (c). Keep the epic after splitting. Each story needs one user type, one goal and a benefit. A criterion must be testable (no \"fast\" or \"easy\").",
+      "source": "from course: 02-User Stories, Estimation, Planning.md, Pages 11, 18 and 22"
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "A developer runs these commands in an empty folder:\n\n```\n$ git init\n$ echo \"v1\" > notes.txt\n$ git add notes.txt\n$ echo \"v2\" >> notes.txt\n$ git commit -m \"Add notes\"\n```\n\nWhat does the commit contain, and what does `git status` report for `notes.txt` afterwards?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The commit contains both \"v1\" and \"v2\"; `notes.txt` is unmodified",
+          "explanation": "Wrong. Only the staged snapshot (\"v1\") is committed; \"v2\" was never staged. Only `git commit -a` would have included it."
+        },
+        {
+          "key": "b",
+          "text": "The commit is empty, because `notes.txt` changed after it was staged; `notes.txt` is untracked",
+          "explanation": "Wrong. The staged \"v1\" version is committed, and the file becomes tracked once it is added and committed."
+        },
+        {
+          "key": "c",
+          "text": "The commit contains only \"v1\"; `notes.txt` is shown as modified, with the \"v2\" change not staged",
+          "explanation": "Correct. The commit holds the staged \"v1\"; the working copy now differs from it, so the file is modified but not staged."
+        },
+        {
+          "key": "d",
+          "text": "The commit contains only \"v1\"; `notes.txt` is shown as staged, because it was added before the commit",
+          "explanation": "Wrong. The staged change was used up by the commit; the later \"v2\" edit is unstaged until `git add` runs again."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "`git add` stages the file as it is at that moment (\"v1\"). Only staged changes are committed. The \"v2\" line was added after staging, so the working copy differs from the last commit: the file is tracked and modified, not staged.",
+      "source": "from course: 03-Collaboration Methods.md, Pages 10, 12 and 13"
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "Last week a developer committed and pushed `config/secrets.properties`, which holds a live API key. Today a teammate adds `config/secrets.properties` to `.gitignore` and commits that change. Which statement is correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "The `.gitignore` entry is enough: Git stops tracking the file, and later edits to it no longer show up in `git status`",
+          "explanation": "Wrong. `.gitignore` only keeps untracked files from showing up; an already tracked file stays tracked."
+        },
+        {
+          "key": "b",
+          "text": "`git rm --cached config/secrets.properties` plus a commit stops tracking it and keeps the local file, but the key stays in earlier commits, so it should be replaced",
+          "explanation": "Correct. `git rm --cached` then `git commit` removes the file from Git but leaves it in the folder; old commits still hold the key."
+        },
+        {
+          "key": "c",
+          "text": "Running `git revert <id>` on the commit that added the file removes that commit, and the key, from the project history",
+          "explanation": "Wrong. `git revert` adds a new commit that inverts the old one; the history, and the key in it, is kept."
+        },
+        {
+          "key": "d",
+          "text": "Running `git checkout config/secrets.properties` removes the file from Git tracking while keeping it in the working directory",
+          "explanation": "Wrong. `git checkout <file>` discards uncommitted changes in the file; it does not untrack it."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "An ignored pattern does not affect a file Git already tracks. Untracking needs `git rm --cached` plus a commit. Because history is kept, the key is still in old commits, which is why it must be replaced (rotating the key is own answer).",
+      "source": "from course: 03-Collaboration Methods.md, Pages 15 and 18"
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "Alice and Bob both cloned the team repository when `main` pointed to commit F. Bob then pushed two commits, G and H, to `origin`. Meanwhile, Alice made one local commit, X, on her `main`. Alice now runs `git fetch origin`. Which statement describes her repository right after the fetch?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`origin/main` now points to H, her local `main` still points to X, and `git push origin main` would be rejected until she merges in Bob's work",
+          "explanation": "Correct. Fetch moves only the remote-tracking pointer; her push needs Bob's work merged in first."
+        },
+        {
+          "key": "b",
+          "text": "`origin/main` now points to H, and Git has merged G and H into her local `main` with a new merge commit",
+          "explanation": "Wrong. `git fetch` does not merge; `git pull` is what fetches and merges."
+        },
+        {
+          "key": "c",
+          "text": "`origin/main` still points to F, because fetch only downloads objects and does not move remote-tracking branches",
+          "explanation": "Wrong. Fetch moves the `origin/main` pointer to its up-to-date position."
+        },
+        {
+          "key": "d",
+          "text": "Her local `main` now points to H, and commit X is discarded because it was never pushed",
+          "explanation": "Wrong. Fetch never moves or discards local branches; X stays on her `main`."
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "`git fetch origin` downloads new data and moves the `origin/main` pointer to its up-to-date position; the local branch does not move. A push needs that no one has pushed to the same branch in the meantime, so Alice must pull and merge first.",
+      "source": "from course: 03-Collaboration Methods.md, Pages 29, 30, 31 and 35"
+    },
+    {
+      "type": "written",
+      "points": 2,
+      "stem": "A team of six uses the feature branch workflow. Feature branches often live for three weeks, and merging them into `main` causes large merge conflicts. The team lead proposes trunk-based development. Explain how trunk-based development reduces these conflicts, and state two practices the team must have in place for it to work. (4 lines max)",
+      "modelAnswer": "Developers integrate small, frequent commits into the single trunk at least once a day (or use 1-2 day branches), so each merge holds little change and conflicts are found early, while they are small.\nNeeds: strong automated testing and CI/CD, so that the trunk always stays releasable.",
+      "wordLimit": 70,
+      "explanation": "Marking idea: 1 mark for \"small, frequent (daily) integration → small, early conflicts\"; 1 mark for two practices (automated tests, CI/CD pipeline; small commits also accepted).",
+      "source": "from course: 03-Collaboration Methods.md, Page 32"
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "```java\n@Service\npublic class ReportService {\n    @Autowired\n    private SalesRepository salesRepository;\n\n    public int totalSales() {\n        return salesRepository.findAll().size();\n    }\n}\n\nclass ReportServiceTest {\n    @Test\n    void totalSalesCountsAllSales() {\n        ReportService service = new ReportService();\n        assertEquals(3, service.totalSales());\n    }\n}\n```\n\nA developer runs this plain unit test, with no Spring context, and it fails with a `NullPointerException`. Which explanation and fix are correct?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`@Autowired` is ignored on private fields, so Spring never injected the repository; replacing it with the JSR-330 `@Inject` annotation fixes the test",
+          "explanation": "Wrong. Field injection with `@Autowired` works inside the container; the problem is that no container runs in this test, and `@Inject` would not change that."
+        },
+        {
+          "key": "b",
+          "text": "Spring found more than one `SalesRepository` bean, so it injected none; marking the repository with `@Component` fixes the test",
+          "explanation": "Wrong. Two matching beans would throw an exception at startup, not leave a `null`; and no Spring context runs here at all."
+        },
+        {
+          "key": "c",
+          "text": "Field injection generates a setter automatically, so the test only needs to call `service.setSalesRepository(...)` before the assertion",
+          "explanation": "Wrong. Field injection writes to the field directly; it does not generate setters, so no such method exists."
+        },
+        {
+          "key": "d",
+          "text": "With field injection, the class cannot be created with its dependency outside the DI container; switch to constructor injection so the test can pass in a mock",
+          "explanation": "Correct. Field injection cannot be used without the container; constructor injection lets the test write `new ReportService(mockRepo)`."
+        }
+      ],
+      "answer": [
+        "d"
+      ],
+      "explanation": "Field injection \"has no way of instantiating the class with all its required dependencies\" and \"can't be used without the container\". With `new ReportService()` no container runs, so the field stays `null`. Constructor injection makes testing with mocks easy, which is a key benefit of DI.",
+      "source": "from course: 04-Software Design.md, Pages 8, 13, 14 and 16"
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "A mobile app calls a REST API over an unreliable network. When a call times out, the app automatically sends the exact same request again, up to three times, even though the first request may already have reached the server. Based on the HTTP method properties in the course, for which request is this retry harmless?",
+      "options": [
+        {
+          "key": "a",
+          "text": "`POST /v1/orders` with body `{\"bookId\": 7, \"qty\": 1}`",
+          "explanation": "Wrong. POST is not idempotent, so each retry may create another order."
+        },
+        {
+          "key": "b",
+          "text": "`PUT /v1/users/42/address` with the full new address in the body",
+          "explanation": "Correct. PUT is idempotent: sending the same full update once or several times gives the same result."
+        },
+        {
+          "key": "c",
+          "text": "`POST /v1/books/7/reviews` with body `{\"rating\": 5}`",
+          "explanation": "Wrong. POST is not idempotent, so each retry may create another review."
+        },
+        {
+          "key": "d",
+          "text": "None of them; only GET requests can be retried without side effects",
+          "explanation": "Wrong. GET is not the only idempotent method; PUT and DELETE are idempotent too."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "shuffle": false,
+      "explanation": "An idempotent method gives the same result whether it is called once or several times in a row. GET, PUT and DELETE are idempotent; POST is neither safe nor idempotent.",
+      "source": "from course: 04-Software Design.md, Page 23 \"HTTP Methods\""
+    },
+    {
+      "type": "single",
+      "points": 1,
+      "stem": "A developer sets up a nightly agent loop for a repository. Each night the agent picks failing tests from CI, writes fixes, and marks each fix \"done\" after reading its own diff. It keeps no record outside the chat session, so the next night it starts from scratch and often re-fixes the same tests. Which two failure modes does this loop show?",
+      "options": [
+        {
+          "key": "a",
+          "text": "Blind loop and tangled loop",
+          "explanation": "Wrong. The loop does its own discovery (it reads failing CI), so it is not blind, and nothing suggests parallel agents colliding (tangled)."
+        },
+        {
+          "key": "b",
+          "text": "Manual loop and nodding loop",
+          "explanation": "Wrong. Nodding fits, but the loop runs nightly on its own, so it is not manual."
+        },
+        {
+          "key": "c",
+          "text": "Nodding loop and amnesiac loop",
+          "explanation": "Correct. It approves its own output (no verification: nodding) and keeps no state (no persistence: amnesiac)."
+        },
+        {
+          "key": "d",
+          "text": "Amnesiac loop and blind loop",
+          "explanation": "Wrong. Amnesiac fits, but the loop finds its own work from CI, so it is not blind."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Each failure mode is one of the five moves skipped. No verification (the agent approves its own output) gives a nodding loop. No persistence (no state outside the conversation) gives an amnesiac loop.",
+      "source": "from course: 04-Software Design.md, Pages 36, 38 and 39"
+    },
+    {
+      "type": "written",
+      "points": 3,
+      "stem": "Your team adds an AI feature to a customer-support REST API. Each new complaint, which includes the customer's name, phone number and order history, is sent to a third-party LLM API. The LLM returns a one-line summary, which is saved to the database and shown on a dashboard. Identify three risks of shipping this feature, and give one engineering measure for each. (6 lines max)",
+      "modelAnswer": "Privacy: names and phone numbers (PII) go to a third-party model. Redact PII before the call, check the provider's retention and training terms, or self-host.\nReliability: LLM output is stochastic and its format is inconsistent; it may fail silently. Validate and parse the summary before saving it, and fall back to the raw complaint when the API fails.\nLatency: each call takes hundreds of ms to seconds. Use timeouts, retries and streaming, or summarise asynchronously.\nCost: you pay per input and output token. Trim the prompt (do not send the full order history) and cache results.",
+      "wordLimit": 100,
+      "explanation": "Any three of the four risks. Marking idea: 1 mark per risk with a matching measure.",
+      "source": "from course: 04-Software Design.md, Pages 29 and 31"
+    }
+  ]
+}
