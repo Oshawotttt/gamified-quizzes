@@ -1,0 +1,14 @@
+{
+  "name": "gamified-quizzes",
+  "owner": {
+    "name": "Oshawotttt"
+  },
+  "description": "Quiz authoring skills for the gamified-quizzes practice site.",
+  "plugins": [
+    {
+      "name": "quizzer",
+      "source": "./plugin",
+      "description": "Format and generate quizzes, build offline HTML quiz pages, and convert quizzes for the gamified-quizzes question banks."
+    }
+  ]
+}

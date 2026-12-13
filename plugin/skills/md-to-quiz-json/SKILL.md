@@ -96,7 +96,7 @@ node scripts/add-quiz.mjs <output .json> --bank <id> --dry-run
 - A skipped duplicate is not an error. It means the bank already has that stem. Tell the user which questions were skipped.
 - Never run it without `--dry-run`. Adding to the bank is the user's step.
 
-Rule source: `docs/CONTRACTS.md` and `js/bank.js` in the repo. In an installed copy they are `lib/bank.js` and `lib/import.js` in this skill's directory.
+Rule source: `../../lib/bank.js` and `../../lib/import.js`, relative to this skill's directory. In the `gamified-quizzes` repo, `docs/CONTRACTS.md` describes them.
 
 ## Report
 

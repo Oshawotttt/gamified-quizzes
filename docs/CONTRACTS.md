@@ -1,8 +1,8 @@
 # Contracts
 
-All modules are browser ES modules under `js/`, importable from Node.
+All modules are browser ES modules, importable from Node. They are in `js/`, except `bank.js` and `import.js`, which are in `plugin/lib/` so that the quizzer plugin ships them.
 
-## Bank index and bank file (`banks/index.json`, `banks/<id>/bank.json`, `js/bank.js`)
+## Bank index and bank file (`banks/index.json`, `banks/<id>/bank.json`, `plugin/lib/bank.js`)
 
 Several banks, each in its own folder `banks/<id>/` holding `bank.json` and `images/`. `banks/index.json` lists them. There are no quiz filters or topic tags inside a bank.
 
@@ -61,7 +61,7 @@ Markdown subset (all markdown fields): paragraphs, bold, italic, inline code, fe
 
 `renderMarkdown(md, { base })` (`js/markdown.js`): resolves images against `base` (`banks/<id>/images/...` in the page), wraps tables in `<div class="scroll">` so wide tables scroll inside their box instead of widening the page, escapes `& < > " '` (raw HTML is escaped), and accepts CRLF line endings.
 
-## Import file (`js/import.js`, `scripts/add-quiz.mjs`)
+## Import file (`plugin/lib/import.js`, `scripts/add-quiz.mjs`)
 
 The file written for each generated or formatted quiz. Anywhere on disk; images beside it in an `images/` folder.
 

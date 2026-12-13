@@ -5,7 +5,7 @@ import { cpSync, mkdtempSync, mkdirSync, readFileSync, readdirSync, rmSync, writ
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { planImport } from "../js/import.js";
+import { planImport } from "../plugin/lib/import.js";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 
@@ -107,7 +107,7 @@ test("a missing title is an error", () => {
 
 function tempRepo() {
   const dir = mkdtempSync(join(tmpdir(), "repo-"));
-  for (const d of ["js", "scripts", "banks"]) cpSync(join(repo, d), join(dir, d), { recursive: true });
+  for (const d of ["plugin", "scripts", "banks"]) cpSync(join(repo, d), join(dir, d), { recursive: true });
   cpSync(join(repo, "package.json"), join(dir, "package.json"));
   return dir;
 }

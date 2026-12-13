@@ -5,7 +5,7 @@ import { cpSync, mkdtempSync, writeFileSync, mkdirSync, readFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateBank, validateIndex } from "../js/bank.js";
+import { validateBank, validateIndex } from "../plugin/lib/bank.js";
 
 const IMAGES = new Set(["images/q0002-diagram.png", "images/q0003-chip.jpg"]);
 const imageExists = (p) => IMAGES.has(p);
@@ -175,7 +175,7 @@ for (const [name, index, pattern] of brokenIndexes) {
 
 function tempBanksRepo(index, banks = {}) {
   const dir = mkdtempSync(join(tmpdir(), "repo-"));
-  for (const d of ["js", "scripts"]) cpSync(join(repo, d), join(dir, d), { recursive: true });
+  for (const d of ["plugin", "scripts"]) cpSync(join(repo, d), join(dir, d), { recursive: true });
   mkdirSync(join(dir, "banks"));
   writeFileSync(join(dir, "banks", "index.json"), typeof index === "string" ? index : JSON.stringify(index));
   for (const [id, bank] of Object.entries(banks)) {
