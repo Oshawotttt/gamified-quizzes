@@ -1,6 +1,8 @@
 {
-  "name": "create-quiz",
-  "version": "0.3.0",
-  "description": "Format quiz screenshots/text into question and answer docs, generate practice quizzes from examples and course content, and build HTML quiz pages with images.",
-  "author": { "name": "Oshawotttt" }
+  "name": "quizzer",
+  "version": "1.0.0",
+  "description": "Format quiz screenshots/text into question and answer docs, generate practice quizzes from examples and course content, build HTML quiz pages with images, and convert answer docs into question-bank import files.",
+  "author": {
+    "name": "Oshawotttt"
+  }
 }

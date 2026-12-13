@@ -7,7 +7,7 @@
 import { readFileSync, existsSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { validateBank, validateIndex } from "../js/bank.js";
+import { validateBank, validateIndex } from "../plugin/lib/bank.js";
 
 const repo = fileURLToPath(new URL("..", import.meta.url));
 

@@ -1,17 +1,10 @@
 #!/usr/bin/env node
 // Validate an import file (I2) against the question bank rules, without a bank.
 // Usage: node validate-import.mjs <import file>
-// Rules come from lib/import.js (copied in by the installer) or, inside the
-// gamified-quizzes repo, from js/import.js.
+// Rules come from the plugin's lib/import.js, the same code the question bank uses.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-
-let planImport;
-try {
-  ({ planImport } = await import("./lib/import.js"));
-} catch {
-  ({ planImport } = await import("../../../js/import.js"));
-}
+import { planImport } from "../../lib/import.js";
 
 const file = process.argv[2];
 if (!file) {

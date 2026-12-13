@@ -1,12 +1,14 @@
 {
-  "name": "create-quiz",
-  "owner": { "name": "Oshawotttt" },
-  "description": "Local marketplace for the quizzer plugin.",
+  "name": "gamified-quizzes",
+  "owner": {
+    "name": "Oshawotttt"
+  },
+  "description": "Quiz authoring skills for the gamified-quizzes practice site.",
   "plugins": [
     {
-      "name": "create-quiz",
-      "source": "./",
-      "description": "Format and generate quiz docs."
+      "name": "quizzer",
+      "source": "./plugin",
+      "description": "Format and generate quizzes, build offline HTML quiz pages, and convert quizzes for the gamified-quizzes question banks."
     }
   ]
 }

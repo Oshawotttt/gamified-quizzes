@@ -1,1 +1,2 @@
 - [ ] CLI to delete questions
+- [ ] Plugin: add skill to index everything into markdown

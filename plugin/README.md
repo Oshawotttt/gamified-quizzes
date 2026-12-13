@@ -1,32 +1,27 @@
-# elearn-html-quiz
+# quizzer
 
-Claude Code plugin `quizzer`. It turns quizzes into practice material: formatted question and answer docs, generated practice quizzes, and an HTML quiz page that students can attempt offline. The page is a single file, or a folder with the page and its images when the quiz has images.
+Claude Code plugin. It turns quizzes into practice material: formatted question and answer docs, generated practice quizzes, an HTML quiz page that students can attempt offline, and import files for the [gamified-quizzes](../README.md) question banks. The page is a single file, or a folder with the page and its images when the quiz has images.
 
 ## Installation
 
 In Claude Code, run:
 
 ```
-/plugin install create-quiz --marketplace Oshawotttt/elearn-html-quiz
+/plugin marketplace add Oshawotttt/gamified-quizzes
+/plugin install quizzer@gamified-quizzes
 ```
 
-This adds the marketplace if it is not added yet, then installs the plugin.
-
-Or add the marketplace and install in two steps:
+Only this `plugin/` folder is installed. Adding the marketplace clones the whole repo, including the question banks. To leave them out, add it from a shell instead:
 
 ```
-/plugin marketplace add Oshawotttt/elearn-html-quiz
-/plugin install create-quiz@create-quiz
+claude plugin marketplace add Oshawotttt/gamified-quizzes --sparse .claude-plugin plugin
 ```
 
-From a local clone, pass the folder path instead:
+From a local clone, pass the folder path to `/plugin marketplace add`.
 
-```
-/plugin marketplace add ./elearn-html-quiz
-/plugin install create-quiz@create-quiz
-```
+Restart Claude Code if the commands do not show up. To update later, run `/plugin marketplace update gamified-quizzes`, then `/plugin update quizzer@gamified-quizzes`.
 
-Restart Claude Code if the commands do not show up. To update later, run `/plugin marketplace update create-quiz`.
+This plugin replaces `create-quiz` and the skill installed by `npx github:Oshawotttt/gamified-quizzes`. If you have them, run `/plugin uninstall create-quiz@create-quiz` and delete `~/.claude/skills/md-to-quiz-json`.
 
 ## Skills
 
@@ -37,6 +32,7 @@ Each skill runs only when you type its command.
 | `/format-quiz-docs [word\|md] [output path]` | Quiz screenshots (including eLearn quiz reviews) or quiz text | `<name>-Questions` and `<name>-Answers` docs |
 | `/generate-quiz-docs [word\|md] [output path] [count / topics]` | Example quizzes and/or course content | A new practice quiz as `<name>-Questions` and `<name>-Answers` docs |
 | `/build-quiz-html <questions.md \| screenshots \| text> [output folder]` | A Questions.md, screenshots or text | `<name>.html`, or the folder `<name>/` with `<name>.html` and `images/` when the quiz has images; plus `<name>-Questions.md` when the input was not already a Questions.md |
+| `/md-to-quiz-json <answers.md> [output .json path]` | An Answers.md | `<name>.json`, an import file for a question bank, plus `images/` when the quiz has images. Needs Node.js 18 or later |
 
 - Docs default to `.docx`. Pass `md` for Markdown, or both.
 - The Answers doc tags each answer `(given)`, `(from course: <file>)` or `(own answer)`. Check the `(own answer)` ones.
@@ -46,7 +42,7 @@ Typical flow: `/format-quiz-docs md` or `/generate-quiz-docs md`, then `/build-q
 
 ## Question format
 
-All three skills share one Markdown format for Questions docs: [`skills/format-quiz-docs/questions-format.md`](skills/format-quiz-docs/questions-format.md). In short:
+The skills share one Markdown format for Questions docs: [`skills/format-quiz-docs/questions-format.md`](skills/format-quiz-docs/questions-format.md). In short:
 
 - `# <title> - Questions`, then an optional intro paragraph.
 - Each question starts with `**Question N** (P points)`. `(Select all that apply)` marks multi-select.
@@ -123,7 +119,7 @@ Telegram Desktop warns that opening a file may reveal your IP address. It shows 
 
 - Answer key, auto-marking or instant feedback inside the HTML page.
 - Autosave to a file in Firefox and Safari: those browsers have no API for it. Use Export.
-- Hosting the quiz online. The page is a local file.
+- Hosting the HTML quiz page online. It is a local file. For online practice, use the gamified-quizzes site.
 - Any network request from the page, including remote images (`http://`, `https://`, `//`).
 - Embedding images inside the `.html` (base64). The page references image files in `images/`; ship the `.html` and `images/` together in one folder.
 - Generating new diagrams or pictures in `/generate-quiz-docs`. It only reuses existing images.

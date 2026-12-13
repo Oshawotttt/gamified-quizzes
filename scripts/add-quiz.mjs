@@ -8,8 +8,8 @@
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { BANK_ID_PATTERN, validateIndex } from "../js/bank.js";
-import { planImport } from "../js/import.js";
+import { BANK_ID_PATTERN, validateIndex } from "../plugin/lib/bank.js";
+import { planImport } from "../plugin/lib/import.js";
 
 const USAGE = [
   "Usage: node scripts/add-quiz.mjs <import file> --bank <id> [--dry-run]",
