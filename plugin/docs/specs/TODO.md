@@ -1,1 +1,0 @@
-- [x] Add support for photos
