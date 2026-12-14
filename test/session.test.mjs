@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createSession } from "../js/session.js";
-import { createProgressStore } from "../js/progress.js";
-import { pickNext } from "../js/select.js";
+import { createSession } from "../frontend/js/session.js";
+import { createProgressStore } from "../frontend/js/progress.js";
+import { pickNext } from "../frontend/js/select.js";
 
 function memoryStorage() {
   const data = new Map();

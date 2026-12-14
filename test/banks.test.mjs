@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { loadIndex, bankFromUrl, INDEX_URL } from "../js/banks.js";
+import { loadIndex, bankFromUrl, INDEX_URL } from "../frontend/js/banks.js";
 
 const INDEX = { version: 1, banks: [{ id: "cs203", name: "CS203" }, { id: "os", name: "Operating Systems" }, { id: "db", name: "Databases" }] };
 

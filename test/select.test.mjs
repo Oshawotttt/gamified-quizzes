@@ -1,8 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import * as select from "../js/select.js";
-import { pickNext } from "../js/select.js";
-import { statusMap } from "../js/progress.js";
+import * as select from "../frontend/js/select.js";
+import { pickNext } from "../frontend/js/select.js";
+import { statusMap } from "../frontend/js/progress.js";
 
 // Deterministic PRNG for repeatable tests.
 function mulberry32(seed) {

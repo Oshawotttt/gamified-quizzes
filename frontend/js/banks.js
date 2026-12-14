@@ -1,5 +1,5 @@
 // Bank list for the picker screen (I-index). DOM-free so it can be tested in Node.
-import { validateIndex } from "../plugin/lib/bank.js";
+import { validateIndex } from "../../plugin/lib/bank.js";
 
 export const INDEX_URL = "banks/index.json";
 

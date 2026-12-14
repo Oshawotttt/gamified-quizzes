@@ -1,6 +1,6 @@
 # Contracts
 
-All modules are browser ES modules, importable from Node. They are in `js/`, except `bank.js` and `import.js`, which are in `plugin/lib/` so that the quizzer plugin ships them.
+All modules are browser ES modules, importable from Node. They are in `frontend/js/`, except `bank.js` and `import.js`, which are in `plugin/lib/` so that the quizzer plugin ships them.
 
 ## Bank index and bank file (`banks/index.json`, `banks/<id>/bank.json`, `plugin/lib/bank.js`)
 
@@ -23,7 +23,7 @@ Bank file `banks/<id>/bank.json`, fetched by the page:
 
 `nextId` is greater than every numeric id in `questions`. Ids are unique per bank: `q0001` can exist in two banks. Images are not shared between banks; each bank holds its own copies.
 
-`js/banks.js` (DOM-free, used by the page): `INDEX_URL` (`banks/index.json`), `bankDir(id)` (`banks/<id>`), `loadIndex(fetchJson) => Promise<{ banks: [{ id, name }], error: string | null }>` (index order; never rejects: a failed fetch or an index that fails `validateIndex` gives `banks: []` and an error message), `bankFromUrl(search, banks) => { id, name } | null` (reads `?bank=<id>`; null when missing, empty or not listed).
+`frontend/js/banks.js` (DOM-free, used by the page): `INDEX_URL` (`banks/index.json`), `bankDir(id)` (`banks/<id>`), `loadIndex(fetchJson) => Promise<{ banks: [{ id, name }], error: string | null }>` (index order; never rejects: a failed fetch or an index that fails `validateIndex` gives `banks: []` and an error message), `bankFromUrl(search, banks) => { id, name } | null` (reads `?bank=<id>`; null when missing, empty or not listed).
 
 Question:
 
@@ -59,7 +59,7 @@ Markdown subset (all markdown fields): paragraphs, bold, italic, inline code, fe
 - In `bank.json`, image paths are relative to `banks/<id>/`; files are in `banks/<id>/images/`. Extensions: `.png .jpg .jpeg .gif .webp .svg`. File names contain no spaces.
 - Image paths must be exactly `images/<file>` (no sub-folders, no `..`); all images of a bank live flat in `banks/<id>/images/`, so the page resolves them with one base path (`banks/<id>`).
 
-`renderMarkdown(md, { base })` (`js/markdown.js`): resolves images against `base` (`banks/<id>/images/...` in the page), wraps tables in `<div class="scroll">` so wide tables scroll inside their box instead of widening the page, escapes `& < > " '` (raw HTML is escaped), and accepts CRLF line endings.
+`renderMarkdown(md, { base })` (`frontend/js/markdown.js`): resolves images against `base` (`banks/<id>/images/...` in the page), wraps tables in `<div class="scroll">` so wide tables scroll inside their box instead of widening the page, escapes `& < > " '` (raw HTML is escaped), and accepts CRLF line endings.
 
 ## Import file (`plugin/lib/import.js`, `scripts/add-quiz.mjs`)
 
@@ -94,7 +94,7 @@ node scripts/add-quiz.mjs <import file> --new <id> --name "<display name>" [--dr
 - The import file is not deleted or moved.
 - `planImport(bank, importJson, { imageExists, bankImageExists, today })` returns `{ errors, added, skipped, newBank, imageCopies }`; `newBank` is null on any error.
 
-## Marking (`js/marking.js`)
+## Marking (`frontend/js/marking.js`)
 
 ```js
 markAnswer(question, response) => MarkResult
@@ -112,7 +112,7 @@ questionPoints(question) // points, default 1
 - Selected keys that are not option keys are ignored by the score (neither a correct nor a wrong choice) but make `allOrNothing` 0.
 - Written: `markAnswer` gives no score, outcome `shown`. The session does not record that result: the user self-marks (see Session). Status `shown` (older attempts only) counts like `right` in selection.
 
-## Progress store (`js/progress.js`)
+## Progress store (`frontend/js/progress.js`)
 
 Progress is kept per bank. localStorage key `gamified-quizzes.progress.v1.<bankId>` (prefixed because every `oshawotttt.github.io/*` site shares one origin and one localStorage). The stored value (no `bank` field; the key names the bank):
 
@@ -151,7 +151,7 @@ bankStats(questionIds, attempts) => { total, unseen, wrong, partial, guessed, ri
 - `reset()` removes the bank's progress key; the corrupt-copy key is left alone.
 - Corrupt or wrong-version stored JSON: the store starts empty and keeps the raw text under `gamified-quizzes.progress.corrupt.<bankId>`.
 
-## Selection (`js/select.js`)
+## Selection (`frontend/js/select.js`)
 
 ```js
 // Buckets by status: correct = right|shown, guessed = guessed, wrong = wrong|partial, unseen = unseen.
@@ -177,7 +177,7 @@ pickNext(questionIds, attempts, { recent: string[], rng: () => number }) => stri
 - Recent window: excludes the last `min(10, floor(n / 2))` of `recent`, n = bank size; a window of 0 (bank of 1 question) excludes nothing. If exclusion empties the candidate set, the exclusion is dropped for that pick.
 - The recent window is a module constant, not exported.
 
-## Session (`js/session.js`)
+## Session (`frontend/js/session.js`)
 
 `createSession({ questions, store, pick, now, rng })`: states `question` then `feedback` (`empty` when the bank has no questions).
 

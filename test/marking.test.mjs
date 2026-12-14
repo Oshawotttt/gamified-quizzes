@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { markAnswer } from "../js/marking.js";
+import { markAnswer } from "../frontend/js/marking.js";
 
 const opt = (key) => ({ key, text: key.toUpperCase(), explanation: `About ${key}.` });
 
