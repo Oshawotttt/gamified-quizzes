@@ -13,7 +13,6 @@ A static site on GitHub Pages (https://oshawotttt.github.io/gamified-quizzes/). 
 - `js/`: browser ES modules, also importable from Node (`package.json` has `"type": "module"`, no dependencies).
 - `scripts/`: Node scripts (`validate-bank.mjs`, `add-quiz.mjs`).
 - `test/`: `node --test`.
-- `examples/sample-import/`: a sample import file and its image.
 - `index.html`, `css/app.css`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`: the page.
 
 ## Modules (`js/` and `plugin/lib/`)

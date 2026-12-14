@@ -45,8 +45,6 @@ Banks live in `banks/<id>/` (`bank.json` and `images/`), listed with display nam
 
 Renaming or deleting a bank, or moving questions between banks, is done by hand (edit the files).
 
-`examples/sample-import/` holds a sample import (added to a new bank it gets `q0001`-`q0006`). Its image is an SVG (`five-state-model.svg`, a five-state process diagram drawn for the sample); its true/false and image questions were written for the sample (sources are given in the file).
-
 The import file can also be written by the plugin's `/md-to-quiz-json` skill (see below).
 
 ## Claude Code plugin
