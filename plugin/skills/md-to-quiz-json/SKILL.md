@@ -32,7 +32,8 @@ Write the file as 2-space indented JSON. Escape quotes, backslashes and newlines
 - `(N points)` sets `points: N`. No points given: omit `points` (it defaults to 1).
 - `(Select all that apply)` sets `type: "multi"`.
 - Options present and no "select all": `type: "single"`.
-- No options and a `Model answer:` blockquote: `type: "written"`.
+- No options and a `Model answer:` blockquote: `type: "written"`. This includes `(Short answer)`; without a blockquote, use the text of its `Answer:` paragraph as `modelAnswer`.
+- `(Put in order)`: the question bank has no ordering type. Leave the question out, convert the rest, and report its number.
 - `(True/False)`: `type: "single"`, options `True` and `False` (keys `a`, `b`), and `shuffle: false`.
 
 ### Stem
@@ -40,6 +41,8 @@ Write the file as 2-space indented JSON. Escape quotes, backslashes and newlines
 - The stem is all the text between the header line and the first option line. For a written question, it ends before the `Answer` paragraph.
 - Keep the markdown as it is: code fences, tables, numbered lists, bold, italics and inline code.
 - Drop the `**Question N**` header line itself.
+- `**Background (Questions A-B)**` block: the bank shows one question at a time, so put the background text at the start of the stem of every question from A to B, then a blank line. Drop the header line. It is not part of the question before it.
+- HTML tags: the site shows them as plain text. In every field, outside code, replace `<sup>` and `<sub>` with Unicode characters (`O(N<sup>2</sup>)` becomes `O(N²)`, `log<sub>2</sub>` becomes `log₂`). If a character has no Unicode form, use `^` or `_`, such as `N^(k/2)`. Replace `<b>` and `<strong>` with `**`, and `<i>` and `<em>` with `*`. Drop other tags and keep their text.
 
 ### Options (single and multi)
 
@@ -104,5 +107,5 @@ Tell the user:
 
 - The output path and the number of questions by type.
 - The option explanations that you wrote yourself (the answer paragraph had no reason for them), listed by question number, so they can check them.
-- Any question you stopped on, with the reason.
+- Any question you left out (ordering) or stopped on, with the reason.
 - The command to add it, run in the gamified-quizzes repo: `node scripts/add-quiz.mjs <output .json> --bank <id>` (or `--new <id> --name "<display name>"` for a new bank).

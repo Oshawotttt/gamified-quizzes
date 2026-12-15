@@ -96,6 +96,33 @@ node scripts/add-quiz.mjs <import file> --new <id> --name "<display name>" [--dr
 - The import file is not deleted or moved.
 - `planImport(bank, importJson, { imageExists, bankImageExists, today })` returns `{ errors, added, skipped, newBank, imageCopies }`; `newBank` is null on any error.
 
+## Questions doc and offline quiz page (`plugin/skills/`)
+
+A separate format from the bank and import files. Its full definition is `plugin/skills/format-quiz-docs/questions-format.md`; the plugin's skills write it, and `plugin/skills/build-quiz-html/quiz-template.html` parses it in the browser. Change both together, with `test/quiz-template.test.mjs`.
+
+`parseBank(md)` => `{ title, intro, questions, backgrounds }`:
+
+- Question: `{ n, points: number | null, type, stem, opts: [{ letter, text }], wordLimit: number | null }`.
+- Background: `{ from, to, before, text }`. `from` and `to` are question numbers; `before` is the index in `questions` of the question it is shown above.
+
+| `type` | Header marker | Options | Saved answer (`answers[n]`) | Counts as answered |
+|---|---|---|---|---|
+| `single` | none | yes | `"b"` | one picked |
+| `multi` | `(Select all that apply)` | yes | `["a", "c"]` | at least one ticked |
+| `order` | `(Put in order)` | yes | `{ "a": 2, "b": 1 }`: letter to position, from 1 | every item placed |
+| `short` | `(Short answer)` | no | text | not blank |
+| `written` | none | no | text | not blank |
+
+- Marks: `(P points)`; `(P marks)` is also read. Absent: `points` is `null`, and no total is shown.
+- Option letters: `a` to `z`, then `aa`, `ab`, ... (`optionLabel`), no maximum. The first option must be `a`, and a two-letter option counts only in sequence.
+- `wordLimit`: default 250 for `written`, `null` for `short` and the other types.
+- HTML: everything is escaped, then matched attribute-free pairs of `sup sub b strong i em u s kbd`, and `br`, are restored outside code.
+- `placeItem(answer, letter, position)` returns a new ordering answer; an item already at that position swaps. Two items never share a position.
+- State in localStorage under `quizzer:<name>`: `{ answers, flags, started, pausedMs, pausedAt }`, times in ms. `pausedAt` is `null` while the timer runs. `elapsedMs` = (`pausedAt` or now) - `started` - `pausedMs`. A state saved without the pause fields still loads.
+- The panda's `quizzer:panda-shot` is in sessionStorage.
+
+Differences from the bank: it has no `order` or `short` type, no backgrounds, no HTML tags and at most 8 options. `/md-to-quiz-json` maps `short` to `written`, copies a background into each stem, converts the tags, leaves out `order` questions and stops on more than 8 options.
+
 ## Marking (`frontend/js/marking.js`)
 
 ```js

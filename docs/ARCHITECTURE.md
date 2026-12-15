@@ -53,6 +53,7 @@ Data flow: `app.js` fetches `banks/index.json` (via `banks.js`) and shows the pi
 - The streak is derived from the saved attempts (`currentStreak`), so it is per bank and needs no storage of its own.
 - `prefers-reduced-motion` stops all motion and the confetti; the shot then changes pose without moving.
 - Each panda drawing has its own clip path id: two drawings that share one break when one is hidden.
+- The plugin's offline quiz page (`plugin/skills/build-quiz-html/quiz-template.html`) has the same look. It is one self-contained file, so it holds copies of the colours, sky, panda (dance, scared and dead only) and fonts. A change to the look here does not reach it: update both.
 - The panda is an original drawing. Do not copy another product's mascot: the site is public.
 
 ## Out of scope
