@@ -209,21 +209,24 @@ pre code { font-size: 1em; }
   header { padding-block: 16px; padding-inline: max(40px, env(safe-area-inset-left)); gap: 12px; }
   header h1 { font-size: 25px; }
   .btn.icon { width: auto; padding: 0 16px 0 12px; }
-  main { display: grid; justify-content: center; align-items: start; padding-inline: 40px; }
-  .mascot { position: sticky; top: 92px; }
+  main { display: grid; justify-content: center; align-items: start; padding-inline: max(40px, calc(50% - var(--column) / 2)); }
 
-  [data-screen="picker"] main { grid-template-columns: 400px minmax(0, 572px); gap: 56px; padding-top: 26px; }
-  [data-screen="picker"] #panda { width: min(370px, 58vh); margin: 0 auto; }
-  #picker h2 { font-size: 42px; text-align: left; margin-top: 12px; }
+  /* One centred column; the panda stands on the search field or the card, so it needs no column of its own. */
+  .mascot { position: relative; z-index: 3; }
+  main { --column: 720px; }
+  [data-screen="picker"] main { grid-template-columns: minmax(0, 1fr); padding-top: 30px; }
+  [data-screen="picker"] :is(.mascot, .col) { grid-area: 1 / 1; }
+  [data-screen="picker"] .mascot { justify-self: end; margin-right: 30px; }
+  [data-screen="picker"] #panda { width: 124px; margin: 0; }
+  [data-screen="picker"] .col { padding-top: 78px; }
+  #picker h2 { font-size: 42px; text-align: left; margin: 0 150px 22px 0; }
   #bankList { gap: 14px; }
 
-  [data-screen="bank"] main { grid-template-columns: 270px minmax(0, 700px); gap: 0 44px; }
-  .counts { grid-column: 1 / -1; margin-bottom: 18px; }
-  [data-screen="bank"] .mascot { flex-direction: column-reverse; gap: 6px; margin: 0; padding: 0; }
-  [data-screen="bank"] #panda { width: min(270px, 46vh); }
-  .say { text-align: center; padding: 12px 26px; }
-  .say b { font-size: 26px; }
-  .say span { font-size: 16px; }
+  [data-screen="bank"] main { --column: 860px; grid-template-columns: minmax(0, 1fr) fit-content(400px); gap: 0 20px; }
+  .counts { align-self: end; margin-bottom: 20px; }
+  [data-screen="bank"] .col { grid-column: 1 / -1; }
+  [data-screen="bank"] .mascot { justify-content: flex-end; margin: 4px 26px -13px 0; padding: 0; }
+  [data-screen="bank"] #panda { width: 100px; order: 1; }
   .card { padding: 26px 24px 22px; }
   .stem { font-size: 21px; }
   .compare { grid-template-columns: 1fr 1fr; }
@@ -240,6 +243,8 @@ pre code { font-size: 1em; }
   .sun { width: 130px; height: 130px; right: auto; left: -42px; top: 104px; }
   .moon { width: 66px; right: auto; left: 22px; top: 128px; }
 }
+/* On a narrow laptop the column reaches the edge: keep the sun and moon low, behind the cards and not behind text. */
+@media (min-width: 820px) and (max-width: 1150px) { .sun, .moon { top: auto; bottom: 40px; } }
 @media (max-width: 819.98px) {
   /* The column fills the screen, so the buttons are at the bottom for a short question too. */
   body, [data-screen="bank"] :is(main, .col, #quiz, #stats) { display: flex; flex-direction: column; }
