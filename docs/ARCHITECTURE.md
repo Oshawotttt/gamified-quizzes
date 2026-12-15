@@ -6,7 +6,7 @@ A static site on GitHub Pages (https://oshawotttt.github.io/gamified-quizzes/). 
 
 ## Folders
 
-- `banks/`: `index.json` (the bank list: id and display name, in picker order), `banks/<id>/bank.json` (one question bank) and `banks/<id>/images/` (flat, that bank's images only).
+- `banks/`: `index.json` (the bank list: id, number and display name, newest bank first, which is the picker order), `banks/<id>/bank.json` (one question bank) and `banks/<id>/images/` (flat, that bank's images only).
 - `plugin/`: the `quizzer` plugin, and the only folder an install copies. `skills/` holds its four skills and `lib/` holds `bank.js` and `import.js`, used by the plugin, the site and the scripts. `plugin/package.json` marks `lib/` as ES modules in an installed copy. Nothing in `plugin/` may import from outside it.
 - `.claude-plugin/marketplace.json`: the marketplace entry that points to `plugin/`.
 - `.nojekyll`: GitHub Pages serves the files as they are, without running the plugin's Markdown through Jekyll.

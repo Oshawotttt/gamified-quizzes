@@ -7,13 +7,15 @@ All modules are browser ES modules, importable from Node. They are in `frontend/
 Several banks, each in its own folder `banks/<id>/` holding `bank.json` and `images/`. `banks/index.json` lists them. There are no quiz filters or topic tags inside a bank.
 
 ```json
-{ "version": 1, "banks": [ { "id": "cs203", "name": "CS203" } ] }
+{ "version": 1, "banks": [ { "id": "cs203-hard", "number": 3, "name": "CS203-Hard" }, { "id": "cs203", "number": 1, "name": "CS203" } ] }
 ```
 
 - `id`: `^[a-z0-9][a-z0-9-]*$`, unique in the list; names the folder `banks/<id>/`.
 - `name`: required, non-empty string; the display name on the picker and in the page header. The name lives only in the index: `bank.json` has no `name` field.
-- List order is the picker order.
-- `validateIndex(json) => string[]` (empty = valid) catches a bad version, `banks` not an array, bad or duplicate ids and a missing or empty name; it does not check that folders exist.
+- `number`: required integer >= 1, unique, rising with each new bank. Numbers must be strictly descending down the list; gaps are allowed (a bank can be deleted by hand).
+- List order is the picker order: the most recently created bank first. Adding questions to a bank does not move it.
+- `id` is never renamed to reorder banks: it names the bank's folder, its `?bank=` link and its saved progress.
+- `validateIndex(json) => string[]` (empty = valid) catches a bad version, `banks` not an array, bad or duplicate ids, a missing or empty name, and a `number` that is missing, 0, negative, not an integer, a string, a duplicate or higher than the one before it (the error names `banks[i].number`). It does not check that folders exist, or that the numbers match the real creation order.
 
 Bank file `banks/<id>/bank.json`, fetched by the page:
 
@@ -82,7 +84,7 @@ node scripts/add-quiz.mjs <import file> --new <id> --name "<display name>" [--dr
 - Exactly one of `--bank <id>` or `--new <id> --name "<display name>"` is required; there is no default bank. Exit 1 with nothing written for: neither flag, both flags, `--new` without `--name`, `--name` with `--bank`, `--new` with an empty `--name`, an unknown option, a flag without a value, a flag given twice. (A typo must not write to the wrong place.)
 - `--bank` with an id not in the index: exit 1, lists the known ids. `--new` with an id not matching `^[a-z0-9][a-z0-9-]*$`, already in the index or with an existing `banks/<id>/` folder: exit 1, nothing written.
 - First it checks `banks/index.json` with `validateIndex`; if invalid, exit 1 with nothing written.
-- `--new` creates `banks/<id>/bank.json` = `{ "version": 1, "nextId": 1, "questions": [...] }` (first id `q0001`) and `banks/<id>/images/` (even with no images), and appends `{ id, name }` to the end of `banks/index.json`, rewritten as 2-space indented JSON (same writer as `bank.json`; content unchanged apart from the new entry). `--new` writes nothing (no folder, no index change) on import errors or with `--dry-run`.
+- `--new` creates `banks/<id>/bank.json` = `{ "version": 1, "nextId": 1, "questions": [...] }` (first id `q0001`) and `banks/<id>/images/` (even with no images), and inserts `{ id, number, name }` at the start of `banks/index.json` (`number` = the highest existing number plus 1, or 1 when `banks` is empty), rewritten as 2-space indented JSON (same writer as `bank.json`; content unchanged apart from the new entry). `--new` writes nothing (no folder, no index change) on import errors or with `--dry-run`.
 - `banks/<id>/images/` is also created when missing for `--bank` (git drops the empty `images/` of a bank created without images).
 - Validates the import file against the bank rules (minus `id`, `quiz`, `addedAt`). Any error: prints every error with question index and field, exits 1, writes nothing.
 - Skips questions whose stem matches an existing stem in the target bank only (whitespace collapsed, case ignored; a stem in another bank does not count) and lists them. Duplicate stems inside one import file are also detected (the second copy is skipped). A bank stem is compared with its `images/<id>-` prefix removed, so re-importing a question with an image is still skipped.

@@ -17,7 +17,7 @@ The plugin and the site check questions with the same code (`plugin/lib/`).
 
 **https://oshawotttt.github.io/gamified-quizzes/**
 
-The page opens on a picker listing the question banks by name (from `banks/index.json`). Choosing one starts its quiz; one session uses one bank only. One question is shown at a time.
+The page opens on a picker listing the question banks by name (from `banks/index.json`), newest bank first. Choosing one starts its quiz; one session uses one bank only. One question is shown at a time.
 
 - The header shows the bank's name and a "Banks" button that returns to the picker. Choosing a bank, the Banks button and browser Back/Forward each move between picker and bank (each change is a history entry, so the phone Back gesture returns to the picker). The chosen bank is kept in the URL as `?bank=<id>`: reload and bookmarks keep the bank, while `./` or an unknown id shows the picker. The Home Screen icon opens the picker. Progress is separate per bank.
 
