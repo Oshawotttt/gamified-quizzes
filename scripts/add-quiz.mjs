@@ -4,7 +4,8 @@
 //   node scripts/add-quiz.mjs <import file> --bank <id> [--dry-run]
 //   node scripts/add-quiz.mjs <import file> --new <id> --name "<display name>" [--dry-run]
 // --bank adds to a bank listed in banks/index.json. --new creates banks/<id>/
-// (bank.json and images/) and appends { id, name } to the end of the index.
+// (bank.json and images/) and inserts { id, number, name } at the start of the
+// index, where number is the highest existing number plus 1 (1 if no banks).
 import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -124,7 +125,9 @@ for (const c of plan.imageCopies) {
 writeJson(bankFile, plan.newBank);
 console.log(`wrote ${bankFile}`);
 if (opts.new !== undefined) {
-  index.banks.push({ id: bankId, name: opts.name });
+  // A valid index is in descending number order, so the first bank has the highest.
+  const number = (index.banks[0]?.number ?? 0) + 1;
+  index.banks.unshift({ id: bankId, number, name: opts.name });
   writeJson(indexFile, index);
   console.log(`added ${bankId} (${opts.name}) to ${indexFile}`);
 }

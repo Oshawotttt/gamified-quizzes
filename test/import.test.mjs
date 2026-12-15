@@ -193,7 +193,7 @@ test("add-quiz --bank appends to that bank, copies images there and leaves other
   assert.equal(v.status, 0, v.stdout + v.stderr);
 });
 
-test("add-quiz --new creates the bank folder, starts ids at q0001 and appends the bank to the index", () => {
+test("add-quiz --new creates the bank folder, starts ids at q0001 and puts the bank first in the index with the next number", () => {
   const dir = tempRepo();
   const indexBefore = JSON.parse(readFileSync(indexPath(dir), "utf8"));
   const file = writeImport(dir, { version: 1, title: "Quiz", questions: [choice("First?"), choice("Second?")] });
@@ -205,9 +205,20 @@ test("add-quiz --new creates the bank folder, starts ids at q0001 and appends th
   assert.equal(bank.nextId, 3);
   assert.ok(existsSync(join(dir, "banks", "demo", "images")));
   const index = JSON.parse(readFileSync(indexPath(dir), "utf8"));
-  assert.deepEqual(index.banks, [...indexBefore.banks, { id: "demo", name: "Demo Bank" }]);
+  const highest = Math.max(...indexBefore.banks.map((b) => b.number));
+  assert.deepEqual(index.banks, [{ id: "demo", number: highest + 1, name: "Demo Bank" }, ...indexBefore.banks]);
   const v = validate(dir);
   assert.equal(v.status, 0, v.stdout + v.stderr);
+});
+
+test("add-quiz --new gives the first bank in an empty index number 1", () => {
+  const dir = tempRepo();
+  writeFileSync(indexPath(dir), JSON.stringify({ version: 1, banks: [] }));
+  const file = writeImport(dir, { version: 1, title: "Quiz", questions: [choice("First?")] });
+  const r = run(dir, [file, "--new", "demo", "--name", "Demo Bank"]);
+  assert.equal(r.status, 0, r.stdout + r.stderr);
+  const index = JSON.parse(readFileSync(indexPath(dir), "utf8"));
+  assert.deepEqual(index, { version: 1, banks: [{ id: "demo", number: 1, name: "Demo Bank" }] });
 });
 
 test("add-quiz --new copies images into the new bank folder", () => {
