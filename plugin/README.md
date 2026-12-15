@@ -46,7 +46,11 @@ The skills share one Markdown format for Questions docs: [`skills/format-quiz-do
 
 - `# <title> - Questions`, then an optional intro paragraph.
 - Each question starts with `**Question N** (P points)`. `(Select all that apply)` marks multi-select.
-- Options are `- a. text` to `- e. text`. True/false uses `- a. True` and `- b. False`.
+- Options are `- a. text`, `- b. text`, ... with no maximum (after `z` comes `aa`). True/false uses `- a. True` and `- b. False`.
+- `(Put in order)` marks an ordering question: its options are the items, and the student picks a position for each one.
+- `(Short answer)` marks a question with a small answer box and no options.
+- `**Background (Questions 3-5)**` starts information shared by those questions: a case, table, code or figure.
+- `<sup>`, `<sub>` and a few other simple HTML tags work anywhere, e.g. `O(N<sup>2</sup>)`.
 - Written questions have no options. An optional `**Word limit**: Maximum N words.` sets the limit; the default is 250.
 - A figure is an image line, `![<alt text>](images/<file>)`, in the stem or as an option's text (see **Images in questions** below).
 
@@ -85,7 +89,14 @@ A question can show a figure: a graph, diagram, table image or code image, in th
 
 ## The HTML quiz page
 
-One self-contained `.html` file, or, for a quiz with images, a folder with the `.html` and its `images/` (see **Images in questions**). Students double-click the `.html` to open it in a browser. It has a question grid, flags for unsure questions, a timer, a progress bar, a word counter for written answers and dark mode.
+One self-contained `.html` file, or, for a quiz with images, a folder with the `.html` and its `images/` (see **Images in questions**). Students double-click the `.html` to open it in a browser. It looks like the gamified-quizzes site, and follows the device's light or dark setting.
+
+- **Progress:** a question grid, flags for unsure questions, a progress bar, and how many questions and marks are attempted.
+- **Marks:** shown on each question and each background. The total shows only when every question has marks.
+- **Timer:** Pause stops it and hides the questions until Resume. A pause survives closing the page. Without a pause the timer keeps running while the page is closed.
+- **Background:** shown above its first question. Each later question of the range can open it in place.
+- **Ordering:** each item has a dropdown for its position. Picking a position that is taken swaps the two items. The question counts as answered when every item is placed.
+- **Panda:** it dances. Tap it to shoot it if it distracts you; it stays dead until Reset or until the tab is closed. Animations are off when the device asks for reduced motion.
 
 The page is built from [`skills/build-quiz-html/quiz-template.html`](skills/build-quiz-html/quiz-template.html): `/build-quiz-html` copies it and pastes the Questions.md into its one placeholder, `{{QUESTIONS}}`.
 
@@ -105,7 +116,7 @@ The attempt file lists every question, its options and the student's answers, pl
 
 ### No network requests
 
-The page loads nothing from the internet: no CDN, web fonts, analytics, remote images or remote saving. Everything it needs is inside the file, plus the local `images/` folder beside it for a quiz with images, and it works offline.
+The page loads nothing from the internet: no CDN, remote fonts, analytics, remote images or remote saving. Everything it needs is inside the file, including its fonts, plus the local `images/` folder beside it for a quiz with images, and it works offline.
 
 ### Sharing on Telegram
 
@@ -117,6 +128,7 @@ Telegram Desktop warns that opening a file may reveal your IP address. It shows 
 
 ## Out of scope
 
+- Ordering questions in the question banks: `/md-to-quiz-json` leaves them out and reports them. It also stops on a question with more than 8 options, the bank's limit.
 - Answer key, auto-marking or instant feedback inside the HTML page.
 - Autosave to a file in Firefox and Safari: those browsers have no API for it. Use Export.
 - Hosting the HTML quiz page online. It is a local file. For online practice, use the gamified-quizzes site.

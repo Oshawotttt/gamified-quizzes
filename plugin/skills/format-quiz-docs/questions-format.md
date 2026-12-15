@@ -35,6 +35,22 @@ The Answers doc uses the same headings, numbering and option order (see `quiz-ru
 <stem>
 
 **Word limit**: Maximum 300 words.
+
+**Background (Questions 4-5)**
+
+<text, tables, code or images that questions 4 and 5 share>
+
+**Question 4** (4 points) (Put in order)
+
+<stem>
+
+- a. <item>
+- b. <item>
+- c. <item>
+
+**Question 5** (1 point) (Short answer)
+
+<stem>
 ```
 
 ## Title
@@ -44,41 +60,83 @@ The Answers doc uses the same headings, numbering and option order (see `quiz-ru
 
 ## Intro
 
-- Optional. One or more paragraphs between the title and `**Question 1**`.
+- Optional. One or more paragraphs between the title and the first question or background.
 - Put course-wide instructions here: total marks, time, how written answers are marked.
 
 ## Question header
 
 - One line per question: `**Question N**`, then optional markers, in this order:
   - `(P points)`: marks for the question. `(1 point)` for 1. Leave it out when the source shows no marks.
-  - `(Select all that apply)`: the question is multi-select. Leave it out for every other type.
+  - One type marker, only for these types:
+    - `(Select all that apply)`: multi-select.
+    - `(Put in order)`: ordering.
+    - `(Short answer)`: short answer.
 - Number questions 1, 2, 3, ... with no gaps, in source order.
-- Examples: `**Question 4**`, `**Question 4** (2 points)`, `**Question 4** (2 points) (Select all that apply)`.
+- Examples: `**Question 4**`, `**Question 4** (2 points)`, `**Question 4** (2 points) (Select all that apply)`, `**Question 4** (3 points) (Put in order)`.
+
+## Background
+
+Information that several questions share: a case, scenario, table, code listing or figure.
+
+```markdown
+**Background (Questions 3-5)**
+
+A system has one CPU and uses round robin with a quantum of 2 ms.
+
+| Process | Arrival | Burst |
+|---|---|---|
+| P1 | 0 | 5 |
+```
+
+- Header: `**Background (Questions A-B)**` on its own line, or `**Background (Question A)**` for one question. A and B are the first and last question numbers it applies to.
+- Put it directly above question A. It ends at the next question or background header.
+- The text allows the same Markdown as a stem, including image lines.
+- Write it once. Do not repeat it in the stems. The quiz page shows it above question A and lets the student open it again inside every later question of the range.
+- Text for the whole quiz goes in the intro, not in a background.
 
 ## Stem
 
 - Everything after the header and before the options (or before the next question).
 - Markdown allowed: paragraphs, **bold**, *italic*, `inline code`, fenced code blocks, numbered and bulleted lists, tables.
-- A bulleted list in the stem must not start with `a. ` to `e. ` after the `- `, so it is never read as options.
+- A bulleted list in the stem must not start with `a. ` after the `- `, because that starts the options. Other lists, such as `- i. ` and `- ii. `, are safe.
+- HTML tags: see **HTML tags**.
 - Never put answers, hints or explanations in the stem.
 
 ## Options
 
-- One line each: `- a. <text>`, `- b. <text>`, ... up to `- e. <text>`.
+- One line each: `- a. <text>`, `- b. <text>`, ... `- z. <text>`, then `- aa. <text>`, `- ab. <text>`, ... Keep every option of the source; there is no maximum.
 - Lowercase letters, in order, starting at `a`, no gaps. At least 2 options.
-- Option text stays on one line. Inline Markdown is allowed (`code`, **bold**, *italic*).
+- Option text stays on one line. Inline Markdown (`code`, **bold**, *italic*) and the tags in **HTML tags** are allowed.
 - Options come after the stem, as the last block of the question.
+
+## HTML tags
+
+- These tags render in the intro, backgrounds, stems and options, as a matched pair with no attributes: `<sup>`, `<sub>`, `<b>`, `<strong>`, `<i>`, `<em>`, `<u>`, `<s>`, `<kbd>`. `<br>` also renders. Example: `O(N<sup>2</sup>)`, `log<sub>2</sub> N`.
+- Any other tag, or one with attributes, shows as plain text.
+- To show a tag itself, put it in inline code: `` `<b>` ``. Inline code and code blocks never render tags.
 
 ## Question types
 
 | Type | Header | Options |
 |---|---|---|
-| Single choice | `**Question N** (P points)` | `- a.` to `- e.` |
-| Multi-select | `**Question N** (P points) (Select all that apply)` | `- a.` to `- e.` |
+| Single choice | `**Question N** (P points)` | `- a.`, `- b.`, ... |
+| Multi-select | `**Question N** (P points) (Select all that apply)` | `- a.`, `- b.`, ... |
+| Ordering | `**Question N** (P points) (Put in order)` | `- a.`, `- b.`, ...: the items to order |
 | True/false | `**Question N** (P points)` | exactly `- a. True` and `- b. False` |
-| Written (short answer, essay, open) | `**Question N** (P points)` | none |
+| Short answer | `**Question N** (P points) (Short answer)` | none |
+| Written (essay, open) | `**Question N** (P points)` | none |
 
-True/false is a single-choice question with the two options `True` and `False`.
+- True/false is a single-choice question with the two options `True` and `False`.
+- Short answer is for a term, a number, a phrase or 1-2 sentences. Use Written for anything longer.
+
+## Ordering questions
+
+- List the items as options, in the order the source shows them. Never list them in the correct order: if the source does, shuffle them.
+- The page gives each item a dropdown with the positions 1 to the number of items. 1 is first. Say in the stem what first means when it is not obvious, e.g. "from smallest to largest".
+
+## Short answer questions
+
+- No options. A word limit is optional, written as for **Written questions**. Without one the page shows no word count.
 
 ## Written questions
 
