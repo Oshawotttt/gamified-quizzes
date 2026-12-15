@@ -132,7 +132,7 @@ function tempRepoWithOther() {
   mkdirSync(join(dir, "banks", "other", "images"), { recursive: true });
   writeFileSync(bankPath(dir, "other"), JSON.stringify(bankWith(2, [existing("q0001", "Shared stem?")]), null, 2) + "\n");
   const index = JSON.parse(readFileSync(indexPath(dir), "utf8"));
-  index.banks.push({ id: "other", name: "Other" });
+  index.banks.unshift({ id: "other", number: index.banks[0].number + 1, name: "Other" });
   writeFileSync(indexPath(dir), JSON.stringify(index, null, 2) + "\n");
   return dir;
 }

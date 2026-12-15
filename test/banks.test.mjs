@@ -4,7 +4,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { loadIndex, bankFromUrl, INDEX_URL } from "../frontend/js/banks.js";
 
-const INDEX = { version: 1, banks: [{ id: "cs203", name: "CS203" }, { id: "os", name: "Operating Systems" }, { id: "db", name: "Databases" }] };
+const INDEX = { version: 1, banks: [{ id: "cs203", number: 3, name: "CS203" }, { id: "os", number: 2, name: "Operating Systems" }, { id: "db", number: 1, name: "Databases" }] };
+// What loadIndex returns for INDEX.
+const BANKS = [{ id: "cs203", name: "CS203" }, { id: "os", name: "Operating Systems" }, { id: "db", name: "Databases" }];
 
 test("the index is fetched from banks/index.json", async () => {
   const urls = [];
@@ -33,19 +35,19 @@ test("loadIndex returns no banks and an error when the fetch fails", async () =>
 });
 
 test("loadIndex returns no banks and an error when the index is invalid", async () => {
-  const r = await loadIndex(async () => ({ version: 1, banks: [{ id: "Bad Id", name: "X" }] }));
+  const r = await loadIndex(async () => ({ version: 1, banks: [{ id: "Bad Id", number: 1, name: "X" }] }));
   assert.deepEqual(r.banks, []);
   assert.match(r.error, /banks\[0\]\.id/);
 });
 
 test("bankFromUrl returns the listed bank named by ?bank=", () => {
-  assert.deepEqual(bankFromUrl("?bank=cs203", INDEX.banks), { id: "cs203", name: "CS203" });
-  assert.deepEqual(bankFromUrl("?x=1&bank=os", INDEX.banks), { id: "os", name: "Operating Systems" });
+  assert.deepEqual(bankFromUrl("?bank=cs203", BANKS), { id: "cs203", name: "CS203" });
+  assert.deepEqual(bankFromUrl("?x=1&bank=os", BANKS), { id: "os", name: "Operating Systems" });
 });
 
 test("bankFromUrl returns null with no bank, an empty bank or an unlisted bank", () => {
   for (const search of ["", "?bank=", "?bank=nope"]) {
-    assert.equal(bankFromUrl(search, INDEX.banks), null, search);
+    assert.equal(bankFromUrl(search, BANKS), null, search);
   }
 });
 

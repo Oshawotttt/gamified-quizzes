@@ -211,7 +211,8 @@ export const BANK_ID_PATTERN = /^[a-z0-9][a-z0-9-]*$/;
 
 /**
  * Validate the bank index, `banks/index.json`:
- * `{ version: 1, banks: [{ id, name }] }`. List order is the picker order.
+ * `{ version: 1, banks: [{ id, number, name }] }`. List order is the picker
+ * order: newest bank first, so numbers must descend. Gaps are allowed.
  * Does not check that the bank folders exist.
  */
 export function validateIndex(json) {
@@ -223,6 +224,7 @@ export function validateIndex(json) {
     return errors;
   }
   const seen = new Map();
+  let previous = null; // the last valid number, and its position
   json.banks.forEach((b, i) => {
     const path = `banks[${i}]`;
     if (!b || typeof b !== "object" || Array.isArray(b)) {
@@ -235,6 +237,14 @@ export function validateIndex(json) {
       errors.push(`${path}.id: duplicate id ${b.id} (also banks[${seen.get(b.id)}])`);
     } else {
       seen.set(b.id, i);
+    }
+    if (!isPositiveInteger(b.number)) {
+      errors.push(`${path}.number: must be an integer >= 1 (got ${JSON.stringify(b.number)})`);
+    } else {
+      if (previous && b.number >= previous.number) {
+        errors.push(`${path}.number: must be lower than banks[${previous.index}].number (${previous.number}; got ${b.number})`);
+      }
+      previous = { number: b.number, index: i };
     }
     if (!isNonEmptyString(b.name)) errors.push(`${path}.name: is required (non-empty string)`);
   });
