@@ -3,35 +3,24 @@
 ## Arguments
 
 `$ARGUMENTS` may give:
-- Output format: `word`/`docx` or `md`. Both named: make both. None named: default to `.docx`.
-- Output location: a folder or file path. None given: write next to the source files, or to the current working directory.
+- Output formats, one or more of: `word`/`docx`, `md`, `html`, `json`. None named: default to `word`.
+- Source: a path to an existing file or folder of source material.
+- Output location: any other folder or file path. None given: write next to the source files, or to the current working directory.
 
-For `.docx`, use the `anthropic-skills:docx` skill.
+A bare word is a format; a path such as `quiz.md` is a file, not the `md` format.
 
-## Output: always two docs
+| Format | Writes | How |
+|---|---|---|
+| `word` | `<name>-Questions.docx`, `<name>-Answers.docx` | `output-docs.md` |
+| `md` | `<name>-Questions.md`, `<name>-Answers.md` | `output-docs.md` |
+| `html` | an HTML quiz page with no answers, built from `<name>-Questions.md` | `output-html.md` |
+| `json` | `<name>.json`, an import file for a question bank, built from `<name>-Answers.md` | `output-json.md` |
 
-Take the quiz title from the source, or the source file/folder name. Name the docs `<name>-Questions` and `<name>-Answers`, where `<name>` is the title made safe for file names (see **File names**).
-
-Write both docs in the format in `questions-format.md` (next to this file): title heading, question headers, stem, options, written questions. In `.docx`, keep the same text and order.
-
-1. **Questions doc**: for attempting the quiz.
-   - Questions and options only.
-   - No answers, hints, explanations, ticks or highlights. Nothing that gives the answer away.
-   - Number every question. Label options a, b, c, d...
-   - Mark multi-select questions "(Select all that apply)". Give true/false questions the options `a. True` and `b. False`.
-   - Leave answer space (blank lines) under short-answer and open questions.
-2. **Answers doc**: for checking answers.
-   - Same questions, same numbering and option order.
-   - Mark each correct option clearly, e.g. bold plus ✔. For multi-select, list every correct option.
-   - Add a 1-2 line explanation per question where it helps.
-   - Tag each answer with its source:
-     - `(given)`: the quiz showed the answer.
-     - `(from course: <file>)`: you found it in the course content.
-     - `(own answer)`: general knowledge, not confirmed by course content. Flag these so the user can double-check.
+`html` and `json` are built from the `.md` docs, so they also write both `.md` docs. Exception: an existing formatted `.md` doc given as the source is used as is, never rewritten. Read `output-docs.md` (next to this file) whenever you write a doc, and `output-html.md` or `output-json.md` only when that format is requested.
 
 ## File names
 
-No spaces in file names. Build `<name>` from the title:
+Take the quiz title from the source, or the source file/folder name. No spaces in file names. Build `<name>` from the title:
 
 1. Replace each space with `-`.
 2. Drop every character other than letters, digits, `.`, `_` and `-`.
@@ -41,7 +30,7 @@ No spaces in file names. Build `<name>` from the title:
 
 Example: title `Finals Practice Quiz 2 (Short)` gives `Finals-Practice-Quiz-2-Short-Questions.md` and `Finals-Practice-Quiz-2-Short-Answers.md`.
 
-The rule applies to `.md` and `.docx` files. The title inside the doc keeps its spaces.
+The rule applies to every file and folder you create: `.md`, `.docx`, `.html`, `.json` and images. The title inside the doc keeps its spaces.
 
 ## Images
 
@@ -78,13 +67,6 @@ For every other figure, crop it out of the source screenshot yourself. The crop 
 
    Otherwise adjust the box and crop again.
 5. After 3 failed tries: ask the user for that image, naming the question number.
-
-### Images in the docs
-
-- `.md`: add the image line (`![<alt text>](images/<file>)`) where the figure appears, per `questions-format.md`. The doc references the file; it does not embed it.
-- `.docx`: insert the image file from `images/` into the document (`anthropic-skills:docx` skill), at the same spot as the Markdown image line: on its own paragraph in the stem, or inside the option. Scale it to fit the page width. The user does not paste images by hand.
-- Both the Questions doc and the Answers doc show every image.
-- No remote images. Every image is a local file in `images/`.
 
 ## Marks
 

@@ -4,7 +4,7 @@
 // Rules come from the plugin's lib/import.js, the same code the question bank uses.
 import { existsSync, readFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
-import { planImport } from "../../lib/import.js";
+import { planImport } from "../lib/import.js";
 
 const file = process.argv[2];
 if (!file) {

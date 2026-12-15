@@ -1,8 +1,8 @@
 # Questions.md format
 
-The format of every Questions doc in Markdown. It covers every quiz that `/format-quiz-docs` and `/generate-quiz-docs` produce. `/build-quiz-html` reads it back, so keep to it exactly.
+The format of every Questions doc in Markdown. It covers every quiz that `/format-quiz-docs` and `/generate-quiz-docs` produce. The HTML quiz page (`output-html.md`) reads it back, so keep to it exactly.
 
-The Answers doc uses the same headings, numbering and option order (see `quiz-rules.md`).
+The Answers doc uses the same headings, numbering and option order (see `output-docs.md`).
 
 ## Layout
 

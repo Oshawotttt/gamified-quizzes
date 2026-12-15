@@ -6,9 +6,8 @@ A practice quiz site, and the Claude Code plugin that writes its questions.
 - **Plugin (`quizzer`, in `plugin/`):** turns quiz screenshots or course notes into checked question files. See the [plugin README](plugin/README.md).
 
 ```
-screenshots, notes -> /format-quiz-docs or /generate-quiz-docs -> Answers.md
-Answers.md         -> /md-to-quiz-json                         -> import file
-import file        -> scripts/add-quiz.mjs                     -> question bank -> site
+screenshots, notes -> /format-quiz-docs json or /generate-quiz-docs json -> import file
+import file        -> scripts/add-quiz.mjs                               -> question bank -> site
 ```
 
 The plugin and the site check questions with the same code (`plugin/lib/`).
@@ -48,7 +47,7 @@ Banks live in `banks/<id>/` (`bank.json` and `images/`), listed with display nam
 
 Renaming or deleting a bank, or moving questions between banks, is done by hand (edit the files).
 
-The import file can also be written by the plugin's `/md-to-quiz-json` skill (see below).
+The plugin can write the import file: use the `json` format (see below).
 
 ## Claude Code plugin
 
@@ -59,12 +58,10 @@ The import file can also be written by the plugin's `/md-to-quiz-json` skill (se
 
 | Command | Does |
 |---|---|
-| `/format-quiz-docs` | Turns quiz screenshots or text into Questions and Answers docs |
+| `/format-quiz-docs` | Turns quiz screenshots, text or existing quiz docs into the formats you name |
 | `/generate-quiz-docs` | Writes a new practice quiz from examples and course content |
-| `/build-quiz-html` | Builds an offline HTML quiz page from a Questions doc |
-| `/md-to-quiz-json` | Converts an Answers doc into an import file for a question bank |
 
-To write questions for a bank, run the first two with `md`: `/md-to-quiz-json` reads Markdown, not Word. Installing, updating and all options are in the [plugin README](plugin/README.md).
+Formats: `word` (default) and `md` write Questions and Answers docs, `html` an offline quiz page, `json` an import file for a question bank. Installing, updating and all options are in the [plugin README](plugin/README.md).
 
 To try local changes to the plugin, run `claude --plugin-dir ./plugin`.
 

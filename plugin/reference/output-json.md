@@ -1,19 +1,15 @@
----
-name: md-to-quiz-json
-description: Convert a quiz answers markdown file (the "<Quiz> - Answers.md" format, with ✔ on correct options and "Answer: ..." paragraphs) into an import JSON file that passes `node scripts/add-quiz.mjs --dry-run`. Use when the user wants to turn a quiz .md into the question-bank import format, or asks to "convert", "format" or "import" a markdown quiz.
-argument-hint: <answers .md file> [output .json path]
-disable-model-invocation: true
----
+# Output: import JSON
 
-# Markdown quiz to import JSON
-
-Turn one answers markdown file into an import file for the gamified-quizzes question bank. This file lists every rule. The validator in the "Validate" section checks them.
+How `/format-quiz-docs` and `/generate-quiz-docs` write the `json` output: an import file for a gamified-quizzes question bank, built from an Answers.md. This file lists every rule. `validate-import.mjs` (next to this file) checks them.
 
 ## Input
 
-- Argument 1: the answers markdown file. It must mark the correct options (`- **c. ... ✔**`) and hold an `Answer:` paragraph per question.
-- A questions-only file (no ✔, no `Answer:`) cannot be converted. If the sibling `<Quiz> - Answers.md` exists, use it. Otherwise stop and tell the user.
-- Argument 2 (optional): the output path. Default: next to the input, named from the H1 title with ` - Answers` removed. In the file name, replace spaces with `-` and drop characters other than letters, digits, `.`, `_` and `-`. Example: `Finals Practice Quiz 2 (Short) - Answers.md` becomes `Finals-Practice-Quiz-2-Short.json`.
+- The Answers.md: the one just written, or the existing one the user gave. It must mark the correct options (`- **c. ... ✔**`) and hold an `Answer:` paragraph per question.
+- A questions-only file (no ✔, no `Answer:`) cannot be converted. Use the sibling `-Answers.md` if it exists. Otherwise work out the answers and write the Answers.md first, per `quiz-rules.md` and `output-docs.md`.
+
+## File name
+
+`<name>.json`, next to the Answers.md or in the output location given. `<name>` is the H1 title without ` - Answers`, made safe per **File names** in `quiz-rules.md`: no spaces. Example: `Finals Practice Quiz 2 (Short) - Answers` gives `Finals-Practice-Quiz-2-Short.json`.
 
 ## Output shape
 
@@ -33,13 +29,13 @@ Write the file as 2-space indented JSON. Escape quotes, backslashes and newlines
 - `(Select all that apply)` sets `type: "multi"`.
 - Options present and no "select all": `type: "single"`.
 - No options and a `Model answer:` blockquote: `type: "written"`.
-- `(True/False)`: `type: "single"`, options `True` and `False` (keys `a`, `b`), and `shuffle: false`.
+- Options are exactly `True` and `False`: `type: "single"`, options `True` and `False` (keys `a`, `b`), and `shuffle: false`.
 
 ### Stem
 
 - The stem is all the text between the header line and the first option line. For a written question, it ends before the `Answer` paragraph.
 - Keep the markdown as it is: code fences, tables, numbered lists, bold, italics and inline code.
-- Drop the `**Question N**` header line itself.
+- Drop the `**Question N**` header line, the `**Word limit**` line and any `&nbsp;` lines.
 
 ### Options (single and multi)
 
@@ -52,7 +48,8 @@ Write the file as 2-space indented JSON. Escape quotes, backslashes and newlines
 
 - Start with `Correct.` or `Wrong.` on a `single` question. Start with `True.` or `False.` on a `multi` question.
 - Take the reason from the `Answer:` paragraph when it names that option, as in "(a) describes interrupt-driven I/O" or "Trap: S waited longest".
-- If the paragraph says nothing about an option, write one or two short sentences that say why the option is right or wrong. Base them on the stem and the answer reasoning. Do not add facts the answer paragraph does not support. If you cannot say why, write only `Wrong.` or `False.` with the correct key, such as `Wrong. The answer is c.`
+- If the paragraph says nothing about an option, write one or two short sentences that say why the option is right or wrong. Base them on the stem and the answer reasoning. Do not add facts the answer paragraph does not support. If you cannot say why, write only `Wrong.` or `False.`
+- Never refer to an option by its letter, here or in the question's `explanation`: the site shuffles options, so letters change. Name the option by its content.
 
 ### `explanation` and `source`
 
@@ -64,22 +61,22 @@ Write the file as 2-space indented JSON. Escape quotes, backslashes and newlines
 
 - `modelAnswer` is the blockquote after `Model answer:`, with the leading `> ` or `>` removed from each line. Keep the markdown.
 - `source` is the parenthesised tag in `Answer (...)`.
-- Set `wordLimit` only when the quiz intro or the question gives a word guide, such as "about 250 words each". Use that number.
-- Do not set `options`, `answer` or `shuffle` on a written question.
+- Set `wordLimit` only when the quiz intro or the question gives a word guide, such as `**Word limit**: Maximum 300 words.` or "about 250 words each". Use that number.
+- Do not set `options`, `answer` or `shuffle` on a written question. Omit `explanation` unless the source has reasoning besides the model answer.
 
 ## Images
 
 - In every markdown field, an image must be `![alt](images/<file>)`. The file name must have no `/`, no spaces and no `..`. Its extension must be one of `.png .jpg .jpeg .gif .webp .svg`.
-- Copy each image the markdown refers to into an `images/` folder next to the output JSON. Rename it to fit the rules above, and update the reference to match.
+- Each image the markdown refers to must be in an `images/` folder next to the output JSON. Copy it there if it is not. Rename it to fit the rules above, and update the reference to match.
 - Give every image a short alt text that describes it.
 - If an image file cannot be found, stop and report the question and the path.
 
 ## Validate
 
-Run the validator that ships with this skill (in this skill's base directory):
+Run the validator next to this file (needs Node.js 18 or later):
 
 ```
-node <skill dir>/validate-import.mjs <output .json>
+node <folder of this file>/validate-import.mjs <output .json>
 ```
 
 - Fix every error it prints and run it again, until it prints `OK: N question(s) valid`.
@@ -96,7 +93,7 @@ node scripts/add-quiz.mjs <output .json> --bank <id> --dry-run
 - A skipped duplicate is not an error. It means the bank already has that stem. Tell the user which questions were skipped.
 - Never run it without `--dry-run`. Adding to the bank is the user's step.
 
-Rule source: `../../lib/bank.js` and `../../lib/import.js`, relative to this skill's directory. In the `gamified-quizzes` repo, `docs/CONTRACTS.md` describes them.
+Rule source: `../lib/bank.js` and `../lib/import.js`, relative to this file's folder. In the `gamified-quizzes` repo, `docs/CONTRACTS.md` describes them.
 
 ## Report
 
