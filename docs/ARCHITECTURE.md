@@ -46,7 +46,7 @@ Data flow: `app.js` fetches `banks/index.json` (via `banks.js`) and shows the pi
 ## Look and mascot
 
 - Day sky in light mode, night sky in dark mode, following the device setting. There is no switch.
-- Phone first; the laptop layout starts at 820px. On a phone, Submit and Next stay at the bottom of the screen.
+- Phone first; the laptop layout starts at 820px. The laptop layout is one centred column with the panda standing on the search field or the question card; in the plugin's quiz page it stands on the question numbers, which stay at the top while scrolling. On a phone, Submit and Next stay at the bottom of the screen.
 - One panda (`#panda`) is on every screen and only changes mood. The speech bubble beside it holds the question type, points and id, then the result and score.
 - Tapping the panda shoots it. This is how a user turns off a distracting panda, so it stays dead across questions, banks opened by link and reloads (`gamified-quizzes.panda-shot` in sessionStorage), and tapping it again does nothing. Only the picker brings it back.
 - Moods: happy on the picker and Stats, thinking during a question, search or load, cheering on a right answer, dancing at every 5 in a row or when the last unseen question is answered right, amazed at every 10 in a row, unimpressed on a wrong answer, oops on a partial answer, a failed load or a search with no match, smug for a moment after "Next (I guessed)", asleep when a bank is empty or everything is right.

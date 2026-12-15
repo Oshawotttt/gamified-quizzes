@@ -180,17 +180,19 @@ th{background:var(--code)}
 /* ---------- laptop ---------- */
 @media (min-width:820px){
   header{padding-block:14px 12px;padding-inline:40px}
-  header h1{font-size:25px}
-  .layout{display:grid;grid-template-columns:250px minmax(0,740px);justify-content:center;align-items:start;gap:44px;padding:20px 40px 60px}
-  .side{position:sticky;top:104px;z-index:3;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 116px)}
-  .side>*{flex:none}
-  .mascot{flex-direction:column;gap:2px;padding:0}
-  #panda{width:min(190px,21vh)}
-  .say{text-align:center;padding:10px 24px}
-  .say b{font-size:21px}
-  nav{flex:0 1 auto;grid-template-columns:repeat(5,1fr);min-height:60px;overflow-y:auto;padding:6px;margin:-6px;scrollbar-width:thin}
-  nav a{min-height:40px}
-  .card{padding:24px;scroll-margin-top:108px}
+  header h1{font-size:22px}
+  /* One centred column; the panda stands on the question numbers, which stay at the top while you scroll. */
+  .layout{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:0 16px;padding:8px max(40px,calc(50% - 450px)) 60px}
+  .tools{grid-area:1/1;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+  .tools .btn{padding-inline:13px;font-size:15px}
+  .tools p{flex:1 0 100%}
+  .tools p:empty{display:none}
+  .mascot{grid-area:1/2;position:relative;z-index:3;margin:0 22px -12px 0;padding:0}
+  #panda{order:1}
+  nav{grid-area:2/1/3/3;position:sticky;top:88px;z-index:2;grid-template-columns:repeat(auto-fill,minmax(37px,1fr));gap:6px;max-height:112px;margin-bottom:18px;padding:12px;overflow-y:auto;scrollbar-width:thin;border-radius:24px;background:var(--card);box-shadow:var(--shadow)}
+  nav a{min-height:38px;border-width:2px;border-radius:13px;font-size:14.5px}
+  main{grid-column:1/-1}
+  .card{padding:24px;scroll-margin-top:214px}
   .card h2{font-size:22px}
   .stem{font-size:18.5px}
   .opts.many{grid-template-columns:1fr 1fr} /* a long list of short options */
@@ -202,6 +204,8 @@ th{background:var(--code)}
   .sun{width:130px;height:130px;right:auto;left:-42px;top:104px}
   .moon{width:66px;right:auto;left:22px;top:128px}
 }
+/* On a narrow laptop the column reaches the edge: keep the sun and moon low, behind the cards and not behind text. */
+@media (min-width:820px) and (max-width:1150px){.sun,.moon{top:auto;bottom:40px}}
 @media (max-width:819.98px){
   /* Only the icon shows; the label stays for screen readers. */
   .timer button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
