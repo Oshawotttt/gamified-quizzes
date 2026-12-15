@@ -13,19 +13,22 @@ A static site on GitHub Pages (https://oshawotttt.github.io/gamified-quizzes/). 
 - `frontend/js/`: browser ES modules, also importable from Node (`package.json` has `"type": "module"`, no dependencies).
 - `scripts/`: Node scripts (`validate-bank.mjs`, `add-quiz.mjs`).
 - `test/`: `node --test`.
-- `index.html`, `frontend/css/app.css`, `manifest.webmanifest`, `frontend/assets/` (icons): the page.
+- `index.html`, `frontend/css/app.css`, `manifest.webmanifest`, `frontend/assets/` (icons, and `fonts/` with the self-hosted Fredoka and Nunito and their licences): the page. `index.html` and the manifest stay at the repo root because GitHub Pages serves the site from there.
 
 ## Modules (`frontend/js/` and `plugin/lib/`)
 
 - `plugin/lib/bank.js`: validation of the bank and of single questions (shared by the page tooling, `import.js` and `scripts/validate-bank.mjs`).
 - `plugin/lib/import.js`: `planImport`, pure planning of an import (no file I/O); `scripts/add-quiz.mjs` does the file reading, image copying and writing. `add-quiz.mjs` takes `banks/` beside its own `scripts/` folder.
-- `banks.js`: DOM-free bank list for the picker: `INDEX_URL`, `bankDir(id)` (the one place `app.js` builds bank and image paths from), `loadIndex` (never rejects), `bankFromUrl`.
+- `banks.js`: DOM-free bank list for the picker: `INDEX_URL`, `bankDir(id)` (the one place `app.js` builds bank and image paths from), `loadIndex` (never rejects), `bankFromUrl`, `searchBanks` (names only).
 - `marking.js`: `markAnswer`, `questionPoints`.
-- `progress.js`: progress store over a Storage-like object, `questionStatus`, `statusMap`, `bankStats`.
+- `progress.js`: progress store over a Storage-like object, `questionStatus`, `statusMap`, `bankStats`, `currentStreak`.
 - `select.js`: `pickNext`, one bucket strategy with shares by the bank's unseen ratio (`TIERS`, `bucketShares`).
 - `session.js`: DOM-free state machine (`question` -> `feedback`) for one-question-at-a-time practice.
 - `markdown.js`: tiny markdown renderer, images resolved against `banks/<id>`.
-- `app.js`: DOM wiring for `index.html`: the picker screen, the header Banks button and history handling.
+- `panda.js`: the mascot's artwork, DOM-free: `pandaSvg(mood)`, `GUN_SVG`, `PROPELLER` (the streak icon). Its motion is in `app.css`, which targets the group classes in the drawing.
+- `mascot.js`: which mood fits a result (`moodForResult`), and `createMascot`, the button that shows a mood and plays the shooting scene.
+- `sky.js`: markup of the backdrop and the confetti.
+- `app.js`: DOM wiring for `index.html`: the picker and its search, the quiz, the Stats screen, the header Banks button and history handling.
 
 Data flow: `app.js` fetches `banks/index.json` (via `banks.js`) and shows the picker, or goes straight to a bank named by `?bank=<id>`. For the chosen bank it fetches `banks/<id>/bank.json`, creates a progress store for that bank over `localStorage` and a session (`session.js`) that asks `select.js` for the next question, marks with `marking.js`, records the attempt in the store, and renders text with `markdown.js`.
 
@@ -39,6 +42,18 @@ Data flow: `app.js` fetches `banks/index.json` (via `banks.js`) and shows the pi
 - When the browser blocks localStorage (e.g. some private modes), the page falls back to in-memory storage for that visit: the quiz works but progress is not kept.
 - The Stats screen (Export, Import, Reset) works even if the chosen bank's `bank.json` fails to load, so progress can still be backed up. The Stats button is hidden before a bank is chosen. A failed save on Submit (or on a written self-mark button) shows an alert instead of doing nothing.
 - "recent" (passed to `pickNext`) is the list of questions shown in this page visit only; it starts empty on each load.
+
+## Look and mascot
+
+- Day sky in light mode, night sky in dark mode, following the device setting. There is no switch.
+- Phone first; the laptop layout starts at 820px. On a phone, Submit and Next stay at the bottom of the screen.
+- One panda (`#panda`) is on every screen and only changes mood. The speech bubble beside it holds the question type, points and id, then the result and score.
+- Tapping the panda shoots it. This is how a user turns off a distracting panda, so it stays dead across questions, banks opened by link and reloads (`gamified-quizzes.panda-shot` in sessionStorage), and tapping it again does nothing. Only the picker brings it back.
+- Moods: happy on the picker and Stats, thinking during a question, search or load, cheering on a right answer, dancing at every 5 in a row or when the last unseen question is answered right, amazed at every 10 in a row, unimpressed on a wrong answer, oops on a partial answer, a failed load or a search with no match, smug for a moment after "Next (I guessed)", asleep when a bank is empty or everything is right.
+- The streak is derived from the saved attempts (`currentStreak`), so it is per bank and needs no storage of its own.
+- `prefers-reduced-motion` stops all motion and the confetti; the shot then changes pose without moving.
+- Each panda drawing has its own clip path id: two drawings that share one break when one is hidden.
+- The panda is an original drawing. Do not copy another product's mascot: the site is public.
 
 ## Out of scope
 

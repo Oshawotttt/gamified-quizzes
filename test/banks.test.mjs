@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { loadIndex, bankFromUrl, INDEX_URL } from "../frontend/js/banks.js";
+import { loadIndex, bankFromUrl, searchBanks, INDEX_URL } from "../frontend/js/banks.js";
 
 const INDEX = { version: 1, banks: [{ id: "cs203", number: 3, name: "CS203" }, { id: "os", number: 2, name: "Operating Systems" }, { id: "db", number: 1, name: "Databases" }] };
 // What loadIndex returns for INDEX.
@@ -54,4 +54,11 @@ test("bankFromUrl returns null with no bank, an empty bank or an unlisted bank",
 test("the Home Screen icon opens the picker: manifest start_url has no ?bank=", () => {
   const manifest = JSON.parse(readFileSync(fileURLToPath(new URL("../manifest.webmanifest", import.meta.url)), "utf8"));
   assert.equal(manifest.start_url, "./");
+});
+
+test("searchBanks matches part of the name, ignoring case and outer spaces, in list order", () => {
+  const banks = [{ id: "c", name: "CS203-Hard" }, { id: "b", name: "CS203-Deployment" }, { id: "a", name: "Biology" }];
+  assert.deepEqual(searchBanks(banks, " cs203 ").map((b) => b.id), ["c", "b"]);
+  assert.deepEqual(searchBanks(banks, "").map((b) => b.id), ["c", "b", "a"]);
+  assert.deepEqual(searchBanks(banks, "chemistry"), []);
 });

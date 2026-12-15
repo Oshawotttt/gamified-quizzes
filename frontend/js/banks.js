@@ -29,3 +29,9 @@ export function bankFromUrl(search, banks) {
   if (!id) return null;
   return banks.find((b) => b.id === id) ?? null;
 }
+
+/** Banks whose name contains the typed text, ignoring case and outer spaces, in list order. */
+export function searchBanks(banks, text) {
+  const query = text.trim().toLowerCase();
+  return banks.filter((b) => b.name.toLowerCase().includes(query));
+}

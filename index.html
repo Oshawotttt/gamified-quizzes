@@ -5,47 +5,70 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gamified Quiz</title>
 <meta name="description" content="Choose a question bank, then practise one question at a time.">
-<meta name="theme-color" content="#2f5fd0">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#8fd0ff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101c4a" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Gamified Quiz">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="frontend/assets/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="frontend/assets/icon-192.png">
+<link rel="preload" href="frontend/assets/fonts/fredoka-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="frontend/assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="frontend/css/app.css">
 <script type="module" src="frontend/js/app.js"></script>
 </head>
-<body>
-<header class="top">
-  <div class="top-row">
-    <h1 id="title">Gamified Quiz</h1>
-    <button type="button" id="btnBanks" hidden>Banks</button>
-    <button type="button" id="btnStats" aria-expanded="false" aria-controls="stats" hidden>Stats</button>
-  </div>
-  <div class="counts" id="counts" aria-live="polite" hidden></div>
+<body data-screen="picker">
+<div class="sky" id="sky" aria-hidden="true"></div>
+
+<header>
+  <button type="button" class="btn icon" id="btnBanks" hidden></button>
+  <h1 id="title">Gamified Quiz</h1>
+  <span class="streak" id="streak" hidden></span>
+  <button type="button" class="btn icon" id="btnStats" aria-expanded="false" aria-controls="stats" hidden></button>
 </header>
 
-<main id="main">
-  <section id="picker" class="card" aria-live="polite"><p class="muted">Loading question banks…</p></section>
+<main>
+  <div class="counts" id="counts" hidden></div>
 
-  <section id="quiz" class="card" aria-live="polite" hidden></section>
+  <div class="mascot">
+    <button type="button" id="panda" aria-label="Shoot the panda"></button>
+    <div class="say" id="say" role="status" hidden></div>
+  </div>
 
-  <section id="stats" class="card" hidden>
-    <h2>Progress</h2>
-    <p class="muted">Progress is saved in this browser on this device and loads automatically. Export is only a backup.</p>
-    <div class="scroll"><table class="stat-table" id="statTable"></table></div>
-    <p id="lastExport"></p>
-    <div class="actions">
-      <button type="button" id="btnExport" class="primary">Export progress</button>
-      <button type="button" id="btnImport">Import progress</button>
-      <input type="file" id="importFile" accept="application/json,.json" hidden>
-      <button type="button" id="btnReset" class="danger">Reset progress</button>
-    </div>
-    <p class="msg" id="statsMsg" role="status"></p>
-    <div class="actions"><button type="button" id="btnBack">Back to quiz</button></div>
-  </section>
+  <div class="col">
+    <section id="picker" aria-label="Question banks">
+      <h2>Choose a question bank</h2>
+      <label class="field" id="searchField" hidden>
+        <span class="sr-only">Search question banks</span>
+        <input type="search" id="search" placeholder="Search question banks" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+      </label>
+      <div id="bankList"><p class="note">Loading question banks…</p></div>
+      <p class="sr-only" id="searchCount" role="status"></p>
+    </section>
+
+    <section id="quiz" aria-label="Question" tabindex="-1" hidden></section>
+
+    <section id="stats" aria-label="Progress" hidden>
+      <div class="card">
+        <h2>Your progress</h2>
+        <p class="muted">Progress is saved in this browser on this device and loads automatically. Export is only a backup.</p>
+        <table class="stat-table" id="statTable"></table>
+        <p class="muted" id="lastExport"></p>
+        <div class="tools">
+          <button type="button" class="btn" id="btnExport">Export progress</button>
+          <button type="button" class="btn" id="btnImport">Import progress</button>
+          <input type="file" id="importFile" accept="application/json,.json" hidden>
+          <button type="button" class="btn danger" id="btnReset">Reset progress</button>
+        </div>
+        <p class="msg" id="statsMsg" role="status"></p>
+      </div>
+      <div class="sheet"><button type="button" class="btn main" id="btnBack">Back to quiz</button></div>
+    </section>
+
+    <noscript><p class="card">This quiz needs JavaScript.</p></noscript>
+  </div>
 </main>
-
-<noscript><p class="card">This quiz needs JavaScript.</p></noscript>
 </body>
 </html>

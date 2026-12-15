@@ -25,7 +25,7 @@ Bank file `banks/<id>/bank.json`, fetched by the page:
 
 `nextId` is greater than every numeric id in `questions`. Ids are unique per bank: `q0001` can exist in two banks. Images are not shared between banks; each bank holds its own copies.
 
-`frontend/js/banks.js` (DOM-free, used by the page): `INDEX_URL` (`banks/index.json`), `bankDir(id)` (`banks/<id>`), `loadIndex(fetchJson) => Promise<{ banks: [{ id, name }], error: string | null }>` (index order; never rejects: a failed fetch or an index that fails `validateIndex` gives `banks: []` and an error message), `bankFromUrl(search, banks) => { id, name } | null` (reads `?bank=<id>`; null when missing, empty or not listed).
+`frontend/js/banks.js` (DOM-free, used by the page): `INDEX_URL` (`banks/index.json`), `bankDir(id)` (`banks/<id>`), `loadIndex(fetchJson) => Promise<{ banks: [{ id, name }], error: string | null }>` (index order; never rejects: a failed fetch or an index that fails `validateIndex` gives `banks: []` and an error message), `bankFromUrl(search, banks) => { id, name } | null` (reads `?bank=<id>`; null when missing, empty or not listed), `searchBanks(banks, text) => banks` (name contains the text, ignoring case and outer spaces; index order).
 
 Question:
 
@@ -140,9 +140,11 @@ createProgressStore(storage /* getItem/setItem/removeItem */, bankId) => {  // t
 questionStatus(qid, attempts) => "unseen" | "wrong" | "partial" | "guessed" | "right" | "shown"
 statusMap(questionIds, attempts) => Map<id, status>   // one pass; status rules live here
 bankStats(questionIds, attempts) => { total, unseen, wrong, partial, guessed, right, shown }
+currentStreak(attempts) => number   // right answers in a row, counted back from the newest attempt
 ```
 
 - Attempts are an append-only history. Status uses the latest attempt per question: none = `unseen`; `guessed` and outcome not `wrong` = `guessed`; else the outcome (a guessed wrong attempt is `wrong`).
+- `currentStreak`: outcome `wrong` or `partial` ends the streak. A `right` attempt marked as guessed, and a `shown` attempt, neither add to it nor end it.
 - "Latest" means last in `attempts` array order, not the largest `at`, so clock changes cannot reorder history.
 - Attempts for qids not in the bank are kept but ignored by stats and selection.
 - The attempt is recorded at Submit with `guessed: false`; "Next (I guessed)" sets it to `true`.

@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createProgressStore, questionStatus, bankStats, progressKey, corruptKey, LEGACY_PROGRESS_KEY } from "../frontend/js/progress.js";
+import { createProgressStore, questionStatus, bankStats, currentStreak, progressKey, corruptKey, LEGACY_PROGRESS_KEY } from "../frontend/js/progress.js";
 
 function memoryStorage(initial = {}) {
   const data = new Map(Object.entries(initial));
@@ -177,4 +177,19 @@ test("bankStats counts statuses and ignores attempts for unknown qids", () => {
     attempt("gone2", "right"),
   ];
   assert.deepEqual(bankStats(ids, attempts), { total: 7, unseen: 2, wrong: 1, partial: 1, guessed: 1, right: 1, shown: 1 });
+});
+
+test("currentStreak counts right answers back to the last wrong or partial one", () => {
+  const a = (outcome, guessed = false) => ({ outcome, guessed });
+  assert.equal(currentStreak([]), 0);
+  assert.equal(currentStreak([a("right"), a("wrong"), a("right"), a("right")]), 2);
+  assert.equal(currentStreak([a("right"), a("partial")]), 0);
+  assert.equal(currentStreak([a("right"), a("wrong", true)]), 0);
+  assert.equal(currentStreak([a("right"), a("partial", true)]), 0, "a written answer self-marked partial");
+});
+
+test("currentStreak: a guessed right answer neither adds to the streak nor ends it", () => {
+  const a = (outcome, guessed = false) => ({ outcome, guessed });
+  assert.equal(currentStreak([a("right"), a("right", true), a("right")]), 2);
+  assert.equal(currentStreak([a("right"), a("right", true)]), 1);
 });

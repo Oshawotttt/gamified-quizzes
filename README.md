@@ -17,14 +17,17 @@ The plugin and the site check questions with the same code (`plugin/lib/`).
 
 **https://oshawotttt.github.io/gamified-quizzes/**
 
-The page opens on a picker listing the question banks by name (from `banks/index.json`), newest bank first. Choosing one starts its quiz; one session uses one bank only. One question is shown at a time.
+The page opens on a picker listing the question banks by name (from `banks/index.json`), newest bank first. The search box filters banks by name. Choosing one starts its quiz; one session uses one bank only. One question is shown at a time.
 
 - The header shows the bank's name and a "Banks" button that returns to the picker. Choosing a bank, the Banks button and browser Back/Forward each move between picker and bank (each change is a history entry, so the phone Back gesture returns to the picker). The chosen bank is kept in the URL as `?bank=<id>`: reload and bookmarks keep the bank, while `./` or an unknown id shows the picker. The Home Screen icon opens the picker. Progress is separate per bank.
 
-- The header shows the bank total and the count per status: unseen, wrong, partial, guessed, right, shown. Each question shows its type tag, points and id (the id helps when reporting a bad question).
+- A coloured bar shows the bank total and the count per status: right, guessed, wrong, unseen, and partial and shown when there are any. The header shows the streak: right answers in a row in this bank.
+- The panda's speech bubble shows the question's type, points and id (the id helps when reporting a bad question), then the result and the score.
+- Tap the panda to shoot it: it lies still until you go back to the picker. Use this if it distracts you.
+- Colours follow the device's light or dark setting. Animations are off when the device asks for reduced motion.
 - Submit stays disabled until an option is picked (single/multi). Written questions have a "Review answer" button instead, always enabled: writing is optional and the text is never saved. After Submit, inputs lock and feedback shows: per-option correct-ticked / correct-missed / wrong-ticked / wrong-unticked marks, each option's explanation under it, the score `x / max` to 2 decimals, the overall explanation and the source.
 - For single/multi questions there are two buttons after Submit: "Next (I guessed)" and "Next", to record whether you actually answered or guessed.
-- Written questions are self-marked: your text and the model answer are shown side by side (stacked on a phone), then "Next (correct)", "Next (wrong)" and "Next (partial)". Partial is recorded as guessed, so it comes back for review like a guessed question.
+- Written questions are self-marked: your text and the model answer are shown side by side (stacked on a phone), then you choose "Correct", "Wrong" or "Partial", which also moves to the next question. Partial is recorded as guessed, so it comes back for review like a guessed question.
 - The Stats screen shows the counts, "Last export: N days ago" (or "never"), Export progress, Import progress and Reset progress (with a confirm dialog). Progress is saved automatically in the browser; export/import is a rare backup. Add the page to the Home Screen to keep its storage.
 
 ## Develop
