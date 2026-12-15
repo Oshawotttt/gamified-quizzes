@@ -10,13 +10,12 @@ A static site on GitHub Pages (https://oshawotttt.github.io/gamified-quizzes/). 
 - `plugin/`: the `quizzer` plugin, and the only folder an install copies. `skills/` holds its four skills and `lib/` holds `bank.js` and `import.js`, used by the plugin, the site and the scripts. `plugin/package.json` marks `lib/` as ES modules in an installed copy. Nothing in `plugin/` may import from outside it.
 - `.claude-plugin/marketplace.json`: the marketplace entry that points to `plugin/`.
 - `.nojekyll`: GitHub Pages serves the files as they are, without running the plugin's Markdown through Jekyll.
-- `js/`: browser ES modules, also importable from Node (`package.json` has `"type": "module"`, no dependencies).
+- `frontend/js/`: browser ES modules, also importable from Node (`package.json` has `"type": "module"`, no dependencies).
 - `scripts/`: Node scripts (`validate-bank.mjs`, `add-quiz.mjs`).
 - `test/`: `node --test`.
-- `examples/sample-import/`: a sample import file and its image.
-- `index.html`, `css/app.css`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`: the page.
+- `index.html`, `frontend/css/app.css`, `manifest.webmanifest`, `frontend/assets/` (icons): the page.
 
-## Modules (`js/` and `plugin/lib/`)
+## Modules (`frontend/js/` and `plugin/lib/`)
 
 - `plugin/lib/bank.js`: validation of the bank and of single questions (shared by the page tooling, `import.js` and `scripts/validate-bank.mjs`).
 - `plugin/lib/import.js`: `planImport`, pure planning of an import (no file I/O); `scripts/add-quiz.mjs` does the file reading, image copying and writing. `add-quiz.mjs` takes `banks/` beside its own `scripts/` folder.

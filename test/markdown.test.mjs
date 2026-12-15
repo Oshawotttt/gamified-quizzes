@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { renderMarkdown } from "../js/markdown.js";
+import { renderMarkdown } from "../frontend/js/markdown.js";
 
 test("images resolve against the bank folder", () => {
   const html = renderMarkdown("![x](images/a.png)", { base: "bank" });

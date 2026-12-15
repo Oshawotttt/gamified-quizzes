@@ -4,7 +4,7 @@ import { createProgressStore, bankStats } from "./progress.js";
 import { pickNext } from "./select.js";
 import { createSession, SELF_MARKS } from "./session.js";
 import { renderMarkdown, escapeHtml } from "./markdown.js";
-import { optionKey } from "../plugin/lib/bank.js";
+import { optionKey } from "../../plugin/lib/bank.js";
 import { questionPoints } from "./marking.js";
 import { loadIndex, bankFromUrl, bankDir } from "./banks.js";
 

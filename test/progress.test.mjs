@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { createProgressStore, questionStatus, bankStats, progressKey, corruptKey, LEGACY_PROGRESS_KEY } from "../js/progress.js";
+import { createProgressStore, questionStatus, bankStats, progressKey, corruptKey, LEGACY_PROGRESS_KEY } from "../frontend/js/progress.js";
 
 function memoryStorage(initial = {}) {
   const data = new Map(Object.entries(initial));
