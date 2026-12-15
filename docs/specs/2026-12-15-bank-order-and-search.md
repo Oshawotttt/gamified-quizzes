@@ -56,22 +56,23 @@ Starting branch: `feat/bank-ordering`
   - The index `version` stays 1. `transient`
   - `loadIndex` still returns only `{ id, name }` (`code: frontend/js/banks.js`). Already documented.
 - **Acceptance criteria**:
-  - [ ] `node -e "console.log(JSON.parse(require('fs').readFileSync('banks/index.json','utf8')).banks.map(b=>b.number+'='+b.id+'='+b.name).join())"` prints `3=cs203-hard=CS203-Hard,2=cs203-deployment=CS203-Deployment,1=cs203=CS203`.
-  - [ ] `validateIndex` accepts descending numbers, including with gaps: `test/bank.test.mjs`.
-  - [ ] `validateIndex` reports an error naming `banks[i].number` when the number is missing, 0, negative, not an integer, a string, a duplicate, or higher than the one before it: `test/bank.test.mjs`.
-  - [ ] `--new demo --name "Demo Bank"` gives an index of `[{ id: "demo", number: <highest + 1>, name: "Demo Bank" }, ...existing banks unchanged]`: `test/import.test.mjs`, updating the existing `add-quiz --new creates the bank folder...` test.
-  - [ ] `--new` on an index with `banks: []` gives the new bank number 1: `test/import.test.mjs`.
-  - [ ] `--bank`, `--dry-run` and failed runs leave the index byte-identical: existing tests in `test/import.test.mjs`, changed only where a fixture needs `number`.
-  - [ ] `loadIndex` returns `{ id, name }` entries in index order: existing tests in `test/banks.test.mjs`, changed only where a fixture needs `number`.
-  - [ ] `node scripts/validate-bank.mjs` exits 0.
-  - [ ] `node --test` passes.
-  - [ ] `git status --porcelain -- frontend index.html` and `git diff --name-only <base commit> -- frontend index.html` print nothing.
+  - [x] `node -e "console.log(JSON.parse(require('fs').readFileSync('banks/index.json','utf8')).banks.map(b=>b.number+'='+b.id+'='+b.name).join())"` prints `3=cs203-hard=CS203-Hard,2=cs203-deployment=CS203-Deployment,1=cs203=CS203`.
+  - [x] `validateIndex` accepts descending numbers, including with gaps: `test/bank.test.mjs`.
+  - [x] `validateIndex` reports an error naming `banks[i].number` when the number is missing, 0, negative, not an integer, a string, a duplicate, or higher than the one before it: `test/bank.test.mjs`.
+  - [x] `--new demo --name "Demo Bank"` gives an index of `[{ id: "demo", number: <highest + 1>, name: "Demo Bank" }, ...existing banks unchanged]`: `test/import.test.mjs`, updating the existing `add-quiz --new creates the bank folder...` test.
+  - [x] `--new` on an index with `banks: []` gives the new bank number 1: `test/import.test.mjs`.
+  - [x] `--bank`, `--dry-run` and failed runs leave the index byte-identical: existing tests in `test/import.test.mjs`, changed only where a fixture needs `number`.
+  - [x] `loadIndex` returns `{ id, name }` entries in index order: existing tests in `test/banks.test.mjs`, changed only where a fixture needs `number`.
+  - [x] `node scripts/validate-bank.mjs` exits 0.
+  - [x] `node --test` passes.
+  - [x] `git status --porcelain -- frontend index.html` and `git diff --name-only <base commit> -- frontend index.html` print nothing.
 - **Doc deltas**:
   - `docs/CONTRACTS.md`, "Bank index and bank file": the `number` field and its rules, the updated example, list order is newest created bank first, what `validateIndex` checks, and that `id` is never renamed to reorder banks.
   - `docs/CONTRACTS.md`, "Import file": how `--new` picks the number and inserts the bank at the start of the index.
   - `docs/ARCHITECTURE.md`, Folders: `index.json` holds id, number and display name, newest first.
   - `README.md`, "Play": the picker lists the newest bank first.
   - `docs/TODO.md`: replace "Add order to the banks (chronological) & add search bar" with "Add a search bar to the picker (frontend only, searches bank names)".
+  - No doc needed: `validateIndex` compares each number with the last valid number before it, so an invalid number (missing, 0, a string) gives one error and does not affect the order check of the banks after it.
 
 ## Human checks
 
