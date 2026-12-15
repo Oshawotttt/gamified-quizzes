@@ -7,13 +7,15 @@ All modules are browser ES modules, importable from Node. They are in `frontend/
 Several banks, each in its own folder `banks/<id>/` holding `bank.json` and `images/`. `banks/index.json` lists them. There are no quiz filters or topic tags inside a bank.
 
 ```json
-{ "version": 1, "banks": [ { "id": "cs203", "name": "CS203" } ] }
+{ "version": 1, "banks": [ { "id": "cs203-hard", "number": 3, "name": "CS203-Hard" }, { "id": "cs203", "number": 1, "name": "CS203" } ] }
 ```
 
 - `id`: `^[a-z0-9][a-z0-9-]*$`, unique in the list; names the folder `banks/<id>/`.
 - `name`: required, non-empty string; the display name on the picker and in the page header. The name lives only in the index: `bank.json` has no `name` field.
-- List order is the picker order.
-- `validateIndex(json) => string[]` (empty = valid) catches a bad version, `banks` not an array, bad or duplicate ids and a missing or empty name; it does not check that folders exist.
+- `number`: required integer >= 1, unique, rising with each new bank. Numbers must be strictly descending down the list; gaps are allowed (a bank can be deleted by hand).
+- List order is the picker order: the most recently created bank first. Adding questions to a bank does not move it.
+- `id` is never renamed to reorder banks: it names the bank's folder, its `?bank=` link and its saved progress.
+- `validateIndex(json) => string[]` (empty = valid) catches a bad version, `banks` not an array, bad or duplicate ids, a missing or empty name, and a `number` that is missing, 0, negative, not an integer, a string, a duplicate or higher than the one before it (the error names `banks[i].number`). It does not check that folders exist, or that the numbers match the real creation order.
 
 Bank file `banks/<id>/bank.json`, fetched by the page:
 
@@ -23,7 +25,7 @@ Bank file `banks/<id>/bank.json`, fetched by the page:
 
 `nextId` is greater than every numeric id in `questions`. Ids are unique per bank: `q0001` can exist in two banks. Images are not shared between banks; each bank holds its own copies.
 
-`frontend/js/banks.js` (DOM-free, used by the page): `INDEX_URL` (`banks/index.json`), `bankDir(id)` (`banks/<id>`), `loadIndex(fetchJson) => Promise<{ banks: [{ id, name }], error: string | null }>` (index order; never rejects: a failed fetch or an index that fails `validateIndex` gives `banks: []` and an error message), `bankFromUrl(search, banks) => { id, name } | null` (reads `?bank=<id>`; null when missing, empty or not listed).
+`frontend/js/banks.js` (DOM-free, used by the page): `INDEX_URL` (`banks/index.json`), `bankDir(id)` (`banks/<id>`), `loadIndex(fetchJson) => Promise<{ banks: [{ id, name }], error: string | null }>` (index order; never rejects: a failed fetch or an index that fails `validateIndex` gives `banks: []` and an error message), `bankFromUrl(search, banks) => { id, name } | null` (reads `?bank=<id>`; null when missing, empty or not listed), `searchBanks(banks, text) => banks` (name contains the text, ignoring case and outer spaces; index order).
 
 Question:
 
@@ -82,7 +84,7 @@ node scripts/add-quiz.mjs <import file> --new <id> --name "<display name>" [--dr
 - Exactly one of `--bank <id>` or `--new <id> --name "<display name>"` is required; there is no default bank. Exit 1 with nothing written for: neither flag, both flags, `--new` without `--name`, `--name` with `--bank`, `--new` with an empty `--name`, an unknown option, a flag without a value, a flag given twice. (A typo must not write to the wrong place.)
 - `--bank` with an id not in the index: exit 1, lists the known ids. `--new` with an id not matching `^[a-z0-9][a-z0-9-]*$`, already in the index or with an existing `banks/<id>/` folder: exit 1, nothing written.
 - First it checks `banks/index.json` with `validateIndex`; if invalid, exit 1 with nothing written.
-- `--new` creates `banks/<id>/bank.json` = `{ "version": 1, "nextId": 1, "questions": [...] }` (first id `q0001`) and `banks/<id>/images/` (even with no images), and appends `{ id, name }` to the end of `banks/index.json`, rewritten as 2-space indented JSON (same writer as `bank.json`; content unchanged apart from the new entry). `--new` writes nothing (no folder, no index change) on import errors or with `--dry-run`.
+- `--new` creates `banks/<id>/bank.json` = `{ "version": 1, "nextId": 1, "questions": [...] }` (first id `q0001`) and `banks/<id>/images/` (even with no images), and inserts `{ id, number, name }` at the start of `banks/index.json` (`number` = the highest existing number plus 1, or 1 when `banks` is empty), rewritten as 2-space indented JSON (same writer as `bank.json`; content unchanged apart from the new entry). `--new` writes nothing (no folder, no index change) on import errors or with `--dry-run`.
 - `banks/<id>/images/` is also created when missing for `--bank` (git drops the empty `images/` of a bank created without images).
 - Validates the import file against the bank rules (minus `id`, `quiz`, `addedAt`). Any error: prints every error with question index and field, exits 1, writes nothing.
 - Skips questions whose stem matches an existing stem in the target bank only (whitespace collapsed, case ignored; a stem in another bank does not count) and lists them. Duplicate stems inside one import file are also detected (the second copy is skipped). A bank stem is compared with its `images/<id>-` prefix removed, so re-importing a question with an image is still skipped.
@@ -138,9 +140,11 @@ createProgressStore(storage /* getItem/setItem/removeItem */, bankId) => {  // t
 questionStatus(qid, attempts) => "unseen" | "wrong" | "partial" | "guessed" | "right" | "shown"
 statusMap(questionIds, attempts) => Map<id, status>   // one pass; status rules live here
 bankStats(questionIds, attempts) => { total, unseen, wrong, partial, guessed, right, shown }
+currentStreak(attempts) => number   // right answers in a row, counted back from the newest attempt
 ```
 
 - Attempts are an append-only history. Status uses the latest attempt per question: none = `unseen`; `guessed` and outcome not `wrong` = `guessed`; else the outcome (a guessed wrong attempt is `wrong`).
+- `currentStreak`: outcome `wrong` or `partial` ends the streak. A `right` attempt marked as guessed, and a `shown` attempt, neither add to it nor end it.
 - "Latest" means last in `attempts` array order, not the largest `at`, so clock changes cannot reorder history.
 - Attempts for qids not in the bank are kept but ignored by stats and selection.
 - The attempt is recorded at Submit with `guessed: false`; "Next (I guessed)" sets it to `true`.

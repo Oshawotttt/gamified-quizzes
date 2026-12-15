@@ -153,3 +153,17 @@ export function bankStats(questionIds, attempts) {
   for (const status of statusMap(questionIds, attempts).values()) stats[status]++;
   return stats;
 }
+
+/**
+ * Right answers in a row, counted back from the newest attempt. Wrong and partial
+ * end the streak; a right answer marked as guessed neither adds to it nor ends it.
+ */
+export function currentStreak(attempts) {
+  let streak = 0;
+  for (let i = attempts.length - 1; i >= 0; i--) {
+    const { outcome, guessed } = attempts[i];
+    if (outcome === "wrong" || outcome === "partial") break;
+    if (outcome === "right" && !guessed) streak++;
+  }
+  return streak;
+}

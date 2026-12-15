@@ -154,16 +154,28 @@ test("validate-bank script exits 1 on a file that is not JSON", () => {
 });
 
 test("validateIndex accepts a valid index", () => {
-  assert.deepEqual(validateIndex({ version: 1, banks: [{ id: "a", name: "A" }, { id: "b-2", name: "B" }] }), []);
+  assert.deepEqual(validateIndex({ version: 1, banks: [{ id: "a", number: 2, name: "A" }, { id: "b-2", number: 1, name: "B" }] }), []);
+});
+
+test("validateIndex accepts descending numbers with gaps", () => {
+  const banks = [{ id: "a", number: 9, name: "A" }, { id: "b", number: 4, name: "B" }, { id: "c", number: 2, name: "C" }];
+  assert.deepEqual(validateIndex({ version: 1, banks }), []);
 });
 
 const brokenIndexes = [
-  ["wrong version", { version: 2, banks: [{ id: "a", name: "A" }] }, /version/],
+  ["wrong version", { version: 2, banks: [{ id: "a", number: 1, name: "A" }] }, /version/],
   ["banks not an array", { version: 1, banks: {} }, /banks/],
-  ["bad id", { version: 1, banks: [{ id: "Bad Id", name: "A" }] }, /banks\[0\]\.id/],
-  ["duplicate id", { version: 1, banks: [{ id: "a", name: "A" }, { id: "a", name: "B" }] }, /banks\[1\]\.id.*duplicate/],
-  ["missing name", { version: 1, banks: [{ id: "a" }] }, /banks\[0\]\.name/],
-  ["empty name", { version: 1, banks: [{ id: "a", name: "" }] }, /banks\[0\]\.name/],
+  ["bad id", { version: 1, banks: [{ id: "Bad Id", number: 1, name: "A" }] }, /banks\[0\]\.id/],
+  ["duplicate id", { version: 1, banks: [{ id: "a", number: 2, name: "A" }, { id: "a", number: 1, name: "B" }] }, /banks\[1\]\.id.*duplicate/],
+  ["missing name", { version: 1, banks: [{ id: "a", number: 1 }] }, /banks\[0\]\.name/],
+  ["empty name", { version: 1, banks: [{ id: "a", number: 1, name: "" }] }, /banks\[0\]\.name/],
+  ["missing number", { version: 1, banks: [{ id: "a", name: "A" }] }, /banks\[0\]\.number/],
+  ["number 0", { version: 1, banks: [{ id: "a", number: 0, name: "A" }] }, /banks\[0\]\.number/],
+  ["negative number", { version: 1, banks: [{ id: "a", number: -1, name: "A" }] }, /banks\[0\]\.number/],
+  ["number not an integer", { version: 1, banks: [{ id: "a", number: 1.5, name: "A" }] }, /banks\[0\]\.number/],
+  ["number as a string", { version: 1, banks: [{ id: "a", number: "1", name: "A" }] }, /banks\[0\]\.number/],
+  ["duplicate number", { version: 1, banks: [{ id: "a", number: 2, name: "A" }, { id: "b", number: 2, name: "B" }] }, /banks\[1\]\.number/],
+  ["number higher than the one before it", { version: 1, banks: [{ id: "a", number: 1, name: "A" }, { id: "b", number: 2, name: "B" }] }, /banks\[1\]\.number/],
 ];
 
 for (const [name, index, pattern] of brokenIndexes) {
@@ -198,21 +210,21 @@ test("validate-bank script with no argument prints one OK line per bank in the i
 });
 
 test("validate-bank script with no argument validates every bank in a temp repo", () => {
-  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", name: "A" }, { id: "b", name: "B" }] }, { a: emptyBank(), b: emptyBank() });
+  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", number: 2, name: "A" }, { id: "b", number: 1, name: "B" }] }, { a: emptyBank(), b: emptyBank() });
   const r = runIn(dir);
   assert.equal(r.status, 0, r.stdout + r.stderr);
   assert.equal(r.stdout.split("\n").filter((l) => l.startsWith("OK")).length, 2, r.stdout);
 });
 
 test("validate-bank script exits 1 when the index lists a bank with no bank.json", () => {
-  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", name: "A" }, { id: "gone", name: "Gone" }] }, { a: emptyBank() });
+  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", number: 2, name: "A" }, { id: "gone", number: 1, name: "Gone" }] }, { a: emptyBank() });
   const r = runIn(dir);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /gone/);
 });
 
 test("validate-bank script exits 1 when the index is invalid", () => {
-  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a" }] }, { a: emptyBank() });
+  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", number: 1 }] }, { a: emptyBank() });
   const r = runIn(dir);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /banks\[0\]\.name/);
@@ -225,7 +237,7 @@ test("validate-bank script exits 1 when the index is not JSON", () => {
 
 test("validate-bank script exits 1 on a missing image in any bank", () => {
   const bad = { version: 1, nextId: 2, questions: [{ ...validBank().questions[3], id: "q0001", stem: "![x](images/q0001-x.png)" }] };
-  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", name: "A" }, { id: "b", name: "B" }] }, { a: emptyBank(), b: bad });
+  const dir = tempBanksRepo({ version: 1, banks: [{ id: "a", number: 2, name: "A" }, { id: "b", number: 1, name: "B" }] }, { a: emptyBank(), b: bad });
   const r = runIn(dir);
   assert.equal(r.status, 1, r.stdout + r.stderr);
   assert.match(r.stderr, /q0001-x\.png.*not found/);
